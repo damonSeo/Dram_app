@@ -80,7 +80,7 @@ export interface ExtractedKeys {
 }
 
 export type SpiritType = 'whisky' | 'bourbon' | 'cognac' | 'cocktail'
-export type TabName = 'home' | 'scan' | 'tasting' | 'collection' | 'share' | 'cocktail' | 'search' | 'event' | 'events'
+export type TabName = 'home' | 'scan' | 'tasting' | 'collection' | 'share' | 'cocktail' | 'search' | 'event' | 'events' | 'posts'
 
 export interface Profile {
   id: string

@@ -10,6 +10,7 @@ const TABS: { id: TabName; label: string }[] = [
   { id: 'home',       label: 'Home' },
   { id: 'tasting',   label: 'Notes' },
   { id: 'collection',label: 'Archive' },
+  { id: 'posts',     label: 'My Posts' },
   { id: 'search',    label: 'Search' },
 ]
 
@@ -18,6 +19,7 @@ const BOTTOM_TABS: { id: TabName; label: string; icon: string }[] = [
   { id: 'home',       label: 'Home',    icon: '⌂' },
   { id: 'tasting',   label: 'Notes',   icon: '✎' },
   { id: 'collection',label: 'Archive', icon: '◈' },
+  { id: 'posts',     label: 'Posts',   icon: '✦' },
   { id: 'search',    label: 'Search',  icon: '⌕' },
 ]
 

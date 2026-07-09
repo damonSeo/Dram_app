@@ -4,6 +4,7 @@ import { useStore } from '@/lib/store'
 import { useToast } from '@/components/Toast'
 import Modal from '@/components/Modal'
 import type { BottleProfile } from '@/app/api/bottle-research/route'
+import type { WhiskyLog } from '@/types'
 
 async function callAI(action: string, payload: object): Promise<string> {
   const res = await fetch('/api/ai', {
@@ -17,7 +18,7 @@ async function callAI(action: string, payload: object): Promise<string> {
 }
 
 export default function SharePage() {
-  const { currentLog, collection, updateCurrentLog, removeFromCollection, setActiveTab, currentUserId, loadLog } = useStore()
+  const { currentLog, collection, updateCurrentLog, upsertToCollection, removeFromCollection, setActiveTab, currentUserId, loadLog } = useStore()
   const { showToast } = useToast()
 
   const [modal, setModal] = useState({ open: false, title: '', text: '', loading: false, action: '', payload: {} as object })
@@ -159,6 +160,31 @@ export default function SharePage() {
     } catch {
       showToast('재생성 실패', 'err')
       setModal((p) => ({ ...p, loading: false }))
+    }
+  }
+
+  // 생성한 글을 현재 노트에 저장 → '내 글' 피드에서 다시 볼 수 있음
+  const [savingPost, setSavingPost] = useState(false)
+  const saveGeneratedPost = async () => {
+    if (!currentUserId) { showToast('로그인 후 저장할 수 있어요', 'err'); return }
+    if (!currentLog.id) { showToast('먼저 이 노트를 저장해주세요', 'err'); return }
+    const field = modal.action === 'gen_insta_post' ? 'insta_post' : 'blog_post'
+    setSavingPost(true)
+    try {
+      const res = await fetch('/api/whisky-logs', {
+        method: 'PATCH',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: currentLog.id, [field]: modal.text }),
+      })
+      const j = await res.json() as { data?: WhiskyLog; error?: string }
+      if (!res.ok) throw new Error(j.error || '저장 실패')
+      updateCurrentLog({ [field]: modal.text })
+      if (j.data) upsertToCollection(j.data)
+      showToast('내 글에 저장됨', 'ok')
+    } catch (e: unknown) {
+      showToast(e instanceof Error ? e.message : '저장 실패', 'err')
+    } finally {
+      setSavingPost(false)
     }
   }
 
@@ -509,6 +535,9 @@ export default function SharePage() {
         actions={
           <>
             <button className="btn-ghost" style={{ fontSize: '0.72rem' }} onClick={regenerate} disabled={modal.loading}>↺ 다시 생성</button>
+            <button className="btn-ghost" style={{ fontSize: '0.72rem' }} onClick={saveGeneratedPost} disabled={modal.loading || !modal.text || savingPost}>
+              {savingPost ? '저장 중…' : '💾 저장'}
+            </button>
             <button className="btn-ghost" style={{ fontSize: '0.72rem' }}
               onClick={async () => {
                 try { await navigator.clipboard.writeText(modal.text); showToast('복사됨', 'ok') }
