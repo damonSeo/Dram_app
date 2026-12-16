@@ -76,7 +76,7 @@ export function TimelineView({ projects, today }: { projects: Project[]; today: 
             })}
             {todayPct >= 0 && todayPct <= 100 && (
               <span className="absolute inset-y-0 border-l border-dashed border-dsh-soft/70" style={{ left: `${todayPct}%` }}>
-                <span className="absolute bottom-1 left-1 whitespace-nowrap rounded bg-dsh-accent px-1.5 py-0.5 text-[10px] font-medium text-[#17181b]">오늘</span>
+                <span className="absolute bottom-1 left-1 whitespace-nowrap rounded bg-dsh-accent px-1.5 py-0.5 text-[10px] font-medium text-[#0e1a16]">오늘</span>
               </span>
             )}
           </div>

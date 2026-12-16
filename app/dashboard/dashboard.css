@@ -1,12 +1,12 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap');
 
 /* 대시보드 전용 배경. 전역 body::before(노이즈)보다 위에 오도록 z-index 를 준다. */
 .dsh {
   position: relative;
   z-index: 10;
   min-height: 100dvh;
-  background-color: #1b1c20;
+  background-color: #14110e;
   background-image:
     radial-gradient(60rem 38rem at 12% -8%, rgba(124, 58, 237, 0.22), transparent 62%),
     radial-gradient(48rem 34rem at 96% 8%, rgba(91, 70, 196, 0.16), transparent 60%),
@@ -16,7 +16,7 @@
 }
 
 .dsh :focus-visible {
-  outline: 2px solid #ffc94d;
+  outline: 2px solid #a9ddcc;
   outline-offset: 2px;
 }
 

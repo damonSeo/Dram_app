@@ -1,62 +1,62 @@
 @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Noto+Serif+KR:wght@500;600&display=swap');
 @import "tailwindcss";
 
 :root {
-  /* ─── Oak The Record · Titanium Black / Porcelain Sand / Amber (60 · 30 · 10) ───
+  /* ─── Oak The Record · Peat / Bone / Sea-glass ───
      변수 이름(--gold 등)은 기존 코드와의 호환을 위해 유지하고 값만 바꿨다. */
-  --titanium: #1b1c20;      /* 60% 바탕 */
-  --sand: #e8e1d2;          /* 30% 글자와 면의 색조 */
-  --amber: #ffb000;         /* 10% 포인트 */
+  --peat: #14110e;      /* 60% 바탕 */
+  --bone: #e8e1d2;          /* 30% 글자와 면의 색조 */
+  --seaglass: #7fc8b2;         /* 10% 포인트 */
 
-  --gold: #ffb000;          /* 포인트(텍스트·테두리·아이콘) */
-  --gold-bright: #ffc94d;   /* 강조 텍스트 */
-  --gd: #ffc94d;
-  --gp: rgba(255,176,0,0.14);
-  --accent-solid: #ffb000;  /* 채워진 버튼 배경 */
-  --accent-solid-hover: #ffc233;
-  --on-accent: #17181b;     /* 앰버 위의 글자 (대비 약 10:1) */
+  --gold: #7fc8b2;          /* 포인트: 시글라스 (아일라 바다색) */
+  --gold-bright: #a9ddcc;   /* 강조 텍스트 */
+  --gd: #a9ddcc;
+  --gp: rgba(127,200,178,0.14);
+  --accent-solid: #7fc8b2;  /* 채워진 버튼 배경 */
+  --accent-solid-hover: #97d6c3;
+  --on-accent: #0e1a16;     /* 앰버 위의 글자 (대비 약 10:1) */
 
   /* Backgrounds — 샌드 색조 글래스 */
-  --ch: #1b1c20;                      /* 페이지 배경 */
-  --c2: rgba(232,225,210,0.06);       /* 글래스 패널 */
-  --c3: rgba(232,225,210,0.04);       /* 안쪽 패널 */
-  --c4: rgba(232,225,210,0.09);       /* hover / nested */
-  --solid-panel: #26272c;             /* 드롭다운처럼 투명하면 안 되는 면 */
+  --ch: #14110e;                      /* 페이지 배경 */
+  --c2: rgba(240,230,212,0.06);       /* 글래스 패널 */
+  --c3: rgba(240,230,212,0.04);       /* 안쪽 패널 */
+  --c4: rgba(240,230,212,0.09);       /* hover / nested */
+  --solid-panel: #201b16;             /* 드롭다운처럼 투명하면 안 되는 면 */
 
   /* Text — 샌드 */
-  --tx: #f3eee3;
-  --tx2: #bdb8ac;
-  --tx3: #9a968b;
+  --tx: #f0e8d8;
+  --tx2: #c4baa8;
+  --tx3: #a3998b;
 
   /* Borders */
-  --bd: rgba(232,225,210,0.12);
-  --bd2: rgba(255,176,0,0.40);
+  --bd: rgba(240,230,212,0.12);
+  --bd2: rgba(127,200,178,0.40);
 
   /* Icon button */
-  --icon-bg: rgba(232,225,210,0.08);
-  --icon-bg-hover: #ffb000;
+  --icon-bg: rgba(240,230,212,0.08);
+  --icon-bg-hover: #7fc8b2;
 
-  --mono: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
-  --sans: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --serif: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+  --mono: 'IBM Plex Sans KR', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
+  --sans: 'IBM Plex Sans KR', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
+  --serif: 'Newsreader', 'Noto Serif KR', 'Noto Serif CJK KR', Georgia, serif;
   --glass-blur: blur(14px);
   --radius: 1rem;
 }
 
 /* 대시보드 색·폰트 토큰 (bg-dsh-bg, text-dsh-ink, font-dsh-ui 등으로 사용) */
 @theme {
-  --color-dsh-bg: #1b1c20;
-  --color-dsh-ink: #f3eee3;
-  --color-dsh-mute: #a39f94;
-  --color-dsh-accent: #ffb000;
-  --color-dsh-soft: #ffc94d;
+  --color-dsh-bg: #14110e;
+  --color-dsh-ink: #f0e8d8;
+  --color-dsh-mute: #a69c8e;
+  --color-dsh-accent: #7fc8b2;
+  --color-dsh-soft: #a9ddcc;
   --color-dsh-rose: #fb7185;
   --color-dsh-amber: #fbbf24;
   --color-dsh-mint: #6ee7b7;
   --color-dsh-sky: #7dd3fc;
   --font-dsh-ui: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
-  --font-dsh-display: 'Cormorant Garamond', 'Noto Serif KR', Georgia, serif;
+  --font-dsh-display: 'Newsreader', 'Noto Serif KR', Georgia, serif;
 }
 
 /* 리셋은 base 레이어로 — 레이어 밖에 두면 Tailwind 의 margin/padding 유틸리티가 전부 덮어써진다 */
@@ -69,9 +69,9 @@ html { background: var(--ch); }
 body {
   background-color: var(--ch);
   background-image:
-    radial-gradient(60rem 38rem at 12% -8%, rgba(255,176,0,0.10), transparent 62%),
-    radial-gradient(48rem 34rem at 96% 8%, rgba(232,225,210,0.05), transparent 60%),
-    radial-gradient(42rem 30rem at 50% 108%, rgba(255,176,0,0.06), transparent 60%);
+    radial-gradient(60rem 38rem at 12% -8%, rgba(127,200,178,0.10), transparent 62%),
+    radial-gradient(48rem 34rem at 96% 8%, rgba(240,230,212,0.05), transparent 60%),
+    radial-gradient(42rem 30rem at 50% 108%, rgba(127,200,178,0.06), transparent 60%);
   background-attachment: fixed;
   color: var(--tx);
   font-family: var(--sans);
@@ -126,7 +126,7 @@ body::before { content: none; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 6px 20px rgba(255,176,0,0.28);
+  box-shadow: 0 6px 20px rgba(127,200,178,0.28);
 }
 .btn-gold:hover { background: var(--accent-solid-hover); }
 .btn-gold:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
@@ -280,7 +280,7 @@ select option { background: var(--solid-panel); color: var(--tx); }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--bd2); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-::selection { background: rgba(255,176,0,0.5); color: #17181b; }
+::selection { background: rgba(127,200,178,0.5); color: #0e1a16; }
 
 /* Subtle drop-shadow on white panels for paper-like depth */
 .paper {
@@ -508,7 +508,7 @@ body { overflow-x: hidden; }
   position: fixed; top: 0; left: 0; bottom: 0; width: 248px; z-index: 60;
   display: flex; flex-direction: column; gap: 1.5rem;
   padding: 1rem 1rem 1rem;
-  background: rgba(232,225,210,0.05);
+  background: rgba(240,230,212,0.05);
   -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
   border-right: 1px solid var(--bd);
 }
@@ -520,11 +520,11 @@ body { overflow-x: hidden; }
 .shell-brand:hover { background: var(--c3); }
 .shell-mark {
   width: 38px; height: 38px; border-radius: 0.8rem; display: grid; place-items: center; flex: none;
-  background: linear-gradient(145deg, #ffc233, #d98e00); color: var(--on-accent);
-  box-shadow: 0 8px 22px rgba(255,176,0,0.35);
+  background: linear-gradient(145deg, #97d6c3, #4f9d88); color: var(--on-accent);
+  box-shadow: 0 8px 22px rgba(127,200,178,0.35);
   font-family: var(--serif); font-weight: 600; font-size: 1.1rem;
 }
-.shell-brand-name { font-family: var(--serif); font-size: 1.15rem; font-weight: 600; letter-spacing: 0.06em; line-height: 1.1; }
+.shell-brand-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; line-height: 1.1; }
 .shell-brand-sub { font-size: 0.68rem; color: var(--tx3); letter-spacing: 0.08em; margin-top: 0; }
 
 .shell-nav { display: flex; flex-direction: column; gap: 0.5rem; }
@@ -538,9 +538,9 @@ body { overflow-x: hidden; }
 .shell-link[aria-current="page"] { color: var(--gold-bright); }
 .shell-link .shell-pill {
   position: absolute; inset: 0; border-radius: 0.8rem; z-index: -1;
-  background: linear-gradient(135deg, rgba(255,176,0,0.38), rgba(255,176,0,0.16));
-  border: 1px solid rgba(255,176,0,0.5);
-  box-shadow: 0 8px 22px rgba(255,176,0,0.16);
+  background: linear-gradient(135deg, rgba(127,200,178,0.38), rgba(127,200,178,0.16));
+  border: 1px solid rgba(127,200,178,0.5);
+  box-shadow: 0 8px 22px rgba(127,200,178,0.16);
 }
 .shell-dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #fb7185; }
 
@@ -551,7 +551,7 @@ body { overflow-x: hidden; }
 .shell-meter-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.78rem; color: var(--tx2); }
 .shell-meter-row b { color: var(--tx); font-weight: 600; font-variant-numeric: tabular-nums; }
 .shell-meter-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); margin: 0.5rem 0 0.5rem; overflow: hidden; }
-.shell-meter-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #d98e00, #ffc94d); }
+.shell-meter-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #4f9d88, #a9ddcc); }
 .shell-meter-note { font-size: 0.7rem; color: var(--tx3); }
 
 .shell-body { margin-left: 248px; min-width: 0; }
@@ -559,7 +559,7 @@ body { overflow-x: hidden; }
   position: sticky; top: 0; z-index: 50;
   display: flex; align-items: center; gap: 1.5rem;
   min-height: 64px; padding: 0.5rem 1.5rem;
-  background: rgba(27,28,32,0.78);
+  background: rgba(20,17,14,0.78);
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
   border-bottom: 1px solid var(--bd);
 }
@@ -580,7 +580,7 @@ body { overflow-x: hidden; }
   display: inline-flex; align-items: center; gap: 0.5rem; flex: none;
   height: 48px; padding: 0 16px; border: 0; border-radius: 0.85rem; cursor: pointer;
   background: var(--accent-solid); color: var(--on-accent); font: inherit; font-size: 0.85rem; font-weight: 700;
-  box-shadow: 0 8px 22px rgba(255,176,0,0.28); transition: background 0.2s;
+  box-shadow: 0 8px 22px rgba(127,200,178,0.28); transition: background 0.2s;
 }
 .shell-newnote:hover { background: var(--accent-solid-hover); }
 .shell-top-user { flex: none; display: none; }
@@ -603,7 +603,7 @@ body { overflow-x: hidden; }
   .bottom-nav {
     display: flex; position: fixed; left: 0; right: 0; bottom: 0; z-index: 100;
     height: 64px; padding: 0 0.5rem env(safe-area-inset-bottom, 0px); gap: 0.5rem;
-    background: rgba(32,33,38,0.9);
+    background: rgba(33,28,23,0.9);
     -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
     border-top: 1px solid var(--bd);
   }
@@ -615,7 +615,7 @@ body { overflow-x: hidden; }
   .bottom-nav button[aria-current="page"] { color: var(--gold-bright); }
   .bottom-nav .bn-pill {
     position: absolute; top: 6px; width: 46px; height: 28px; border-radius: 99px; z-index: -1;
-    background: rgba(255,176,0,0.30);
+    background: rgba(127,200,178,0.30);
   }
 }
 @media (max-width: 480px) {
@@ -714,3 +714,8 @@ select, input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not
 .m-modal-panel,
 [style*="position: fixed"][style*="inset: 0"] > div[style*="var(--c2)"],
 [style*="position: fixed"] > div[style*="var(--c2)"] { background: var(--solid-panel) !important; }
+
+/* 작은 라벨의 넓은 자간은 줄이고, 큰 제목과 브랜드명은 그대로 둔다 */
+[style*="letter-spacing"]:not(.display):not(.shell-brand-name) { letter-spacing: 0.01em !important; }
+[style*="text-transform: uppercase"] { text-transform: none !important; }
+.hero-h1 { letter-spacing: -0.01em !important; }

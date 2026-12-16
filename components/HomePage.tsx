@@ -125,19 +125,16 @@ export default function HomePage() {
       {/* ══ HERO ══ */}
       <div style={{
         position: 'relative', overflow: 'hidden',
-        background: 'linear-gradient(175deg, rgba(255,176,0,0.14) 0%, rgba(42,43,48,0.55) 55%, rgba(27,28,32,0) 100%)',
+        background: 'linear-gradient(175deg, rgba(127,200,178,0.14) 0%, rgba(39,33,27,0.55) 55%, rgba(20,17,14,0) 100%)',
         borderBottom: '1px solid var(--bd)',
       }}>
-        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(255,176,0,0.07)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(255,176,0,0.04)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(127,200,178,0.07)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(127,200,178,0.04)', pointerEvents: 'none' }} />
 
         <div className="hero-wrap" style={{ maxWidth: 1160, margin: '0 auto', padding: '1.5rem 1.5rem 1.5rem', position: 'relative', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p className="mono hero-eyebrow" style={{ fontSize: '0.6rem', color: 'rgba(255,176,0,0.6)', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '1rem' }}>
-              Private Whisky Archive · Est. 2024
-            </p>
-            <h1 className="display hero-h1" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: 'var(--tx)', letterSpacing: '0.06em', lineHeight: 0.95, marginBottom: '0.5rem' }}>OAK</h1>
-            <h2 className="display hero-h2" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.6rem)', color: 'var(--gold)', letterSpacing: '0.38em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>The Record</h2>
+            <h1 className="display hero-h1" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: 'var(--tx)', letterSpacing: '-0.01em', lineHeight: 0.95, marginBottom: '0.5rem' }}>Oak</h1>
+            <h2 className="display hero-h2" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.6rem)', color: 'var(--gold)', fontStyle: 'italic', letterSpacing: '0', marginBottom: '1.5rem' }}>the Record</h2>
             <p className="hero-tagline" style={{ fontSize: '0.9rem', color: 'rgba(242,237,231,0.5)', lineHeight: 1.75, maxWidth: 420, marginBottom: '1.5rem' }}>
               위스키 한 잔의 기억을 기록합니다.<br />
               테이스팅 노트, 스코어, 그리고 당신만의 아카이브.
@@ -179,7 +176,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 모바일에서 뉴스 위에 (데스크탑은 사이드바에) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(255,176,0,0.16), rgba(255,176,0,0.05))' }}>
+            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(127,200,178,0.16), rgba(127,200,178,0.05))' }}>
               <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
@@ -374,7 +371,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 가장 가까운 1~2개 (데스크탑 사이드바 전용) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(255,176,0,0.12), rgba(255,176,0,0.04))' }}>
+            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(127,200,178,0.12), rgba(127,200,178,0.04))' }}>
               <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
