@@ -125,26 +125,26 @@ export default function HomePage() {
       {/* ══ HERO ══ */}
       <div style={{
         position: 'relative', overflow: 'hidden',
-        background: 'linear-gradient(175deg, rgba(124,58,237,0.18) 0%, rgba(21,17,42,0.55) 55%, rgba(10,8,19,0) 100%)',
+        background: 'var(--ch)',
         borderBottom: '1px solid var(--bd)',
       }}>
-        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(139,92,246,0.07)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(139,92,246,0.04)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'transparent', border: '1px solid rgba(255,255,255,0.08)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'transparent', border: '1px solid rgba(255,255,255,0.08)', pointerEvents: 'none' }} />
 
         <div className="hero-wrap" style={{ maxWidth: 1160, margin: '0 auto', padding: '1.5rem 1.5rem 1.5rem', position: 'relative', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p className="mono hero-eyebrow" style={{ fontSize: '0.6rem', color: 'rgba(139,92,246,0.6)', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+            <p className="mono hero-eyebrow" style={{ fontSize: '0.6rem', color: 'rgba(255,90,26,0.6)', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               Private Whisky Archive · Est. 2024
             </p>
-            <h1 className="display hero-h1" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: '#F2EDE7', letterSpacing: '0.06em', lineHeight: 0.95, marginBottom: '0.5rem' }}>OAK</h1>
+            <h1 className="display hero-h1" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: 'var(--tx)', letterSpacing: '0.06em', lineHeight: 0.95, marginBottom: '0.5rem' }}>OAK</h1>
             <h2 className="display hero-h2" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.6rem)', color: 'var(--gold)', letterSpacing: '0.38em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>The Record</h2>
-            <p className="hero-tagline" style={{ fontSize: '0.9rem', color: 'rgba(242,237,231,0.5)', lineHeight: 1.75, maxWidth: 420, marginBottom: '1.5rem' }}>
+            <p className="hero-tagline" style={{ fontSize: '0.9rem', color: 'var(--tx2)', lineHeight: 1.75, maxWidth: 420, marginBottom: '1.5rem' }}>
               위스키 한 잔의 기억을 기록합니다.<br />
               테이스팅 노트, 스코어, 그리고 당신만의 아카이브.
             </p>
             <div className="hero-cta" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button onClick={goScan} className="mono"
-                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '1rem 1.5rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>
+                style={{ background: 'var(--accent-solid)', border: 'none', color: 'var(--on-accent)', padding: '1rem 1.5rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>
                 ⬡ Scan Label
               </button>
               <button onClick={goManual} className="mono"
@@ -161,7 +161,7 @@ export default function HomePage() {
           {totalCount > 0 && (
             <div className="home-stats-panel" style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', background: 'transparent', minWidth: 180 }}>
               {[{ label: 'Bottles', value: totalCount }, { label: 'Avg Score', value: avgScore }, { label: 'Top Region', value: topRegion }].map(s => (
-                <div key={s.label} style={{ padding: '1rem 1.5rem', background: 'rgba(0,0,0,0.25)', textAlign: 'center' }}>
+                <div key={s.label} className="stat-card" style={{ padding: '1rem 1.5rem', textAlign: 'center' }}>
                   <p className="display" style={{ fontSize: '1.8rem', color: 'var(--gold)', lineHeight: 1 }}>{s.value}</p>
                   <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(242,237,231,0.4)', letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '0' }}>{s.label}</p>
                 </div>
@@ -169,6 +169,11 @@ export default function HomePage() {
             </div>
           )}
         </div>
+      </div>
+
+      {/* ══ SAND BAND ══ */}
+      <div className="sand-band" aria-hidden="true">
+        <span>Whisky</span><i /><span>Bourbon</span><i /><span>Cognac</span><i /><span>Cocktail</span><i /><span>Tasting note</span><i /><span>Score / 10</span>
       </div>
 
       {/* ══ MAIN BODY ══ */}
@@ -179,7 +184,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 모바일에서 뉴스 위에 (데스크탑은 사이드바에) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.16), rgba(139,92,246,0.05))' }}>
+            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(255,90,26,0.16), rgba(255,90,26,0.05))' }}>
               <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
@@ -374,7 +379,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 가장 가까운 1~2개 (데스크탑 사이드바 전용) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.12), rgba(139,92,246,0.04))' }}>
+            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(255,90,26,0.12), rgba(255,90,26,0.04))' }}>
               <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
@@ -459,7 +464,7 @@ export default function HomePage() {
                   style={{ flex: 1, minWidth: 0, padding: '0.5rem 1rem', background: 'var(--c3)', border: '1px solid var(--bd2)', borderRadius: '0.7rem', outline: 'none', color: 'var(--tx)', fontSize: '0.72rem' }}
                 />
                 <button type="submit" className="mono"
-                  style={{ background: 'var(--accent-solid)', border: 'none', borderRadius: '0.7rem', color: '#fff', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, flexShrink: 0 }}>
+                  style={{ background: 'var(--accent-solid)', border: 'none', borderRadius: '0.7rem', color: 'var(--on-accent)', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, flexShrink: 0 }}>
                   →
                 </button>
               </form>

@@ -352,7 +352,7 @@ export default function TastingPage() {
                 보틀 정보 수정
               </p>
               <button onClick={() => setEditMeta(false)} className="mono"
-                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0 1rem',
+                style={{ background: 'var(--accent-solid)', border: 'none', color: 'var(--on-accent)', padding: '0 1rem',
                   cursor: 'pointer', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.05em' }}>
                 완료
               </button>
@@ -403,7 +403,7 @@ export default function TastingPage() {
               🔍 Bottle Research 참고 · {referenceNotes.source}
             </p>
             <button onClick={appendReferenceNotes} className="mono"
-              style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0 0.5rem', cursor: 'pointer', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em' }}>
+              style={{ background: 'var(--accent-solid)', border: 'none', color: 'var(--on-accent)', padding: '0 0.5rem', cursor: 'pointer', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em' }}>
               ▼ 내 노트 뒤에 추가
             </button>
           </div>

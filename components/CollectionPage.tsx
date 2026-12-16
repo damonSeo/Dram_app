@@ -567,7 +567,11 @@ export default function CollectionPage() {
                   <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, height: 3, background: COLOR_HEX[log.color] || 'var(--gold)' }} />
                 </div>
               ) : (
-                <div style={{ height: 3, background: COLOR_HEX[log.color] || 'var(--gold)' }} />
+                <>
+                  <div style={{ height: 3, background: COLOR_HEX[log.color] || 'var(--gold)' }} />
+                  {/* 오른쪽 위 액션 버튼(48px)이 제목을 가리지 않게 자리를 비워 둔다 */}
+                  <div aria-hidden style={{ height: 64 }} />
+                </>
               )}
 
               <div style={{ padding: '1rem 1rem' }}>
