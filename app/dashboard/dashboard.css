@@ -1,0 +1,37 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&display=swap');
+
+/* 대시보드 전용 배경. 전역 body::before(노이즈)보다 위에 오도록 z-index 를 준다. */
+.dsh {
+  position: relative;
+  z-index: 10;
+  min-height: 100dvh;
+  background-color: #0a0813;
+  background-image:
+    radial-gradient(60rem 38rem at 12% -8%, rgba(124, 58, 237, 0.22), transparent 62%),
+    radial-gradient(48rem 34rem at 96% 8%, rgba(91, 70, 196, 0.16), transparent 60%),
+    radial-gradient(42rem 30rem at 50% 108%, rgba(124, 58, 237, 0.12), transparent 60%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dsh :focus-visible {
+  outline: 2px solid #b9a4ff;
+  outline-offset: 2px;
+}
+
+.dsh button {
+  cursor: pointer;
+  font: inherit;
+  color: inherit;
+}
+
+.dsh button:disabled {
+  cursor: not-allowed;
+}
+
+/* 검색 입력 기본 취소 버튼 크기 */
+.dsh input[type='search']::-webkit-search-cancel-button {
+  height: 16px;
+  width: 16px;
+}
