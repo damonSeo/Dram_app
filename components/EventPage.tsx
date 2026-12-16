@@ -46,7 +46,7 @@ function BottleThumb({ bottle, uploading, onUpload, onRemove }: {
           <img src={bottle.image_url} alt={bottle.name}
             style={{ width: '100%', height: '100%', objectFit: 'contain', objectPosition: 'center', display: 'block' }} />
         ) : (
-          <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 2 }}>
+          <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
             <span style={{ fontSize: '1.3rem' }}>🥃</span>
             <span className="mono" style={{ fontSize: '0.45rem', color: 'var(--tx3)', letterSpacing: '0.05em' }}>📷 추가</span>
           </div>
@@ -131,8 +131,8 @@ function CreateEventModal({ onClose, onCreated, editEvent }: { onClose: () => vo
     }
   }
 
-  const inp: React.CSSProperties = { width: '100%', padding: '0.55rem 0.7rem', background: 'var(--c3)', border: '1px solid var(--bd2)', color: 'var(--tx)', fontSize: '0.82rem', boxSizing: 'border-box', fontFamily: 'var(--mono)' }
-  const label: React.CSSProperties = { fontSize: '0.58rem', color: 'var(--tx3)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.25rem', display: 'block', fontFamily: 'var(--mono)' }
+  const inp: React.CSSProperties = { width: '100%', padding: '0.5rem 0.5rem', background: 'var(--c3)', border: '1px solid var(--bd2)', color: 'var(--tx)', fontSize: '0.82rem', boxSizing: 'border-box', fontFamily: 'var(--mono)' }
+  const label: React.CSSProperties = { fontSize: '0.58rem', color: 'var(--tx3)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0', display: 'block', fontFamily: 'var(--mono)' }
 
   if (typeof document === 'undefined') return null
   return createPortal(
@@ -142,25 +142,25 @@ function CreateEventModal({ onClose, onCreated, editEvent }: { onClose: () => vo
         background: 'rgba(0,0,0,0.78)', zIndex: 1500,
         overflowY: 'auto', WebkitOverflowScrolling: 'touch',
         display: 'flex', alignItems: 'flex-start', justifyContent: 'center',
-        paddingTop: 'max(1.25rem, env(safe-area-inset-top))',
-        paddingBottom: 'max(1.25rem, env(safe-area-inset-bottom))',
-        paddingLeft: '0.75rem', paddingRight: '0.75rem',
+        paddingTop: 'max(1rem, env(safe-area-inset-top))',
+        paddingBottom: 'max(1rem, env(safe-area-inset-bottom))',
+        paddingLeft: '1rem', paddingRight: '1rem',
       }}>
       <div onClick={e => e.stopPropagation()}
         style={{ background: 'var(--c2)', border: '1px solid var(--gold)', maxWidth: 620, width: '100%', margin: 'auto 0' }}>
         {/* 헤더 */}
-        <div style={{ padding: '0.85rem 1.1rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', background: 'var(--c2)' }}>
+        <div style={{ padding: '1rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', background: 'var(--c2)' }}>
           <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>{isEdit ? '✎ 시음회 수정' : '+ 새 시음회 만들기'}</p>
           <button onClick={() => !saving && onClose()} style={{ background: 'none', border: 'none', color: 'var(--tx3)', cursor: 'pointer', fontSize: '1.1rem' }}>✕</button>
         </div>
 
         {/* 본문 */}
-        <div style={{ padding: '1.1rem', display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+        <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
           <div>
             <span style={label}>제목 *</span>
             <input style={inp} type="text" value={title} onChange={e => setTitle(e.target.value)} placeholder="예: 6월 13일 시음회" autoFocus />
           </div>
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.6rem' }}>
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.5rem' }}>
             <div>
               <span style={label}>날짜 *</span>
               <input style={inp} type="date" value={eventDate} onChange={e => setEventDate(e.target.value)} />
@@ -176,21 +176,21 @@ function CreateEventModal({ onClose, onCreated, editEvent }: { onClose: () => vo
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem', gap: '0.5rem', flexWrap: 'wrap' }}>
               <span style={label}>시음 보틀 ({bottles.length})</span>
               <button onClick={addBottle} type="button" className="mono"
-                style={{ background: 'transparent', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '0.25rem 0.6rem', cursor: 'pointer', fontSize: '0.6rem', letterSpacing: '0.06em' }}>
+                style={{ background: 'transparent', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '0 0.5rem', cursor: 'pointer', fontSize: '0.6rem', letterSpacing: '0.06em' }}>
                 + 보틀 추가
               </button>
             </div>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               {bottles.map((b, i) => (
-                <div key={i} style={{ padding: '0.6rem 0.7rem', background: 'var(--c3)', border: '1px solid var(--bd2)' }}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.4rem' }}>
+                <div key={i} style={{ padding: '0.5rem 0.5rem', background: 'var(--c3)', border: '1px solid var(--bd2)' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
                     <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.08em' }}>BOTTLE {i + 1}</p>
                     {bottles.length > 1 && (
                       <button onClick={() => removeBottle(i)} type="button" className="mono"
                         style={{ background: 'none', border: 'none', color: '#cf7e7e', cursor: 'pointer', fontSize: '0.6rem' }}>✕ 제거</button>
                     )}
                   </div>
-                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.45rem' }}>
+                  <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.5rem' }}>
                     <div>
                       <span style={{ ...label, fontSize: '0.5rem' }}>이름 *</span>
                       <input style={{ ...inp, fontSize: '0.72rem' }} type="text" value={b.name} onChange={e => updateBottle(i, { name: e.target.value })} placeholder="Glen Grant 18" />
@@ -223,7 +223,7 @@ function CreateEventModal({ onClose, onCreated, editEvent }: { onClose: () => vo
         </div>
 
         {/* 액션 */}
-        <div style={{ padding: '0.85rem 1.1rem', borderTop: '1px solid var(--bd)', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexWrap: 'wrap', background: 'var(--c2)' }} className="m-confirm-actions">
+        <div style={{ padding: '1rem 1rem', borderTop: '1px solid var(--bd)', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexWrap: 'wrap', background: 'var(--c2)' }} className="m-confirm-actions">
           <button className="btn-ghost" onClick={onClose} disabled={saving} style={{ fontSize: '0.72rem' }}>취소</button>
           <button className="btn-gold" onClick={submit} disabled={saving} style={{ fontSize: '0.72rem' }}>
             {saving ? <span className="spinner" style={{ borderTopColor: '#fff' }} /> : null}
@@ -395,8 +395,8 @@ export default function EventPage() {
   // ── 리스트 모드 ──
   if (!activeEventId) {
     return (
-      <div className="m-page fade-up" style={{ maxWidth: 860, margin: '0 auto', padding: '2rem 1.5rem' }}>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
+      <div className="m-page fade-up" style={{ maxWidth: 860, margin: '0 auto', padding: '1.5rem 1.5rem' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.5rem' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <h1 className="display" style={{ fontSize: '2rem', color: 'var(--tx)' }}>
               🍶 시음회
@@ -408,7 +408,7 @@ export default function EventPage() {
           <button
             onClick={() => setCreateOpen(true)}
             className="btn-gold"
-            style={{ flexShrink: 0, fontSize: '0.75rem', padding: '0.55rem 0.95rem', justifyContent: 'center' }}>
+            style={{ flexShrink: 0, fontSize: '0.75rem', padding: '0.5rem 1rem', justifyContent: 'center' }}>
             + 시음회 만들기
           </button>
         </div>
@@ -419,18 +419,18 @@ export default function EventPage() {
           <p className="mono" style={{ fontSize: '0.75rem', color: 'var(--tx3)' }}>등록된 시음회가 없어요. <b style={{ color: 'var(--gold)' }}>+ 시음회 만들기</b> 로 첫 이벤트를 등록하세요.</p>
         )}
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: 'var(--bd)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', background: 'transparent' }}>
           {list.map(ev => {
             const d = daysUntil(ev.event_date)
             const status = d > 0 ? `D-${d}` : d === 0 ? 'TODAY' : '지난 이벤트'
             return (
               <button key={ev.id} onClick={() => openEvent(ev.id)}
-                style={{ background: 'var(--c2)', border: 'none', cursor: 'pointer', padding: '1rem 1.1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1rem', textAlign: 'left' }}>
+                style={{ background: 'var(--c2)', border: 'none', cursor: 'pointer', padding: '1rem 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1.5rem', textAlign: 'left' }}>
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p className="display" style={{ fontSize: '1.05rem', color: 'var(--tx)', marginBottom: '0.2rem', lineHeight: 1.3 }}>{ev.title}</p>
+                  <p className="display" style={{ fontSize: '1.05rem', color: 'var(--tx)', marginBottom: '0', lineHeight: 1.3 }}>{ev.title}</p>
                   <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)' }}>{fmtDate(ev.event_date)} · {ev.featured_bottles.length}개 보틀</p>
                 </div>
-                <span className="mono" style={{ fontSize: '0.6rem', color: d >= 0 ? 'var(--gold)' : 'var(--tx3)', border: `1px solid ${d >= 0 ? 'var(--gold)' : 'var(--bd)'}`, padding: '0.2rem 0.55rem', flexShrink: 0 }}>
+                <span className="mono" style={{ fontSize: '0.6rem', color: d >= 0 ? 'var(--gold)' : 'var(--tx3)', border: `1px solid ${d >= 0 ? 'var(--gold)' : 'var(--bd)'}`, padding: '0 0.5rem', flexShrink: 0 }}>
                   {status}
                 </span>
               </button>
@@ -454,7 +454,7 @@ export default function EventPage() {
 
   // ── 상세 모드 ──
   if (loading || !detail) {
-    return <div className="m-page" style={{ padding: '2rem', textAlign: 'center' }}>
+    return <div className="m-page" style={{ padding: '1.5rem', textAlign: 'center' }}>
       <p className="mono" style={{ fontSize: '0.7rem', color: 'var(--tx3)' }}>이벤트 불러오는 중...</p>
     </div>
   }
@@ -500,7 +500,7 @@ export default function EventPage() {
   }
 
   return (
-    <div className="m-page fade-up" style={{ maxWidth: 920, margin: '0 auto', padding: '2rem 1.5rem' }}>
+    <div className="m-page fade-up" style={{ maxWidth: 920, margin: '0 auto', padding: '1.5rem 1.5rem' }}>
       {/* 뒤로 */}
       <button onClick={() => useStore.setState({ activeEventId: null })} className="mono"
         style={{ background: 'transparent', border: 'none', color: 'var(--tx3)', cursor: 'pointer', fontSize: '0.7rem', marginBottom: '1rem', padding: 0 }}>
@@ -508,18 +508,18 @@ export default function EventPage() {
       </button>
 
       {/* 헤더 */}
-      <div style={{ marginBottom: '2rem', paddingBottom: '1rem', borderBottom: '1px solid var(--bd)' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.4rem', flexWrap: 'wrap' }}>
-          <span className="mono" style={{ fontSize: '0.62rem', color: d >= 0 ? 'var(--gold)' : 'var(--tx3)', border: `1px solid ${d >= 0 ? 'var(--gold)' : 'var(--bd)'}`, padding: '0.2rem 0.55rem', letterSpacing: '0.08em' }}>
+      <div style={{ marginBottom: '1.5rem', paddingBottom: '1rem', borderBottom: '1px solid var(--bd)' }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
+          <span className="mono" style={{ fontSize: '0.62rem', color: d >= 0 ? 'var(--gold)' : 'var(--tx3)', border: `1px solid ${d >= 0 ? 'var(--gold)' : 'var(--bd)'}`, padding: '0 0.5rem', letterSpacing: '0.08em' }}>
             {d > 0 ? `D-${d}` : d === 0 ? 'TODAY' : '지난 이벤트'}
           </span>
           <span className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)' }}>호스트 · {ev.host_nickname}</span>
         </div>
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.75rem', flexWrap: 'wrap' }}>
-          <h1 className="display" style={{ fontSize: '1.8rem', color: 'var(--tx)', marginBottom: '0.3rem', lineHeight: 1.25, flex: 1, minWidth: 0 }}>{ev.title}</h1>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <h1 className="display" style={{ fontSize: '1.8rem', color: 'var(--tx)', marginBottom: '0', lineHeight: 1.25, flex: 1, minWidth: 0 }}>{ev.title}</h1>
           {isHost && (
             <button onClick={() => setEditOpen(true)} className="mono"
-              style={{ flexShrink: 0, background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.66rem', padding: '0.35rem 0.7rem', letterSpacing: '0.05em' }}>
+              style={{ flexShrink: 0, background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.66rem', padding: '0 0.5rem', letterSpacing: '0.05em' }}>
               ✎ 시음회 수정
             </button>
           )}
@@ -531,22 +531,22 @@ export default function EventPage() {
       {/* ── 라이브 결과 보드 (호스트 전용, 노트 1개 이상) ── */}
       {isHost && ranked.length > 0 && (
         <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', marginBottom: '1.5rem' }}>
-          <div style={{ padding: '0.7rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
             <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
               📊 라이브 결과 · 노트 {totalNotes}개 <span style={{ color: 'var(--tx3)' }}>· 🔒 호스트 전용</span>
             </p>
             <button onClick={shareResult} className="mono"
-              style={{ background: 'transparent', border: '1px solid var(--gold)', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.6rem', padding: '0.25rem 0.6rem', letterSpacing: '0.05em' }}>
+              style={{ background: 'transparent', border: '1px solid var(--gold)', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.6rem', padding: '0 0.5rem', letterSpacing: '0.05em' }}>
               ↗ 결과 공유
             </button>
           </div>
 
           {/* 우승 보틀 */}
           {winner && winner.n > 0 && (
-            <div style={{ padding: '0.85rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(139,92,246,0.06)' }}>
+            <div style={{ padding: '1rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', alignItems: 'center', gap: '0.5rem', background: 'rgba(139,92,246,0.06)' }}>
               <span style={{ fontSize: '1.6rem' }}>🥇</span>
               <div style={{ flex: 1, minWidth: 0 }}>
-                <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.15rem' }}>오늘의 우승 보틀</p>
+                <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0' }}>오늘의 우승 보틀</p>
                 <p className="display" style={{ fontSize: '1.15rem', color: 'var(--tx)', lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{winner.bottle.name}</p>
               </div>
               <span className="display" style={{ fontSize: '1.5rem', color: 'var(--gold)', flexShrink: 0 }}>{winner.avg}<span style={{ fontSize: '0.55rem', color: 'var(--tx3)' }}>/100</span></span>
@@ -554,15 +554,15 @@ export default function EventPage() {
           )}
 
           {/* 순위 막대 그래프 */}
-          <div style={{ padding: '0.85rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+          <div style={{ padding: '1rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {ranked.map((s, idx) => {
               const div = divisiveness(s.stdev)
               const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `${idx + 1}`
               return (
                 <div key={s.index}>
-                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: '0.5rem', marginBottom: '0', flexWrap: 'wrap' }}>
                     <span style={{ fontSize: '0.78rem', color: 'var(--tx)', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
-                      <span style={{ marginRight: '0.35rem' }}>{medal}</span>{s.bottle.name}
+                      <span style={{ marginRight: '0' }}>{medal}</span>{s.bottle.name}
                     </span>
                     <span style={{ display: 'flex', alignItems: 'baseline', gap: '0.5rem', flexShrink: 0 }}>
                       <span className="mono" style={{ fontSize: '0.55rem', color: div.color }}>{s.n}명 · {div.label}</span>
@@ -581,7 +581,7 @@ export default function EventPage() {
 
       {/* 비호스트 — 결과는 호스트만 집계 안내 (노트가 있을 때) */}
       {!isHost && totalNotes > 0 && (
-        <div style={{ border: '1px dashed var(--bd2)', background: 'var(--c3)', marginBottom: '1.5rem', padding: '0.85rem 1rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+        <div style={{ border: '1px dashed var(--bd2)', background: 'var(--c3)', marginBottom: '1.5rem', padding: '1rem 1rem', display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
           <span style={{ fontSize: '1.1rem' }}>🔒</span>
           <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx3)', lineHeight: 1.7 }}>
             종합 결과(순위·우승·평균)는 <b style={{ color: 'var(--gold)' }}>호스트</b>만 볼 수 있어요.<br />
@@ -591,7 +591,7 @@ export default function EventPage() {
       )}
 
       {/* 보틀별 카드 + 참여자 노트 */}
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem' }}>
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
         {ev.featured_bottles.map((b, i) => {
           const bottleLogs = detail.logs.filter(l => l.event_bottle_index === i)
           const avg = bottleLogs.length
@@ -599,7 +599,7 @@ export default function EventPage() {
             : null
           return (
             <div key={i} style={{ border: '1px solid var(--bd2)', background: 'var(--c2)' }}>
-              <div style={{ width: '100%', padding: '0.85rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.85rem', flexWrap: 'wrap' }}>
+              <div style={{ width: '100%', padding: '1rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>
                 {/* 보틀 썸네일 (사용자 업로드) */}
                 <BottleThumb
                   bottle={b}
@@ -608,11 +608,11 @@ export default function EventPage() {
                   onRemove={() => removeBottleImage(i)}
                 />
                 <div style={{ flex: 1, minWidth: 0 }}>
-                  <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.15rem' }}>
+                  <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0' }}>
                     Bottle {i + 1}
                   </p>
                   <p className="display" style={{ fontSize: '1.15rem', color: 'var(--tx)', lineHeight: 1.25 }}>{b.name}</p>
-                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginTop: '0.15rem' }}>
+                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginTop: '0' }}>
                     {[b.distillery, b.age, b.region].filter(Boolean).join(' · ')}
                   </p>
                 </div>
@@ -630,28 +630,28 @@ export default function EventPage() {
                   아직 작성된 노트가 없어요. 첫 노트를 남겨주세요.
                 </p>
               ) : (
-                <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: 'var(--bd)' }}>
+                <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', background: 'transparent' }}>
                   {bottleLogs.map(l => {
                     const isMine = !!currentUserId && l.user_id === currentUserId
                     const isConfirming = confirmDeleteId === l.id
                     const isDeleting = deletingLogId === l.id
                     return (
-                    <div key={l.id} style={{ background: isMine ? 'rgba(139,92,246,0.05)' : 'var(--c2)', padding: '0.75rem 1rem', borderLeft: isMine ? '2px solid var(--gold)' : '2px solid transparent' }}>
-                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
+                    <div key={l.id} style={{ background: isMine ? 'rgba(139,92,246,0.05)' : 'var(--c2)', padding: '1rem 1rem', borderLeft: isMine ? '2px solid var(--gold)' : '2px solid transparent' }}>
+                      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0', flexWrap: 'wrap' }}>
                         <span className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)' }}>
-                          @{l.author_nickname}{isMine && <span style={{ marginLeft: '0.3rem', fontSize: '0.55rem', color: 'var(--tx3)' }}>(나)</span>}
+                          @{l.author_nickname}{isMine && <span style={{ marginLeft: '0', fontSize: '0.55rem', color: 'var(--tx3)' }}>(나)</span>}
                         </span>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
                           {isMine && (
-                            <div style={{ display: 'flex', gap: '0.25rem' }}>
+                            <div style={{ display: 'flex', gap: '0.5rem' }}>
                               <button onClick={() => editLog(l)} title="수정"
                                 disabled={isDeleting}
-                                style={{ background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.65rem', padding: '0.2rem 0.45rem', lineHeight: 1, fontFamily: 'var(--mono)' }}>
+                                style={{ background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.65rem', padding: '0 0.5rem', lineHeight: 1, fontFamily: 'var(--mono)' }}>
                                 ✎
                               </button>
                               <button onClick={() => deleteLog(l)} title={isConfirming ? '한 번 더 누르면 삭제' : '삭제'}
                                 disabled={isDeleting}
-                                style={{ background: isConfirming ? 'rgba(207,126,126,0.18)' : 'transparent', border: `1px solid ${isConfirming ? '#cf7e7e' : 'var(--bd2)'}`, color: isConfirming ? '#cf7e7e' : 'var(--tx3)', cursor: isDeleting ? 'wait' : 'pointer', fontSize: '0.65rem', padding: '0.2rem 0.45rem', lineHeight: 1, fontFamily: 'var(--mono)' }}>
+                                style={{ background: isConfirming ? 'rgba(207,126,126,0.18)' : 'transparent', border: `1px solid ${isConfirming ? '#cf7e7e' : 'var(--bd2)'}`, color: isConfirming ? '#cf7e7e' : 'var(--tx3)', cursor: isDeleting ? 'wait' : 'pointer', fontSize: '0.65rem', padding: '0 0.5rem', lineHeight: 1, fontFamily: 'var(--mono)' }}>
                                 {isDeleting ? '...' : isConfirming ? '한번 더' : '🗑'}
                               </button>
                             </div>
@@ -661,7 +661,7 @@ export default function EventPage() {
                       </div>
                       {l.comment && <p style={{ fontSize: '0.75rem', color: 'var(--tx)', lineHeight: 1.65, whiteSpace: 'pre-wrap' }}>{l.comment}</p>}
                       {(l.nose || l.palate || l.finish) && (
-                        <div style={{ marginTop: '0.4rem', display: 'flex', flexDirection: 'column', gap: '0.2rem' }}>
+                        <div style={{ marginTop: '0.5rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                           {l.nose && <p style={{ fontSize: '0.68rem', color: 'var(--tx2)', lineHeight: 1.55 }}><span style={{ color: 'var(--gold)' }}>🌸</span> {l.nose}</p>}
                           {l.palate && <p style={{ fontSize: '0.68rem', color: 'var(--tx2)', lineHeight: 1.55 }}><span style={{ color: 'var(--gold)' }}>🥃</span> {l.palate}</p>}
                           {l.finish && <p style={{ fontSize: '0.68rem', color: 'var(--tx2)', lineHeight: 1.55 }}><span style={{ color: 'var(--gold)' }}>✨</span> {l.finish}</p>}
@@ -672,7 +672,7 @@ export default function EventPage() {
                 </div>
               )}
 
-              <div style={{ padding: '0.7rem 1rem', borderTop: '1px solid var(--bd)' }}>
+              <div style={{ padding: '0.5rem 1rem', borderTop: '1px solid var(--bd)' }}>
                 <button onClick={() => addNoteForBottle(b, i)} className="btn-outline-gold"
                   style={{ width: '100%', justifyContent: 'center', fontSize: '0.72rem' }}>
                   + 내 시음 노트 추가

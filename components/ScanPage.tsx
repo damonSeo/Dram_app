@@ -35,14 +35,14 @@ const COMMON_GARNISH  = ['Lemon twist','Orange twist','Cherry','Olive','Mint','D
 /* ── styles ─────────────────────────────────────────────────────────────────── */
 
 const S = {
-  wrapper: { maxWidth: 760, margin: '0 auto', padding: '2rem 1.5rem' } as React.CSSProperties,
-  section: { border: '1px solid var(--bd)', background: 'var(--c2)', marginBottom: '1px' } as React.CSSProperties,
-  hdr: { padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.1em', color: 'var(--tx2)', textTransform: 'uppercase' as const },
+  wrapper: { maxWidth: 760, margin: '0 auto', padding: '1.5rem 1.5rem' } as React.CSSProperties,
+  section: { border: '1px solid var(--bd)', background: 'var(--c2)', marginBottom: '0' } as React.CSSProperties,
+  hdr: { padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.1em', color: 'var(--tx2)', textTransform: 'uppercase' as const },
   body: { padding: '1rem' } as React.CSSProperties,
-  row2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: 'var(--bd)', marginBottom: '1px' } as React.CSSProperties,
-  cell: { background: 'var(--c2)', padding: '0.75rem' } as React.CSSProperties,
-  label: { fontFamily: 'var(--mono)', fontSize: '0.6rem', color: 'var(--tx3)', letterSpacing: '0.08em', marginBottom: '0.35rem', textTransform: 'uppercase' as const },
-  chips: { display: 'flex', flexWrap: 'wrap' as const, gap: '0.3rem', marginTop: '0.45rem' },
+  row2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem', background: 'transparent', marginBottom: '0' } as React.CSSProperties,
+  cell: { background: 'var(--c2)', padding: '1rem' } as React.CSSProperties,
+  label: { fontFamily: 'var(--mono)', fontSize: '0.6rem', color: 'var(--tx3)', letterSpacing: '0.08em', marginBottom: '0', textTransform: 'uppercase' as const },
+  chips: { display: 'flex', flexWrap: 'wrap' as const, gap: '0.5rem', marginTop: '0.5rem' },
 }
 
 type InputMode = 'scan' | 'manual' | 'quick'
@@ -215,8 +215,8 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
     <div className="fade-up">
       {/* 보틀 힌트 — 이벤트에서 진입 시 */}
       {currentBottleHint?.brand && (
-        <div style={{ padding: '0.6rem 0.85rem', background: currentBottleHint.isEvent ? 'var(--gp)' : 'var(--c3)', border: `1px solid ${currentBottleHint.isEvent ? 'var(--gold)' : 'var(--bd)'}`, marginBottom: '0.85rem', borderLeft: '3px solid var(--gold)' }}>
-          <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.2rem' }}>
+        <div style={{ padding: '0.5rem 1rem', background: currentBottleHint.isEvent ? 'var(--gp)' : 'var(--c3)', border: `1px solid ${currentBottleHint.isEvent ? 'var(--gold)' : 'var(--bd)'}`, marginBottom: '1rem', borderLeft: '3px solid var(--gold)' }}>
+          <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0' }}>
             {currentBottleHint.isEvent ? '🍶 시음회 보틀' : '🥃 현재 보틀'}
           </p>
           <p style={{ fontSize: '0.85rem', color: 'var(--tx)' }}>
@@ -233,19 +233,19 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
       </p>
 
       {/* 필드 탭 — 향 / 맛 / 여운 (시인성 강화) */}
-      <div style={{ display: 'flex', gap: '1px', background: 'var(--bd)', marginBottom: '0.6rem' }}>
+      <div style={{ display: 'flex', gap: '0.5rem', background: 'transparent', marginBottom: '0.5rem' }}>
         {NPF_FIELDS.map(f => {
           const cnt = picks[f.key].length
           const sel = field === f.key
           return (
             <button key={f.key} onClick={() => setField(f.key)} className="mono"
               style={{
-                flex: 1, padding: '0.75rem 0.4rem', border: 'none', cursor: 'pointer',
+                flex: 1, padding: '1rem 0.5rem', border: 'none', cursor: 'pointer',
                 background: sel ? 'var(--gp)' : 'var(--c2)',
                 color: sel ? 'var(--gold)' : 'var(--tx2)',
                 fontSize: '0.8rem', letterSpacing: '0.04em', fontWeight: 600,
                 borderBottom: sel ? '3px solid var(--gold)' : '3px solid transparent',
-                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.2rem',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem',
               }}>
               <span style={{ fontSize: '1.15rem' }}>{f.icon}</span>
               <span>{f.label}{cnt ? ` · ${cnt}` : ''}</span>
@@ -255,7 +255,7 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
       </div>
 
       {/* 필드 도움말 */}
-      <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.6, marginBottom: '1rem', padding: '0.5rem 0.7rem', background: 'rgba(139,92,246,0.06)', borderLeft: '2px solid var(--gold)' }}>
+      <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.6, marginBottom: '1rem', padding: '0.5rem 0.5rem', background: 'rgba(139,92,246,0.06)', borderLeft: '2px solid var(--gold)' }}>
         💡 {fieldHelp}
       </p>
 
@@ -265,18 +265,18 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
       </p>
 
       {/* 카테고리 탭 — 5개가 한 줄에 균등 배치 (스크롤 없이 한눈에) */}
-      <div style={{ display: 'flex', gap: '1px', background: 'var(--bd)', marginBottom: '1px' }}>
+      <div style={{ display: 'flex', gap: '0.5rem', background: 'transparent', marginBottom: '0' }}>
         {FLAVOR_TABS.map(t => {
           const sel = tab === t.key
           return (
             <button key={t.key} onClick={() => setTab(t.key)} className="mono quick-cat-tab"
               style={{
-                flex: '1 1 0', minWidth: 0, padding: '0.55rem 0.25rem', border: 'none', cursor: 'pointer',
+                flex: '1 1 0', minWidth: 0, padding: '0.5rem 0', border: 'none', cursor: 'pointer',
                 background: sel ? 'rgba(139,92,246,0.18)' : 'var(--c3)',
                 color: sel ? 'var(--gold)' : 'var(--tx2)',
                 fontSize: '0.62rem', letterSpacing: '0.02em',
                 borderBottom: sel ? '2px solid var(--gold)' : '2px solid transparent',
-                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.15rem',
+                display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem',
                 fontWeight: sel ? 600 : 400,
                 overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap',
               }}>
@@ -288,8 +288,8 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
       </div>
 
       {/* 서브 칩 — 활성 필드에 추가 (이모지 + 라벨로 직관적 표시) */}
-      <div style={{ background: 'var(--c2)', border: '1px solid var(--bd)', padding: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.45rem', marginBottom: '1rem', maxHeight: 340, overflowY: 'auto' }}>
-        <p className="mono" style={{ width: '100%', fontSize: '0.58rem', color: 'var(--tx3)', letterSpacing: '0.06em', marginBottom: '0.35rem' }}>
+      <div style={{ background: 'var(--c2)', border: '1px solid var(--bd)', padding: '1rem', display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem', maxHeight: 340, overflowY: 'auto' }}>
+        <p className="mono" style={{ width: '100%', fontSize: '0.58rem', color: 'var(--tx3)', letterSpacing: '0.06em', marginBottom: '0' }}>
           {active.icon} {active.label} · {field === 'nose' ? '향' : field === 'palate' ? '맛' : '여운'} 단계에서 어울리는 칩 {activeChips.length}개
         </p>
         {activeChips.map((c, i) => {
@@ -297,7 +297,7 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
           const sel = fieldPicks.includes(tagged)
           return (
             <button key={`${c.label}-${i}`} onClick={() => toggle(tagged)} className={`chip${sel ? ' active' : ''}`}
-              style={{ fontSize: '0.82rem', padding: '0.5rem 0.85rem', display: 'inline-flex', alignItems: 'center', gap: '0.35rem' }}>
+              style={{ fontSize: '0.82rem', padding: '0.5rem 1rem', display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
               <span style={{ fontSize: '1rem' }}>{c.emoji}</span>
               {c.label}
             </button>
@@ -307,13 +307,13 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
 
       {/* 선택 미리보기 (필드별) */}
       {totalCount > 0 && (
-        <div style={{ padding: '0.85rem 1rem', background: 'var(--c3)', border: '1px solid var(--gold)', marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '0.55rem' }}>
+        <div style={{ padding: '1rem 1rem', background: 'var(--c3)', border: '1px solid var(--gold)', marginBottom: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
           <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
             ✓ 내가 고른 노트 (총 {totalCount}개)
           </p>
           {NPF_FIELDS.map(f => picks[f.key].length > 0 && (
             <div key={f.key}>
-              <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx2)', marginBottom: '0.2rem' }}>
+              <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx2)', marginBottom: '0' }}>
                 {f.icon} {f.label} ({picks[f.key].length})
               </p>
               <p style={{ fontSize: '0.82rem', color: 'var(--tx)', lineHeight: 1.6 }}>{picks[f.key].join(', ')}</p>
@@ -322,8 +322,8 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
         </div>
       )}
 
-      <div className="m-grid-collapse" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '0.75rem' }}>
-        <button className="btn-gold" style={{ flex: '1 1 200px', justifyContent: 'center', padding: '0.85rem' }}
+      <div className="m-grid-collapse" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', marginBottom: '1rem' }}>
+        <button className="btn-gold" style={{ flex: '1 1 200px', justifyContent: 'center', padding: '1rem' }}
           onClick={() => onApply(picks)} disabled={totalCount === 0}>
           ✓ 노트에 적용 · 다음 단계 →
         </button>
@@ -335,17 +335,17 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
         )}
       </div>
 
-      <details style={{ background: 'var(--c3)', border: '1px solid var(--bd)', padding: '0.6rem 0.85rem' }}>
+      <details style={{ background: 'var(--c3)', border: '1px solid var(--bd)', padding: '0.5rem 1rem' }}>
         <summary className="mono" style={{ fontSize: '0.64rem', color: 'var(--gold)', cursor: 'pointer', letterSpacing: '0.04em' }}>
           ❓ 처음이라면 — 빠른 노트 사용법
         </summary>
-        <ol style={{ fontSize: '0.72rem', color: 'var(--tx2)', lineHeight: 1.85, paddingLeft: '1.2rem', marginTop: '0.45rem' }}>
+        <ol style={{ fontSize: '0.72rem', color: 'var(--tx2)', lineHeight: 1.85, paddingLeft: '1rem', marginTop: '0.5rem' }}>
           <li>위쪽 <b style={{ color: 'var(--gold)' }}>향 · 맛 · 여운</b> 중 어느 단계인지 고릅니다.</li>
           <li>카테고리(🍇 과일 · 🌿 식물 · 🔥 스파이스 · 🍫 달콤 · 🍂 자연향) 중 가까운 것을 선택합니다. 각 카테고리에 향·맛·여운에 어울리는 칩이 자동으로 모입니다.</li>
           <li>해당 단계에 어울리는 <b>칩(태그)</b>을 눌러 쌓습니다. 여러 개 OK.</li>
           <li>단계를 바꿔가며 향·맛·여운을 채우고, 마지막에 <b>다음 단계 →</b>를 누르세요.</li>
         </ol>
-        <p style={{ fontSize: '0.66rem', color: 'var(--tx3)', marginTop: '0.4rem', lineHeight: 1.6 }}>
+        <p style={{ fontSize: '0.66rem', color: 'var(--tx3)', marginTop: '0.5rem', lineHeight: 1.6 }}>
           정답은 없습니다. 떠오르는 단어를 직관적으로 고르면 그게 본인의 노트예요.
         </p>
       </details>
@@ -816,7 +816,7 @@ function CocktailManual({ photo, setPhoto }: { photo:string|null; setPhoto:(v:st
       <div style={S.section}>
         <div style={S.hdr}>Cocktail Info</div>
         <div style={S.body}>
-          <div style={{...S.cell, marginBottom:'1px'}}>
+          <div style={{...S.cell, marginBottom:'0'}}>
             <p style={S.label}>Cocktail Name</p>
             <input type="text" value={f.name} onChange={(e)=>upd({name:e.target.value})} placeholder="e.g. Old Fashioned, Negroni, Manhattan" />
           </div>
@@ -865,17 +865,17 @@ function CocktailManual({ photo, setPhoto }: { photo:string|null; setPhoto:(v:st
         <div style={S.body}>
           <div style={{marginBottom:'1rem'}}>
             <p style={S.label}>Ingredients</p>
-            <div style={{display:'flex', gap:'1px', marginBottom:'0.5rem'}}>
+            <div style={{display:'flex', gap: '0.5rem', marginBottom:'0.5rem'}}>
               <input type="text" value={f.ingredientInput}
                 onChange={(e)=>upd({ingredientInput:e.target.value})}
                 onKeyDown={(e)=>{ if(e.key==='Enter'){e.preventDefault();addIngredient()} }}
                 placeholder="재료 입력 후 Enter or +" style={{flex:1}} />
-              <button className="btn-outline-gold" style={{padding:'0.4rem 0.75rem'}} onClick={addIngredient}>+</button>
+              <button className="btn-outline-gold" style={{padding:'0.5rem 1rem'}} onClick={addIngredient}>+</button>
             </div>
             {f.ingredients.length > 0 && (
               <div style={S.chips}>
                 {f.ingredients.map((ing) => (
-                  <button key={ing} className="chip active" style={{gap:'0.3rem'}}
+                  <button key={ing} className="chip active" style={{gap:'0.5rem'}}
                     onClick={()=>upd({ingredients:f.ingredients.filter((x)=>x!==ing)})}>
                     {ing} ✕
                   </button>
@@ -908,7 +908,7 @@ function CocktailManual({ photo, setPhoto }: { photo:string|null; setPhoto:(v:st
 function PhotoSection({ photo, setPhoto, photoRef }: { photo:string|null; setPhoto:(v:string|null)=>void; photoRef: React.RefObject<HTMLInputElement | null> }) {
   const { showToast } = useToast()
   return (
-    <div style={{...S.section, marginTop:'1px'}}>
+    <div style={{...S.section, marginTop:'0'}}>
       <div style={S.hdr}>Label Photo</div>
       <div style={S.body}>
         <input ref={photoRef} type="file" accept="image/*" style={{display:'none'}}
@@ -917,9 +917,9 @@ function PhotoSection({ photo, setPhoto, photoRef }: { photo:string|null; setPho
             try { setPhoto(await compressImageToDataUrl(f, 800, 0.75)) } catch { showToast('이미지 처리 실패','err') }
           }} />
         {photo ? (
-          <div style={{display:'flex', alignItems:'flex-start', gap:'1rem'}}>
+          <div style={{display:'flex', alignItems:'flex-start', gap:'1.5rem'}}>
             <img src={photo} alt="label" style={{width:100, height:100, objectFit:'cover', border:'1px solid var(--bd)'}} />
-            <div style={{display:'flex', flexDirection:'column', gap:'0.4rem'}}>
+            <div style={{display:'flex', flexDirection:'column', gap:'0.5rem'}}>
               <button className="btn-ghost" style={{fontSize:'0.7rem'}} onClick={()=>photoRef.current?.click()}>변경</button>
               <button className="btn-ghost" style={{fontSize:'0.7rem', color:'#cf7e7e'}} onClick={()=>setPhoto(null)}>제거</button>
             </div>
@@ -1147,7 +1147,7 @@ export default function ScanPage() {
 
   const modeBtn = (m: InputMode, icon: string, label: string) => (
     <button onClick={() => { setMode(m); setScanMode(m) }} className="mono" style={{
-      flex:1, padding:'0.65rem', border:'none', cursor:'pointer',
+      flex:1, padding:'0.5rem', border:'none', cursor:'pointer',
       background: mode===m ? 'var(--gp)' : 'var(--c2)',
       color: mode===m ? 'var(--gold)' : 'var(--tx2)',
       fontSize:'0.72rem', letterSpacing:'0.08em', textTransform:'uppercase',
@@ -1174,7 +1174,7 @@ export default function ScanPage() {
   return (
     <div className="m-page" style={S.wrapper}>
       {/* Mode toggle */}
-      <div style={{display:'flex', gap:'1px', marginBottom:'1.5rem', background:'var(--bd)', flexWrap:'wrap'}}>
+      <div style={{display:'flex', gap: '0.5rem', marginBottom:'1.5rem', background: 'transparent', flexWrap:'wrap'}}>
         {modeBtn('scan','⬡','Scan Label')}
         {modeBtn('manual','✎','Manual Input')}
         {modeBtn('quick','✦','빠른 노트')}
@@ -1215,8 +1215,8 @@ export default function ScanPage() {
             style={{
               border:`1px dashed ${dragOver?'var(--gold)':'var(--bd2)'}`,
               background: dragOver ? 'var(--gp)' : 'var(--c2)',
-              padding:'2.5rem 1.5rem', textAlign:'center',
-              cursor:'pointer', transition:'all 0.2s', marginBottom:'1px',
+              padding:'1.5rem 1.5rem', textAlign:'center',
+              cursor:'pointer', transition:'all 0.2s', marginBottom:'0',
             }}
           >
             <input ref={fileInputRef} type="file" accept="image/*" style={{display:'none'}}
@@ -1227,20 +1227,20 @@ export default function ScanPage() {
               <>
                 <p className="display" style={{fontSize:'2.5rem', color:'var(--bd2)', marginBottom:'0.5rem'}}>⬡</p>
                 <p className="mono" style={{fontSize:'0.72rem', color:'var(--tx2)'}}>Drop image or click to upload</p>
-                <p style={{fontSize:'0.7rem', color:'var(--tx3)', marginTop:'0.25rem'}}>JPG · PNG · WEBP</p>
+                <p style={{fontSize:'0.7rem', color:'var(--tx3)', marginTop:'0'}}>JPG · PNG · WEBP</p>
               </>
             )}
           </div>
 
           {preview && !scanning && !scanDone && (
-            <button className="btn-gold" style={{width:'100%', justifyContent:'center', marginBottom:'1px'}} onClick={runOcr}>
+            <button className="btn-gold" style={{width:'100%', justifyContent:'center', marginBottom:'0'}} onClick={runOcr}>
               ✦ Analyze Label
             </button>
           )}
 
           {scanning && (
-            <div style={{border:'1px solid var(--bd)', background:'var(--c2)', padding:'1rem', marginBottom:'1px'}}>
-              <div style={{display:'flex', alignItems:'center', gap:'0.75rem', marginBottom:'0.6rem'}}>
+            <div style={{border:'1px solid var(--bd)', background:'var(--c2)', padding:'1rem', marginBottom:'0'}}>
+              <div style={{display:'flex', alignItems:'center', gap:'0.5rem', marginBottom:'0.5rem'}}>
                 <span className="spinner" />
                 <span className="mono" style={{fontSize:'0.72rem', color:'var(--gold)'}}>{progLabel}</span>
               </div>
@@ -1254,21 +1254,21 @@ export default function ScanPage() {
             <div className="fade-up">
               {/* FAISS 비주얼 매칭 — 내 아카이브/뉴스 레퍼런스 유사 보틀 */}
               {visualMatches.length > 0 && (
-                <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', marginBottom: '1px' }}>
-                  <div style={{ padding: '0.55rem 0.9rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
+                <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', marginBottom: '0' }}>
+                  <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
                     <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                       🧬 비주얼 매칭 (FAISS) — 유사 보틀
                     </p>
                   </div>
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: 'var(--bd)' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', background: 'transparent' }}>
                     {visualMatches.map((m, i) => (
-                      <div key={i} style={{ display: 'flex', gap: '0.7rem', alignItems: 'center', padding: '0.6rem 0.9rem', background: 'var(--c2)' }}>
+                      <div key={i} style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', padding: '0.5rem 1rem', background: 'var(--c2)' }}>
                         {m.image_url
                           ? <img src={m.image_url} alt="" style={{ width: 38, height: 38, objectFit: 'cover', flexShrink: 0, border: '1px solid var(--bd)' }} />
                           : <div style={{ width: 38, height: 38, background: 'var(--c3)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.9rem', border: '1px solid var(--bd)' }}>🥃</div>}
                         <div style={{ flex: 1, minWidth: 0 }}>
                           <p style={{ fontSize: '0.78rem', color: 'var(--tx)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{m.name}</p>
-                          <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--tx3)', marginTop: '0.1rem' }}>{m.source}</p>
+                          <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--tx3)', marginTop: '0' }}>{m.source}</p>
                         </div>
                         <span className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', flexShrink: 0 }}>
                           {Math.round(m.similarity * 100)}%
@@ -1279,7 +1279,7 @@ export default function ScanPage() {
                 </div>
               )}
 
-              <div className="m-grid-collapse" style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'1px', background:'var(--bd)', marginBottom:'1px'}}>
+              <div className="m-grid-collapse" style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap: '0.5rem', background: 'transparent', marginBottom:'0'}}>
                 {([['Distillery','brand'],['Region','region'],['Age','age'],['Vintage','vintage'],['ABV','abv'],['Bottler','bottler'],['Cask','cask']] as [string, keyof ScanFields][]).map(([label, key]) => (
                   <div key={key} style={S.cell}>
                     <p style={S.label}>{label}</p>
@@ -1288,7 +1288,7 @@ export default function ScanPage() {
                 ))}
               </div>
 
-              <div className="m-grid-collapse" style={{display:'flex', gap:'1px', marginBottom:'1px', flexWrap:'wrap'}}>
+              <div className="m-grid-collapse" style={{display:'flex', gap: '0.5rem', marginBottom:'0', flexWrap:'wrap'}}>
                 <button className="btn-gold" style={{flex:'1 1 200px', justifyContent:'center'}} onClick={goToTasting}>
                   Next — Add Tasting Notes →
                 </button>
@@ -1305,43 +1305,43 @@ export default function ScanPage() {
 
               {/* 검색 결과 패널 */}
               {searchOpen && (
-                <div className="fade-up" style={{border:'1px solid var(--bd)', background:'var(--c2)', marginBottom:'1px'}}>
-                  <div style={{padding:'0.6rem 1rem', borderBottom:'1px solid var(--bd)', display:'flex', justifyContent:'space-between', alignItems:'center'}}>
+                <div className="fade-up" style={{border:'1px solid var(--bd)', background:'var(--c2)', marginBottom:'0'}}>
+                  <div style={{padding:'0.5rem 1rem', borderBottom:'1px solid var(--bd)', display:'flex', justifyContent:'space-between', alignItems:'center'}}>
                     <div style={{flex:1, minWidth:0, marginRight:'0.5rem'}}>
-                      <p className="mono" style={{fontSize:'0.65rem', color:'var(--gold)', letterSpacing:'0.1em', marginBottom:'0.15rem'}}>🔍 AI 스마트 검색 결과</p>
+                      <p className="mono" style={{fontSize:'0.65rem', color:'var(--gold)', letterSpacing:'0.1em', marginBottom:'0'}}>🔍 AI 스마트 검색 결과</p>
                       {searchQuery && <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap'}}>쿼리: {searchQuery}</p>}
                     </div>
                     <button onClick={()=>setSearchOpen(false)} style={{background:'none', border:'none', color:'var(--tx3)', cursor:'pointer', fontSize:'0.9rem'}}>✕</button>
                   </div>
 
                   {searching && (
-                    <div style={{display:'flex', alignItems:'center', gap:'0.75rem', padding:'1rem'}}>
+                    <div style={{display:'flex', alignItems:'center', gap:'0.5rem', padding:'1rem'}}>
                       <span className="spinner"/><span className="mono" style={{fontSize:'0.72rem', color:'var(--tx2)'}}>Google 검색 중...</span>
                     </div>
                   )}
 
                   {!searching && searchData && (
-                    <div style={{padding:'0.75rem 1rem'}}>
+                    <div style={{padding:'1rem 1rem'}}>
                       {searchData.fallback && (
                         <div style={{display:'flex', flexDirection:'column', gap:'0.5rem'}}>
                           <p className="mono" style={{fontSize:'0.65rem', color:'var(--tx2)', marginBottom:'0.5rem'}}>브라우저에서 직접 검색하시겠어요?</p>
-                          <a href={searchData.googleUrl} target="_blank" rel="noopener noreferrer" style={{display:'flex', alignItems:'center', gap:'0.5rem', padding:'0.6rem 0.9rem', border:'1px solid var(--bd)', color:'var(--tx)', textDecoration:'none', fontSize:'0.8rem', background:'var(--c3)'}}>🛒 Google Shopping 검색 →</a>
-                          <a href={searchData.lensUrl} target="_blank" rel="noopener noreferrer" style={{display:'flex', alignItems:'center', gap:'0.5rem', padding:'0.6rem 0.9rem', border:'1px solid var(--bd)', color:'var(--tx)', textDecoration:'none', fontSize:'0.8rem', background:'var(--c3)'}}>🔎 Google 웹 검색 →</a>
+                          <a href={searchData.googleUrl} target="_blank" rel="noopener noreferrer" style={{display:'flex', alignItems:'center', gap:'0.5rem', padding:'0.5rem 1rem', border:'1px solid var(--bd)', color:'var(--tx)', textDecoration:'none', fontSize:'0.8rem', background:'var(--c3)'}}>🛒 Google Shopping 검색 →</a>
+                          <a href={searchData.lensUrl} target="_blank" rel="noopener noreferrer" style={{display:'flex', alignItems:'center', gap:'0.5rem', padding:'0.5rem 1rem', border:'1px solid var(--bd)', color:'var(--tx)', textDecoration:'none', fontSize:'0.8rem', background:'var(--c3)'}}>🔎 Google 웹 검색 →</a>
                         </div>
                       )}
                       {searchData.shopping && searchData.shopping.length > 0 && (
                         <div style={{marginBottom:'1rem'}}>
-                          <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0.6rem', textTransform:'uppercase'}}>🛒 구매처</p>
-                          <div style={{display:'flex', flexDirection:'column', gap:'1px'}}>
+                          <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0.5rem', textTransform:'uppercase'}}>🛒 구매처</p>
+                          <div style={{display:'flex', flexDirection:'column', gap: '0.5rem'}}>
                             {searchData.shopping.map((r,i) => (
                               <a key={i} href={r.link} target="_blank" rel="noopener noreferrer"
-                                style={{display:'flex', alignItems:'center', gap:'0.75rem', padding:'0.6rem 0.75rem', background:'var(--c3)', textDecoration:'none'}}
+                                style={{display:'flex', alignItems:'center', gap:'0.5rem', padding:'0.5rem 1rem', background:'var(--c3)', textDecoration:'none'}}
                                 onMouseEnter={(e)=>{(e.currentTarget as HTMLAnchorElement).style.background='var(--c4)'}}
                                 onMouseLeave={(e)=>{(e.currentTarget as HTMLAnchorElement).style.background='var(--c3)'}}>
-                                {r.imageUrl && <img src={r.imageUrl} alt="" style={{width:44, height:44, objectFit:'contain', flexShrink:0, background:'#fff', padding:'2px'}} />}
+                                {r.imageUrl && <img src={r.imageUrl} alt="" style={{width:44, height:44, objectFit:'contain', flexShrink:0, background:'#fff', padding:'0'}} />}
                                 <div style={{flex:1, minWidth:0}}>
                                   <p style={{fontSize:'0.78rem', color:'var(--tx)', lineHeight:1.4, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap'}}>{r.title}</p>
-                                  <p className="mono" style={{fontSize:'0.62rem', color:'var(--tx2)', marginTop:'0.2rem'}}>{r.source}</p>
+                                  <p className="mono" style={{fontSize:'0.62rem', color:'var(--tx2)', marginTop:'0'}}>{r.source}</p>
                                 </div>
                                 {r.price && <span className="mono" style={{fontSize:'0.75rem', color:'var(--gold)', flexShrink:0}}>{r.price}</span>}
                               </a>
@@ -1351,23 +1351,23 @@ export default function ScanPage() {
                       )}
                       {searchData.organic && searchData.organic.length > 0 && (
                         <div>
-                          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.6rem'}}>
+                          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.5rem'}}>
                             <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', letterSpacing:'0.08em', textTransform:'uppercase'}}>📰 리뷰 & 정보</p>
                             {scanFields.brand && (
-                              <button onClick={()=>openDistilleryInfo(scanFields.brand)} className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', background:'none', border:'1px solid var(--bd)', padding:'0.25rem 0.5rem', cursor:'pointer', letterSpacing:'0.08em'}}>
+                              <button onClick={()=>openDistilleryInfo(scanFields.brand)} className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', background:'none', border:'1px solid var(--bd)', padding:'0 0.5rem', cursor:'pointer', letterSpacing:'0.08em'}}>
                                 🏛 {scanFields.brand} 증류소 →
                               </button>
                             )}
                           </div>
-                          <div style={{display:'flex', flexDirection:'column', gap:'1px'}}>
+                          <div style={{display:'flex', flexDirection:'column', gap: '0.5rem'}}>
                             {searchData.organic.map((r,i) => (
                               <a key={i} href={r.link} target="_blank" rel="noopener noreferrer"
-                                style={{display:'block', padding:'0.6rem 0.75rem', background:'var(--c3)', textDecoration:'none'}}
+                                style={{display:'block', padding:'0.5rem 1rem', background:'var(--c3)', textDecoration:'none'}}
                                 onMouseEnter={(e)=>{(e.currentTarget as HTMLAnchorElement).style.background='var(--c4)'}}
                                 onMouseLeave={(e)=>{(e.currentTarget as HTMLAnchorElement).style.background='var(--c3)'}}>
-                                <p style={{fontSize:'0.78rem', color:'var(--tx)', lineHeight:1.4, marginBottom:'0.2rem'}}>{r.title}</p>
+                                <p style={{fontSize:'0.78rem', color:'var(--tx)', lineHeight:1.4, marginBottom:'0'}}>{r.title}</p>
                                 {r.snippet && <p style={{fontSize:'0.7rem', color:'var(--tx2)', lineHeight:1.5, overflow:'hidden', display:'-webkit-box', WebkitLineClamp:2, WebkitBoxOrient:'vertical'}}>{r.snippet}</p>}
-                                <p className="mono" style={{fontSize:'0.58rem', color:'var(--gold)', marginTop:'0.25rem'}}>{r.source}</p>
+                                <p className="mono" style={{fontSize:'0.58rem', color:'var(--gold)', marginTop:'0'}}>{r.source}</p>
                               </a>
                             ))}
                           </div>
@@ -1386,11 +1386,11 @@ export default function ScanPage() {
       {mode === 'manual' && (
         <div className="fade-up">
           {/* Spirit type selector */}
-          <div style={{marginBottom:'1.25rem'}}>
+          <div style={{marginBottom:'1.5rem'}}>
             <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.5rem'}}>
               Spirit Type
             </p>
-            <div style={{display:'flex', gap:'1px', background:'var(--bd)'}}>
+            <div style={{display:'flex', gap: '0.5rem', background: 'transparent'}}>
               {spiritBtn('whisky','🥃','Whisky')}
               {spiritBtn('bourbon','🌽','Bourbon')}
               {spiritBtn('cognac','🍇','Cognac')}
@@ -1410,9 +1410,9 @@ export default function ScanPage() {
         <div onClick={()=>!bottleLoading && setBottleOpen(false)} style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.78)', zIndex:1000, display:'flex', alignItems:'center', justifyContent:'center', padding:'1rem'}}>
           <div className="m-modal-panel fade-up" onClick={(e)=>e.stopPropagation()} style={{background:'var(--c2)', border:'1px solid var(--gold)', maxWidth:680, width:'100%', maxHeight:'88vh', overflowY:'auto'}}>
             {/* 헤더 */}
-            <div style={{padding:'0.85rem 1.1rem', borderBottom:'1px solid var(--bd)', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'0.5rem', position:'sticky', top:0, background:'var(--c2)', zIndex:1}}>
+            <div style={{padding:'1rem 1rem', borderBottom:'1px solid var(--bd)', display:'flex', justifyContent:'space-between', alignItems:'center', gap:'0.5rem', position:'sticky', top:0, background:'var(--c2)', zIndex:1}}>
               <div style={{flex:1, minWidth:0}}>
-                <p className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', letterSpacing:'0.18em', textTransform:'uppercase', marginBottom:'0.2rem'}}>🧪 Bottle Research</p>
+                <p className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', letterSpacing:'0.18em', textTransform:'uppercase', marginBottom:'0'}}>🧪 Bottle Research</p>
                 <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap'}}>Image + OCR + Google + News + Gemini</p>
               </div>
 
@@ -1423,7 +1423,7 @@ export default function ScanPage() {
                     disabled={bottleLoading}
                     className="mono"
                     style={{
-                      padding:'0.3rem 0.55rem', background: bottleLang === l ? 'var(--gp)' : 'transparent',
+                      padding:'0 0.5rem', background: bottleLang === l ? 'var(--gp)' : 'transparent',
                       color: bottleLang === l ? 'var(--gold)' : 'var(--tx3)',
                       border:'none', cursor: bottleLoading ? 'wait' : 'pointer',
                       fontSize:'0.55rem', letterSpacing:'0.08em', textTransform:'uppercase',
@@ -1440,20 +1440,20 @@ export default function ScanPage() {
 
             {/* 로딩 */}
             {bottleLoading && (
-              <div style={{padding:'2.5rem 1.5rem', textAlign:'center'}}>
+              <div style={{padding:'1.5rem 1.5rem', textAlign:'center'}}>
                 <span className="spinner" style={{width:24, height:24, borderWidth:3}}/>
-                <p className="mono" style={{fontSize:'0.65rem', color:'var(--tx2)', marginTop:'0.85rem', letterSpacing:'0.05em'}}>{bottleStatus}</p>
+                <p className="mono" style={{fontSize:'0.65rem', color:'var(--tx2)', marginTop:'1rem', letterSpacing:'0.05em'}}>{bottleStatus}</p>
               </div>
             )}
 
             {/* 결과 */}
             {!bottleLoading && bottleProfile && (
-              <div style={{padding:'1rem 1.1rem'}}>
+              <div style={{padding:'1rem 1rem'}}>
                 {/* 식별 이름 + 신뢰도 + 검증 */}
-                <div style={{marginBottom:'1.1rem'}}>
-                  <div style={{display:'flex', alignItems:'center', gap:'0.4rem', marginBottom:'0.5rem', flexWrap:'wrap'}}>
+                <div style={{marginBottom:'1rem'}}>
+                  <div style={{display:'flex', alignItems:'center', gap:'0.5rem', marginBottom:'0.5rem', flexWrap:'wrap'}}>
                     <span className="mono" style={{
-                      fontSize:'0.55rem', padding:'0.18rem 0.5rem',
+                      fontSize:'0.55rem', padding:'0 0.5rem',
                       background: bottleProfile.confidence === 'high' ? 'var(--gp)' : bottleProfile.confidence === 'medium' ? 'rgba(255,255,255,0.06)' : 'rgba(207,126,126,0.15)',
                       color: bottleProfile.confidence === 'high' ? 'var(--gold)' : bottleProfile.confidence === 'medium' ? 'var(--tx2)' : '#cf7e7e',
                       border:`1px solid ${bottleProfile.confidence === 'high' ? 'var(--gold)' : bottleProfile.confidence === 'medium' ? 'var(--bd2)' : '#cf7e7e'}`,
@@ -1473,7 +1473,7 @@ export default function ScanPage() {
                       }[m]
                       return (
                         <span className="mono" style={{
-                          fontSize:'0.55rem', padding:'0.18rem 0.5rem',
+                          fontSize:'0.55rem', padding:'0 0.5rem',
                           background: cfg.bg, color: cfg.fg, border: `1px solid ${cfg.bd}`,
                           letterSpacing:'0.08em', textTransform:'uppercase',
                         }}>
@@ -1483,22 +1483,22 @@ export default function ScanPage() {
                     })()}
 
                     {bottleProfile.rarity && (
-                      <span className="mono" style={{fontSize:'0.55rem', padding:'0.18rem 0.5rem', border:'1px solid var(--bd)', color:'var(--tx3)', letterSpacing:'0.06em', textTransform:'uppercase'}}>
+                      <span className="mono" style={{fontSize:'0.55rem', padding:'0 0.5rem', border:'1px solid var(--bd)', color:'var(--tx3)', letterSpacing:'0.06em', textTransform:'uppercase'}}>
                         {bottleProfile.rarity}
                       </span>
                     )}
                   </div>
                   <h2 className="display" style={{fontSize:'1.45rem', color:'var(--tx)', lineHeight:1.25}}>{bottleProfile.identified_name}</h2>
                   {bottleProfile.release_info && (
-                    <p className="mono" style={{fontSize:'0.62rem', color:'var(--gold)', marginTop:'0.3rem'}}>{bottleProfile.release_info}</p>
+                    <p className="mono" style={{fontSize:'0.62rem', color:'var(--gold)', marginTop:'0'}}>{bottleProfile.release_info}</p>
                   )}
 
                   {/* 검증 노트 */}
                   {bottleProfile.verification?.note && (
-                    <div style={{marginTop:'0.6rem', padding:'0.55rem 0.75rem', background:'var(--c3)', borderLeft:`2px solid ${bottleProfile.verification.distillery_bottler_match === 'confirmed' ? 'var(--gold)' : bottleProfile.verification.distillery_bottler_match === 'conflicting' ? '#cf7e7e' : 'var(--bd2)'}`}}>
+                    <div style={{marginTop:'0.5rem', padding:'0.5rem 1rem', background:'var(--c3)', borderLeft:`2px solid ${bottleProfile.verification.distillery_bottler_match === 'confirmed' ? 'var(--gold)' : bottleProfile.verification.distillery_bottler_match === 'conflicting' ? '#cf7e7e' : 'var(--bd2)'}`}}>
                       <p style={{fontSize:'0.72rem', color:'var(--tx2)', lineHeight:1.6}}>{bottleProfile.verification.note}</p>
                       {bottleProfile.verification.conflicts && bottleProfile.verification.conflicts.length > 0 && (
-                        <ul style={{listStyle:'none', marginTop:'0.4rem'}}>
+                        <ul style={{listStyle:'none', marginTop:'0.5rem'}}>
                           {bottleProfile.verification.conflicts.map((c, i) => (
                             <li key={i} style={{fontSize:'0.66rem', color:'#cf7e7e', lineHeight:1.6}}>⚠ {c}</li>
                           ))}
@@ -1510,16 +1510,16 @@ export default function ScanPage() {
                   {/* Whiskybase 매칭 */}
                   {bottleProfile.whiskybase && bottleProfile.whiskybase.status !== 'none' && (
                     <div style={{
-                      marginTop:'0.6rem', padding:'0.6rem 0.8rem',
+                      marginTop:'0.5rem', padding:'0.5rem 1rem',
                       background: bottleProfile.whiskybase.status === 'exact' ? 'var(--gp)' : 'var(--c3)',
                       border:`1px solid ${bottleProfile.whiskybase.status === 'exact' ? 'var(--gold)' : 'var(--bd2)'}`,
                     }}>
-                      <div style={{display:'flex', alignItems:'center', gap:'0.4rem', marginBottom:'0.3rem', flexWrap:'wrap'}}>
+                      <div style={{display:'flex', alignItems:'center', gap:'0.5rem', marginBottom:'0', flexWrap:'wrap'}}>
                         <span className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase'}}>
                           🗄 Whiskybase
                         </span>
                         <span className="mono" style={{
-                          fontSize:'0.5rem', padding:'0.1rem 0.4rem',
+                          fontSize:'0.5rem', padding:'0 0.5rem',
                           border:`1px solid ${bottleProfile.whiskybase.status === 'exact' ? 'var(--gold)' : 'var(--bd2)'}`,
                           color: bottleProfile.whiskybase.status === 'exact' ? 'var(--gold)' : 'var(--tx2)',
                           letterSpacing:'0.06em', textTransform:'uppercase',
@@ -1543,7 +1543,7 @@ export default function ScanPage() {
                 </div>
 
                 {/* 핵심 스펙 */}
-                <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(120px, 1fr))', gap:'1px', background:'var(--bd)', marginBottom:'1.1rem'}}>
+                <div style={{display:'grid', gridTemplateColumns:'repeat(auto-fit, minmax(120px, 1fr))', gap: '0.5rem', background: 'transparent', marginBottom:'1rem'}}>
                   {[
                     ['Distillery', bottleProfile.distillery],
                     ['Bottler', bottleProfile.bottler],
@@ -1553,8 +1553,8 @@ export default function ScanPage() {
                     ['ABV', bottleProfile.abv],
                     ['Cask', bottleProfile.cask],
                   ].filter(([_,v]) => v).map(([label, v]) => (
-                    <div key={label as string} style={{background:'var(--c2)', padding:'0.55rem 0.7rem'}}>
-                      <p className="mono" style={{fontSize:'0.5rem', color:'var(--tx3)', letterSpacing:'0.08em', textTransform:'uppercase', marginBottom:'0.15rem'}}>{label}</p>
+                    <div key={label as string} style={{background:'var(--c2)', padding:'0.5rem 0.5rem'}}>
+                      <p className="mono" style={{fontSize:'0.5rem', color:'var(--tx3)', letterSpacing:'0.08em', textTransform:'uppercase', marginBottom:'0'}}>{label}</p>
                       <p style={{fontSize:'0.78rem', color:'var(--tx)'}}>{v}</p>
                     </div>
                   ))}
@@ -1562,24 +1562,24 @@ export default function ScanPage() {
 
                 {/* 가격 */}
                 {bottleProfile.price_estimate && (
-                  <div style={{padding:'0.7rem 0.9rem', background:'var(--c3)', border:'1px solid var(--bd)', marginBottom:'1.1rem'}}>
-                    <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.25rem'}}>💰 가격 추정</p>
+                  <div style={{padding:'0.5rem 1rem', background:'var(--c3)', border:'1px solid var(--bd)', marginBottom:'1rem'}}>
+                    <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0'}}>💰 가격 추정</p>
                     <p style={{fontSize:'0.82rem', color:'var(--tx)'}}>{bottleProfile.price_estimate}</p>
                   </div>
                 )}
 
                 {/* 개요 */}
                 {bottleProfile.description && (
-                  <div style={{marginBottom:'1.1rem'}}>
-                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.45rem'}}>Overview</p>
+                  <div style={{marginBottom:'1rem'}}>
+                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.5rem'}}>Overview</p>
                     <p style={{fontSize:'0.82rem', color:'var(--tx)', lineHeight:1.75}}>{bottleProfile.description}</p>
                   </div>
                 )}
 
                 {/* 향·맛·여운 */}
                 {bottleProfile.flavor_profile && (
-                  <div style={{marginBottom:'1.1rem'}}>
-                    <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.45rem', gap:'0.5rem', flexWrap:'wrap'}}>
+                  <div style={{marginBottom:'1rem'}}>
+                    <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.5rem', gap:'0.5rem', flexWrap:'wrap'}}>
                       <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase'}}>Flavor Profile</p>
                       <button
                         onClick={() => {
@@ -1597,7 +1597,7 @@ export default function ScanPage() {
                         }}
                         className="mono"
                         style={{background:'transparent', border:'1px solid var(--gold)', color:'var(--gold)',
-                          padding:'0.3rem 0.65rem', cursor:'pointer', fontSize:'0.58rem', letterSpacing:'0.04em'}}>
+                          padding:'0 0.5rem', cursor:'pointer', fontSize:'0.58rem', letterSpacing:'0.04em'}}>
                         📋 노트 참고로 가져오기
                       </button>
                     </div>
@@ -1607,8 +1607,8 @@ export default function ScanPage() {
                         ['🥃 Palate', bottleProfile.flavor_profile.palate],
                         ['✨ Finish', bottleProfile.flavor_profile.finish],
                       ].filter(([_,v]) => v).map(([lbl, v]) => (
-                        <div key={lbl as string} style={{padding:'0.55rem 0.8rem', background:'var(--c3)', borderLeft:'2px solid var(--gold)'}}>
-                          <p className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', marginBottom:'0.2rem', letterSpacing:'0.05em'}}>{lbl}</p>
+                        <div key={lbl as string} style={{padding:'0.5rem 1rem', background:'var(--c3)', borderLeft:'2px solid var(--gold)'}}>
+                          <p className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', marginBottom:'0', letterSpacing:'0.05em'}}>{lbl}</p>
                           <p style={{fontSize:'0.75rem', color:'var(--tx)', lineHeight:1.65}}>{v}</p>
                         </div>
                       ))}
@@ -1618,14 +1618,14 @@ export default function ScanPage() {
 
                 {/* 직접 본문을 읽은 출처 표시 */}
                 {bottleProfile.articles_fetched && bottleProfile.articles_fetched.length > 0 && (
-                  <div style={{marginBottom:'1.1rem', padding:'0.6rem 0.85rem', background:'var(--gp)', border:'1px solid var(--bd2)'}}>
-                    <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.4rem'}}>
+                  <div style={{marginBottom:'1rem', padding:'0.5rem 1rem', background:'var(--gp)', border:'1px solid var(--bd2)'}}>
+                    <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.5rem'}}>
                       📖 직접 본문 확인한 출처 ({bottleProfile.articles_fetched.length})
                     </p>
-                    <div style={{display:'flex', flexWrap:'wrap', gap:'0.3rem'}}>
+                    <div style={{display:'flex', flexWrap:'wrap', gap:'0.5rem'}}>
                       {bottleProfile.articles_fetched.map((a, i) => (
                         <a key={i} href={a.link} target="_blank" rel="noopener noreferrer" className="mono"
-                          style={{fontSize:'0.55rem', padding:'0.2rem 0.5rem', background:'var(--c2)', border:'1px solid var(--bd)', color:'var(--gold)', textDecoration:'none', letterSpacing:'0.04em', transition:'all 0.15s'}}
+                          style={{fontSize:'0.55rem', padding:'0 0.5rem', background:'var(--c2)', border:'1px solid var(--bd)', color:'var(--gold)', textDecoration:'none', letterSpacing:'0.04em', transition:'all 0.15s'}}
                           onMouseEnter={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--gold)' }}
                           onMouseLeave={e => { (e.currentTarget as HTMLAnchorElement).style.borderColor = 'var(--bd)' }}>
                           {a.source} ↗
@@ -1637,42 +1637,42 @@ export default function ScanPage() {
 
                 {/* 외부 리뷰에서 찾은 테이스팅 노트 */}
                 {bottleProfile.tasting_notes_found && bottleProfile.tasting_notes_found.length > 0 && (
-                  <div style={{marginBottom:'1.1rem'}}>
-                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.45rem'}}>
+                  <div style={{marginBottom:'1rem'}}>
+                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.5rem'}}>
                       📝 발견된 외부 노트 ({bottleProfile.tasting_notes_found.length})
                     </p>
                     <div style={{display:'flex', flexDirection:'column', gap:'0.5rem'}}>
                       {bottleProfile.tasting_notes_found.map((n, i) => (
-                        <div key={i} style={{padding:'0.7rem 0.85rem', background:'var(--c3)', border:'1px solid var(--bd)'}}>
-                          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.4rem', gap:'0.5rem', flexWrap:'wrap'}}>
+                        <div key={i} style={{padding:'0.5rem 1rem', background:'var(--c3)', border:'1px solid var(--bd)'}}>
+                          <div style={{display:'flex', justifyContent:'space-between', alignItems:'center', marginBottom:'0.5rem', gap:'0.5rem', flexWrap:'wrap'}}>
                             <span className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', letterSpacing:'0.06em', textTransform:'uppercase'}}>
                               {n.link ? (
                                 <a href={n.link} target="_blank" rel="noopener noreferrer" style={{color:'var(--gold)', textDecoration:'none'}}>{n.source} ↗</a>
                               ) : n.source}
                             </span>
                             {n.rating && (
-                              <span className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', border:'1px solid var(--gold)', padding:'0.1rem 0.4rem', letterSpacing:'0.06em'}}>
+                              <span className="mono" style={{fontSize:'0.55rem', color:'var(--gold)', border:'1px solid var(--gold)', padding:'0 0.5rem', letterSpacing:'0.06em'}}>
                                 ★ {n.rating}
                               </span>
                             )}
                           </div>
                           {n.nose && (
-                            <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.6, marginBottom:'0.25rem'}}>
-                              <span style={{color:'var(--gold)', fontFamily:'var(--mono)', fontSize:'0.62rem', marginRight:'0.35rem'}}>🌸 NOSE</span>{n.nose}
+                            <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.6, marginBottom:'0'}}>
+                              <span style={{color:'var(--gold)', fontFamily:'var(--mono)', fontSize:'0.62rem', marginRight:'0'}}>🌸 NOSE</span>{n.nose}
                             </p>
                           )}
                           {n.palate && (
-                            <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.6, marginBottom:'0.25rem'}}>
-                              <span style={{color:'var(--gold)', fontFamily:'var(--mono)', fontSize:'0.62rem', marginRight:'0.35rem'}}>🥃 PALATE</span>{n.palate}
+                            <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.6, marginBottom:'0'}}>
+                              <span style={{color:'var(--gold)', fontFamily:'var(--mono)', fontSize:'0.62rem', marginRight:'0'}}>🥃 PALATE</span>{n.palate}
                             </p>
                           )}
                           {n.finish && (
-                            <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.6, marginBottom:'0.25rem'}}>
-                              <span style={{color:'var(--gold)', fontFamily:'var(--mono)', fontSize:'0.62rem', marginRight:'0.35rem'}}>✨ FINISH</span>{n.finish}
+                            <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.6, marginBottom:'0'}}>
+                              <span style={{color:'var(--gold)', fontFamily:'var(--mono)', fontSize:'0.62rem', marginRight:'0'}}>✨ FINISH</span>{n.finish}
                             </p>
                           )}
                           {n.overall && (
-                            <p style={{fontSize:'0.7rem', color:'var(--tx2)', lineHeight:1.6, marginTop:'0.4rem', fontStyle:'italic'}}>
+                            <p style={{fontSize:'0.7rem', color:'var(--tx2)', lineHeight:1.6, marginTop:'0.5rem', fontStyle:'italic'}}>
                               "{n.overall}"
                             </p>
                           )}
@@ -1684,16 +1684,16 @@ export default function ScanPage() {
 
                 {/* 매칭 뉴스 */}
                 {bottleProfile.news_matches.length > 0 && (
-                  <div style={{marginBottom:'1.1rem'}}>
-                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.45rem'}}>📰 관련 뉴스 / 리뷰</p>
-                    <div style={{display:'flex', flexDirection:'column', gap:'1px', background:'var(--bd)'}}>
+                  <div style={{marginBottom:'1rem'}}>
+                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.5rem'}}>📰 관련 뉴스 / 리뷰</p>
+                    <div style={{display:'flex', flexDirection:'column', gap: '0.5rem', background: 'transparent'}}>
                       {bottleProfile.news_matches.map((n,i) => (
                         <a key={i} href={n.link} target="_blank" rel="noopener noreferrer"
-                          style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:'0.6rem', padding:'0.55rem 0.8rem', background:'var(--c2)', textDecoration:'none', transition:'background 0.15s'}}
+                          style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:'0.5rem', padding:'0.5rem 1rem', background:'var(--c2)', textDecoration:'none', transition:'background 0.15s'}}
                           onMouseEnter={e=>(e.currentTarget as HTMLAnchorElement).style.background='var(--c3)'}
                           onMouseLeave={e=>(e.currentTarget as HTMLAnchorElement).style.background='var(--c2)'}>
                           <div style={{flex:1, minWidth:0}}>
-                            <p className="mono" style={{fontSize:'0.5rem', color:'var(--gold)', letterSpacing:'0.06em', marginBottom:'0.15rem'}}>{n.source}</p>
+                            <p className="mono" style={{fontSize:'0.5rem', color:'var(--gold)', letterSpacing:'0.06em', marginBottom:'0'}}>{n.source}</p>
                             <p style={{fontSize:'0.72rem', color:'var(--tx)', lineHeight:1.3}}>{n.title}</p>
                           </div>
                           <span style={{color:'var(--gold)', fontSize:'0.75rem', flexShrink:0}}>↗</span>
@@ -1705,17 +1705,17 @@ export default function ScanPage() {
 
                 {/* 참고 자료 */}
                 {bottleProfile.references.length > 0 && (
-                  <div style={{marginBottom:'1.1rem'}}>
-                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.45rem'}}>🔗 참고 (Google)</p>
-                    <div style={{display:'flex', flexDirection:'column', gap:'1px', background:'var(--bd)'}}>
+                  <div style={{marginBottom:'1rem'}}>
+                    <p className="mono" style={{fontSize:'0.55rem', color:'var(--tx3)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.5rem'}}>🔗 참고 (Google)</p>
+                    <div style={{display:'flex', flexDirection:'column', gap: '0.5rem', background: 'transparent'}}>
                       {bottleProfile.references.map((r,i) => (
                         <a key={i} href={r.link} target="_blank" rel="noopener noreferrer"
-                          style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:'0.6rem', padding:'0.5rem 0.8rem', background:'var(--c2)', textDecoration:'none', transition:'background 0.15s'}}
+                          style={{display:'flex', justifyContent:'space-between', alignItems:'center', gap:'0.5rem', padding:'0.5rem 1rem', background:'var(--c2)', textDecoration:'none', transition:'background 0.15s'}}
                           onMouseEnter={e=>(e.currentTarget as HTMLAnchorElement).style.background='var(--c3)'}
                           onMouseLeave={e=>(e.currentTarget as HTMLAnchorElement).style.background='var(--c2)'}>
                           <div style={{flex:1, minWidth:0}}>
                             <p style={{fontSize:'0.7rem', color:'var(--tx)', lineHeight:1.3, overflow:'hidden', textOverflow:'ellipsis', whiteSpace:'nowrap'}}>{r.title}</p>
-                            <p className="mono" style={{fontSize:'0.5rem', color:'var(--tx3)', marginTop:'0.1rem'}}>{r.source}</p>
+                            <p className="mono" style={{fontSize:'0.5rem', color:'var(--tx3)', marginTop:'0'}}>{r.source}</p>
                           </div>
                           <span style={{color:'var(--gold)', fontSize:'0.7rem', flexShrink:0}}>↗</span>
                         </a>
@@ -1726,8 +1726,8 @@ export default function ScanPage() {
 
                 {/* AI 노트 */}
                 {bottleProfile.ai_note && (
-                  <div style={{padding:'0.65rem 0.9rem', background:'rgba(139,92,246,0.08)', border:'1px dashed var(--bd2)', borderRadius:0}}>
-                    <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.25rem'}}>💡 AI Note</p>
+                  <div style={{padding:'0.5rem 1rem', background:'rgba(139,92,246,0.08)', border:'1px dashed var(--bd2)', borderRadius:0}}>
+                    <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0'}}>💡 AI Note</p>
                     <p style={{fontSize:'0.72rem', color:'var(--tx2)', lineHeight:1.65}}>{bottleProfile.ai_note}</p>
                   </div>
                 )}
@@ -1741,18 +1741,18 @@ export default function ScanPage() {
       {distilleryOpen && (
         <div onClick={()=>setDistilleryOpen(false)} style={{position:'fixed', inset:0, background:'rgba(0,0,0,0.75)', zIndex:1000, display:'flex', alignItems:'center', justifyContent:'center', padding:'1rem'}}>
           <div className="m-modal-panel fade-up" onClick={(e)=>e.stopPropagation()} style={{background:'var(--c2)', border:'1px solid var(--bd)', maxWidth:640, width:'100%', maxHeight:'85vh', overflowY:'auto'}}>
-            <div style={{padding:'0.75rem 1rem', borderBottom:'1px solid var(--bd)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'var(--c2)', zIndex:1}}>
+            <div style={{padding:'1rem 1rem', borderBottom:'1px solid var(--bd)', display:'flex', justifyContent:'space-between', alignItems:'center', position:'sticky', top:0, background:'var(--c2)', zIndex:1}}>
               <div style={{display:'flex', alignItems:'center', gap:'0.5rem'}}>
                 <p className="mono" style={{fontSize:'0.65rem', color:'var(--gold)', letterSpacing:'0.12em', textTransform:'uppercase'}}>🏛 Distillery Info</p>
                 {distilleryVerified && !distilleryLoading && (
-                  <span className="mono" style={{fontSize:'0.55rem', color:'#9bd6a3', background:'rgba(120,180,120,0.12)', border:'1px solid rgba(120,180,120,0.4)', padding:'0.15rem 0.4rem', letterSpacing:'0.08em', textTransform:'uppercase'}}>✓ Verified</span>
+                  <span className="mono" style={{fontSize:'0.55rem', color:'#9bd6a3', background:'rgba(120,180,120,0.12)', border:'1px solid rgba(120,180,120,0.4)', padding:'0 0.5rem', letterSpacing:'0.08em', textTransform:'uppercase'}}>✓ Verified</span>
                 )}
               </div>
               <button onClick={()=>setDistilleryOpen(false)} style={{background:'none', border:'none', color:'var(--tx3)', cursor:'pointer', fontSize:'1rem'}}>✕</button>
             </div>
 
             {distilleryLoading && (
-              <div style={{display:'flex', flexDirection:'column', alignItems:'center', gap:'0.75rem', padding:'2.5rem 1rem'}}>
+              <div style={{display:'flex', flexDirection:'column', alignItems:'center', gap:'0.5rem', padding:'1.5rem 1rem'}}>
                 <span className="spinner"/>
                 <p className="mono" style={{fontSize:'0.72rem', color:'var(--gold)'}}>{distilleryName}</p>
                 <p className="mono" style={{fontSize:'0.65rem', color:'var(--tx2)', textAlign:'center'}}>{distilleryStatus||'정보 조회 중...'}</p>
@@ -1761,35 +1761,35 @@ export default function ScanPage() {
 
             {!distilleryLoading && distilleryInfo && (
               <div style={{padding:'1rem'}}>
-                <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0.3rem'}}>
+                <p className="mono" style={{fontSize:'0.6rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0'}}>
                   {[distilleryInfo.country, distilleryInfo.region].filter(Boolean).join(' · ')||'—'}
                 </p>
-                <p className="display" style={{fontSize:'1.6rem', color:'var(--tx)', lineHeight:1.2, marginBottom:'0.75rem'}}>{distilleryInfo.name||distilleryName}</p>
-                <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap:'1px', background:'var(--bd)', marginBottom:'1rem'}}>
+                <p className="display" style={{fontSize:'1.6rem', color:'var(--tx)', lineHeight:1.2, marginBottom:'1rem'}}>{distilleryInfo.name||distilleryName}</p>
+                <div style={{display:'grid', gridTemplateColumns:'1fr 1fr', gap: '0.5rem', background: 'transparent', marginBottom:'1rem'}}>
                   {([['설립',distilleryInfo.founded],['소유',distilleryInfo.owner]] as [string,string|null|undefined][]).map(([label,val])=>(
-                    <div key={label} style={{background:'var(--c2)', padding:'0.6rem 0.75rem'}}>
-                      <p className="mono" style={{fontSize:'0.58rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0.2rem', textTransform:'uppercase'}}>{label}</p>
+                    <div key={label} style={{background:'var(--c2)', padding:'0.5rem 1rem'}}>
+                      <p className="mono" style={{fontSize:'0.58rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0', textTransform:'uppercase'}}>{label}</p>
                       <p style={{fontSize:'0.82rem', color:'var(--tx)'}}>{val||'—'}</p>
                     </div>
                   ))}
                 </div>
-                {distilleryInfo.style && <div style={{marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0.3rem', textTransform:'uppercase'}}>스타일</p><p style={{fontSize:'0.85rem', color:'var(--tx)', lineHeight:1.55}}>{distilleryInfo.style}</p></div>}
-                {distilleryInfo.signature && <div style={{marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0.3rem', textTransform:'uppercase'}}>시그니처 노트</p><p style={{fontSize:'0.85rem', color:'var(--tx)', lineHeight:1.55}}>{distilleryInfo.signature}</p></div>}
+                {distilleryInfo.style && <div style={{marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0', textTransform:'uppercase'}}>스타일</p><p style={{fontSize:'0.85rem', color:'var(--tx)', lineHeight:1.55}}>{distilleryInfo.style}</p></div>}
+                {distilleryInfo.signature && <div style={{marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0', textTransform:'uppercase'}}>시그니처 노트</p><p style={{fontSize:'0.85rem', color:'var(--tx)', lineHeight:1.55}}>{distilleryInfo.signature}</p></div>}
                 {distilleryInfo.flagships && distilleryInfo.flagships.length > 0 && (
                   <div style={{marginBottom:'1rem'}}>
-                    <p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0.3rem', textTransform:'uppercase'}}>대표 제품</p>
-                    <div style={{display:'flex', flexWrap:'wrap', gap:'0.35rem'}}>{distilleryInfo.flagships.map((f,i)=><span key={i} className="chip active" style={{cursor:'default'}}>{f}</span>)}</div>
+                    <p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0', textTransform:'uppercase'}}>대표 제품</p>
+                    <div style={{display:'flex', flexWrap:'wrap', gap:'0.5rem'}}>{distilleryInfo.flagships.map((f,i)=><span key={i} className="chip active" style={{cursor:'default'}}>{f}</span>)}</div>
                   </div>
                 )}
-                {distilleryInfo.history && <div style={{marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0.3rem', textTransform:'uppercase'}}>역사</p><p style={{fontSize:'0.82rem', color:'var(--tx2)', lineHeight:1.6}}>{distilleryInfo.history}</p></div>}
-                {distilleryInfo.trivia && <div style={{padding:'0.75rem', background:'var(--gp)', border:'1px solid var(--bd)', marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0.3rem', textTransform:'uppercase'}}>💡 Trivia</p><p style={{fontSize:'0.82rem', color:'var(--tx)', lineHeight:1.55}}>{distilleryInfo.trivia}</p></div>}
+                {distilleryInfo.history && <div style={{marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0', textTransform:'uppercase'}}>역사</p><p style={{fontSize:'0.82rem', color:'var(--tx2)', lineHeight:1.6}}>{distilleryInfo.history}</p></div>}
+                {distilleryInfo.trivia && <div style={{padding:'1rem', background:'var(--gp)', border:'1px solid var(--bd)', marginBottom:'1rem'}}><p className="mono" style={{fontSize:'0.6rem', color:'var(--gold)', letterSpacing:'0.08em', marginBottom:'0', textTransform:'uppercase'}}>💡 Trivia</p><p style={{fontSize:'0.82rem', color:'var(--tx)', lineHeight:1.55}}>{distilleryInfo.trivia}</p></div>}
                 {distilleryInfo.sources && distilleryInfo.sources.length > 0 && (
-                  <div style={{marginBottom:'1rem', paddingTop:'0.75rem', borderTop:'1px solid var(--bd)'}}>
-                    <p className="mono" style={{fontSize:'0.58rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0.4rem', textTransform:'uppercase'}}>Verified Sources</p>
-                    <div style={{display:'flex', flexWrap:'wrap', gap:'0.3rem'}}>{distilleryInfo.sources.map((s,i)=><span key={i} className="mono" style={{fontSize:'0.62rem', color:'var(--tx2)', padding:'0.2rem 0.45rem', background:'var(--c3)', border:'1px solid var(--bd)'}}>{s}</span>)}</div>
+                  <div style={{marginBottom:'1rem', paddingTop:'1rem', borderTop:'1px solid var(--bd)'}}>
+                    <p className="mono" style={{fontSize:'0.58rem', color:'var(--tx3)', letterSpacing:'0.08em', marginBottom:'0.5rem', textTransform:'uppercase'}}>Verified Sources</p>
+                    <div style={{display:'flex', flexWrap:'wrap', gap:'0.5rem'}}>{distilleryInfo.sources.map((s,i)=><span key={i} className="mono" style={{fontSize:'0.62rem', color:'var(--tx2)', padding:'0 0.5rem', background:'var(--c3)', border:'1px solid var(--bd)'}}>{s}</span>)}</div>
                   </div>
                 )}
-                <div style={{marginTop:'1rem', display:'flex', gap:'1px'}}>
+                <div style={{marginTop:'1rem', display:'flex', gap: '0.5rem'}}>
                   <a href={`https://www.google.com/search?q=${encodeURIComponent((distilleryInfo.name||distilleryName)+' distillery')}`} target="_blank" rel="noopener noreferrer" className="btn-outline-gold" style={{flex:1, justifyContent:'center', textDecoration:'none'}}>🔍 구글에서 더 보기 →</a>
                 </div>
               </div>

@@ -52,14 +52,14 @@ export default function EmojiKeySelector({ selected, onChange, fields = ['nose',
   const remove = (label: string) => onChange(selected.filter((x) => x !== label))
 
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
+    <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
       {/* 필드 탭 */}
       {fields.length > 1 && (
-        <div style={{ display: 'flex', gap: '1px', background: 'var(--bd)' }}>
+        <div style={{ display: 'flex', gap: '0.5rem', background: 'transparent' }}>
           {fields.map((f) => (
             <button key={f} onClick={() => setActiveField(f)} className="mono"
               style={{
-                flex: 1, padding: '0.45rem', border: 'none', cursor: 'pointer',
+                flex: 1, padding: '0.5rem', border: 'none', cursor: 'pointer',
                 background: activeField === f ? 'var(--gp)' : 'var(--c2)',
                 color: activeField === f ? 'var(--gold)' : 'var(--tx2)',
                 fontSize: '0.65rem', letterSpacing: '0.05em',
@@ -73,16 +73,16 @@ export default function EmojiKeySelector({ selected, onChange, fields = ['nose',
 
       {/* 키워드 칩 그리드 */}
       <div style={{
-        display: 'flex', flexWrap: 'wrap', gap: '0.3rem',
-        padding: '0.6rem', background: 'var(--c3)', border: '1px solid var(--bd)', maxHeight: 280, overflowY: 'auto',
+        display: 'flex', flexWrap: 'wrap', gap: '0.5rem',
+        padding: '0.5rem', background: 'var(--c3)', border: '1px solid var(--bd)', maxHeight: 280, overflowY: 'auto',
       }}>
         {KEY_MAP[activeField].map((k, i) => {
           const sel = isSelected(k.label)
           return (
             <button key={`${k.label}-${i}`} onClick={() => toggle(k.label)} className="mono"
               style={{
-                display: 'inline-flex', alignItems: 'center', gap: '0.25rem',
-                padding: '0.3rem 0.5rem', cursor: 'pointer',
+                display: 'inline-flex', alignItems: 'center', gap: '0.5rem',
+                padding: '0 0.5rem', cursor: 'pointer',
                 background: sel ? 'var(--gold)' : 'var(--c2)',
                 color: sel ? '#000' : 'var(--tx)',
                 border: `1px solid ${sel ? 'var(--gold)' : 'var(--bd)'}`,
@@ -98,20 +98,20 @@ export default function EmojiKeySelector({ selected, onChange, fields = ['nose',
 
       {/* 자유 입력 */}
       {allowCustom && (
-        <div style={{ display: 'flex', gap: '0.4rem' }}>
+        <div style={{ display: 'flex', gap: '0.5rem' }}>
           <input type="text" value={customInput}
             onChange={(e) => setCustomInput(e.target.value)}
             onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); addCustom() } }}
             placeholder="원하는 키워드를 직접 추가 (Enter)"
-            style={{ flex: 1, border: '1px solid var(--bd)', padding: '0.45rem 0.6rem', background: 'var(--c3)', color: 'var(--tx)', fontSize: '0.78rem' }} />
-          <button onClick={addCustom} className="btn-outline-gold" style={{ padding: '0.4rem 0.75rem', fontSize: '0.75rem' }}>+</button>
+            style={{ flex: 1, border: '1px solid var(--bd)', padding: '0.5rem 0.5rem', background: 'var(--c3)', color: 'var(--tx)', fontSize: '0.78rem' }} />
+          <button onClick={addCustom} className="btn-outline-gold" style={{ padding: '0.5rem 1rem', fontSize: '0.75rem' }}>+</button>
         </div>
       )}
 
       {/* 선택된 키 — 선택 순서대로 표시, 위로 이동/제거 가능 */}
       {selected.length > 0 && (
         <div>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.4rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: '0.5rem' }}>
             <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.08em', textTransform: 'uppercase' }}>
               ✓ 선택 순서 ({selected.length})
             </p>
@@ -120,14 +120,14 @@ export default function EmojiKeySelector({ selected, onChange, fields = ['nose',
               전체 삭제
             </button>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.25rem' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {selected.map((label, i) => {
               const emoji = findEmojiForLabel(label, activeField)
               return (
                 <div key={`${label}-${i}`}
                   style={{
                     display: 'flex', alignItems: 'center', gap: '0.5rem',
-                    padding: '0.35rem 0.5rem', background: 'var(--c3)', border: '1px solid var(--bd2)',
+                    padding: '0 0.5rem', background: 'var(--c3)', border: '1px solid var(--bd2)',
                   }}>
                   <span className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', minWidth: 20 }}>
                     {(i + 1).toString().padStart(2, '0')}

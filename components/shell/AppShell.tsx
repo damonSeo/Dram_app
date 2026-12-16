@@ -152,7 +152,7 @@ export default function AppShell({
         {/* ── 상단바: 브레드크럼 · 검색 · 새 노트 ── */}
         <div className="shell-top">
           <button className="shell-mark shell-top-user" onClick={() => go('home')} title="홈으로" aria-label="홈으로"
-            style={{ border: 0, cursor: 'pointer', width: 40, height: 40, minWidth: 40 }}>O</button>
+            style={{ border: 0, cursor: 'pointer', width: 48, height: 48, minWidth: 48 }}>O</button>
           <nav className="shell-crumbs" aria-label="현재 위치">
             <span className="crumb-root">Oak the Record</span>
             <span className="crumb-sep" aria-hidden>/</span>
@@ -194,10 +194,10 @@ export default function AppShell({
           style={{ position: 'fixed', inset: 0, background: 'rgba(5,3,16,0.78)', backdropFilter: 'blur(6px)', zIndex: 2000, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}
           onClick={(e) => { if (e.target === e.currentTarget && !busy) setConfirm({ open: false }) }}>
           <div role="dialog" aria-modal="true" aria-label="저장하지 않은 변경사항" style={{ background: 'var(--solid-panel)', border: '1px solid var(--bd2)', borderRadius: '1.1rem', maxWidth: 440, width: '100%', boxShadow: '0 30px 80px rgba(0,0,0,0.6)' }}>
-            <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--bd)' }}>
+            <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--bd)' }}>
               <p style={{ fontSize: '0.95rem', fontWeight: 600, color: 'var(--tx)' }}>저장하지 않은 변경사항이 있어요</p>
             </div>
-            <div style={{ padding: '1.25rem' }}>
+            <div style={{ padding: '1.5rem' }}>
               <p style={{ color: 'var(--tx)', fontSize: '0.9rem', lineHeight: 1.6, marginBottom: '0.5rem' }}>
                 저장 없이 {confirm.action === 'new' ? '새 노트를 시작' : '다른 화면으로 이동'}할까요?
               </p>
@@ -205,7 +205,7 @@ export default function AppShell({
                 지금 작성 중인 노트가 컬렉션에 저장되지 않았어요.
               </p>
             </div>
-            <div className="m-confirm-actions" style={{ padding: '0.85rem 1.25rem', borderTop: '1px solid var(--bd)', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
+            <div className="m-confirm-actions" style={{ padding: '1rem 1.5rem', borderTop: '1px solid var(--bd)', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexWrap: 'wrap' }}>
               <button className="btn-ghost" disabled={busy} onClick={() => setConfirm({ open: false })}>취소</button>
               <button className="btn-outline-gold" disabled={busy} onClick={saveThenProceed}>
                 {busy ? <span className="spinner" /> : null}저장하고 이동

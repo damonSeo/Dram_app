@@ -33,7 +33,7 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           const c = colorMap[t.type]
           return (
             <div key={t.id} className="fade-up mono" style={{
-              padding: '0.6rem 1rem',
+              padding: '0.5rem 1rem',
               background: c.bg,
               border: `1px solid ${c.border}`,
               color: c.color,

@@ -264,20 +264,20 @@ export default function TastingPage() {
         gridColumn: fullWidth ? '1 / -1' : undefined,
       }}>
         <div style={{
-          padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)',
-          display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.4rem',
+          padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)',
+          display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '0.5rem',
         }}>
           <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>{label}</p>
-          <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
-            <button className="btn-ghost" style={{ fontSize: '0.65rem', padding: '0.25rem 0.6rem' }}
+          <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <button className="btn-ghost" style={{ fontSize: '0.65rem', padding: '0 0.5rem' }}
               onClick={() => setShowKeyPicker(isPickerOpen ? null : field)}>
               {isPickerOpen ? '🔽' : '🎯'} 키 선택
             </button>
-            <button className="btn-ghost" style={{ fontSize: '0.65rem', padding: '0.25rem 0.6rem' }}
+            <button className="btn-ghost" style={{ fontSize: '0.65rem', padding: '0 0.5rem' }}
               onClick={() => openAI(`◈ 요약 — ${label}`, 'compress_note', field, { field, raw: currentLog[field] || '' })}>
               ◈ 요약
             </button>
-            <button className="btn-outline-gold" style={{ fontSize: '0.65rem', padding: '0.25rem 0.6rem' }}
+            <button className="btn-outline-gold" style={{ fontSize: '0.65rem', padding: '0 0.5rem' }}
               onClick={() => openAI(`✦ AI 확장 — ${label}`, 'expand_note', field, { field, raw: currentLog[field] || '', ...aiPayload() })}>
               ✦ AI 확장
             </button>
@@ -286,13 +286,13 @@ export default function TastingPage() {
 
         {/* 이모지 키 선택 패널 */}
         {isPickerOpen && (
-          <div style={{ padding: '0.75rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
+          <div style={{ padding: '1rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
             <EmojiKeySelector
               fields={[field]}
               selected={manualKeys[field]}
               onChange={(next) => setManualKeys((p) => ({ ...p, [field]: next }))}
             />
-            <div style={{ display: 'flex', gap: '0.4rem', marginTop: '0.6rem', justifyContent: 'flex-end' }}>
+            <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.5rem', justifyContent: 'flex-end' }}>
               <button className="btn-ghost" style={{ fontSize: '0.7rem' }} onClick={() => setShowKeyPicker(null)}>취소</button>
               <button className="btn-gold" style={{ fontSize: '0.7rem' }}
                 disabled={manualKeys[field].length === 0}
@@ -303,7 +303,7 @@ export default function TastingPage() {
           </div>
         )}
 
-        <div style={{ padding: '0.75rem 1rem' }}>
+        <div style={{ padding: '1rem 1rem' }}>
           <textarea
             rows={3}
             value={currentLog[field] || ''}
@@ -327,32 +327,32 @@ export default function TastingPage() {
   const meta = [currentLog.age, currentLog.bottler, currentLog.abv, currentLog.region].filter(Boolean).join(' · ')
 
   return (
-    <div className="m-page" style={{ maxWidth: 860, margin: '0 auto', padding: '2rem 1.5rem' }}>
+    <div className="m-page" style={{ maxWidth: 860, margin: '0 auto', padding: '1.5rem 1.5rem' }}>
       {/* Header — 보틀 정보 (편집 가능) */}
       <div style={{ marginBottom: '1.5rem', borderBottom: '1px solid var(--bd)', paddingBottom: '1rem' }}>
         {!editMeta ? (
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1.5rem' }}>
             <div style={{ minWidth: 0 }}>
               <h1 className="display" style={{ fontSize: '2rem', color: 'var(--tx)', lineHeight: 1.2 }}>
                 {currentLog.brand || 'Unnamed Dram'}
               </h1>
-              {meta && <p className="mono" style={{ fontSize: '0.7rem', color: 'var(--tx2)', marginTop: '0.4rem', letterSpacing: '0.05em' }}>{meta}</p>}
+              {meta && <p className="mono" style={{ fontSize: '0.7rem', color: 'var(--tx2)', marginTop: '0.5rem', letterSpacing: '0.05em' }}>{meta}</p>}
             </div>
             <button onClick={() => setEditMeta(true)} className="mono"
               style={{ flexShrink: 0, background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)',
-                padding: '0.4rem 0.7rem', cursor: 'pointer', fontSize: '0.62rem', letterSpacing: '0.06em',
-                display: 'flex', alignItems: 'center', gap: '0.3rem' }}>
+                padding: '0.5rem 0.5rem', cursor: 'pointer', fontSize: '0.62rem', letterSpacing: '0.06em',
+                display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
               ✎ 보틀 정보 수정
             </button>
           </div>
         ) : (
           <div>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
               <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                 보틀 정보 수정
               </p>
               <button onClick={() => setEditMeta(false)} className="mono"
-                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.35rem 0.8rem',
+                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0 1rem',
                   cursor: 'pointer', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.05em' }}>
                 완료
               </button>
@@ -374,7 +374,7 @@ export default function TastingPage() {
                   : ((currentLog as Record<string, unknown>)[key] as string) || ''
                 return (
                   <div key={key}>
-                    <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0.25rem' }}>{lbl}</p>
+                    <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', letterSpacing: '0.06em', textTransform: 'uppercase', marginBottom: '0' }}>{lbl}</p>
                     <input type="text" value={val} placeholder={ph}
                       onChange={(e) => {
                         const v = e.target.value
@@ -384,7 +384,7 @@ export default function TastingPage() {
                           updateCurrentLog({ [key]: v } as Partial<WhiskyLog>)
                         }
                       }}
-                      style={{ width: '100%', padding: '0.5rem 0.65rem', background: 'var(--c3)',
+                      style={{ width: '100%', padding: '0.5rem 0.5rem', background: 'var(--c3)',
                         border: '1px solid var(--bd2)', color: 'var(--tx)', fontSize: '0.8rem',
                         outline: 'none', fontFamily: 'var(--mono)' }} />
                   </div>
@@ -398,25 +398,25 @@ export default function TastingPage() {
       {/* Bottle Research 참고 노트 */}
       {referenceNotes && (referenceNotes.nose || referenceNotes.palate || referenceNotes.finish) && (
         <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', marginBottom: '1rem' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', padding: '0.7rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap', padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
             <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
               🔍 Bottle Research 참고 · {referenceNotes.source}
             </p>
             <button onClick={appendReferenceNotes} className="mono"
-              style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.35rem 0.7rem', cursor: 'pointer', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em' }}>
+              style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0 0.5rem', cursor: 'pointer', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em' }}>
               ▼ 내 노트 뒤에 추가
             </button>
           </div>
-          <div style={{ padding: '0.85rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
+          <div style={{ padding: '1rem 1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
             {([['🌸 향', referenceNotes.nose], ['🥃 맛', referenceNotes.palate], ['✨ 여운', referenceNotes.finish]] as [string, string][])
               .filter(([, v]) => v && v.trim())
               .map(([lbl, v]) => (
                 <div key={lbl}>
-                  <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginBottom: '0.15rem', letterSpacing: '0.05em' }}>{lbl}</p>
+                  <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginBottom: '0', letterSpacing: '0.05em' }}>{lbl}</p>
                   <p style={{ fontSize: '0.78rem', color: 'var(--tx2)', lineHeight: 1.6 }}>{v}</p>
                 </div>
               ))}
-            <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginTop: '0.2rem', lineHeight: 1.6 }}>
+            <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginTop: '0', lineHeight: 1.6 }}>
               인스타·블로그 생성 시 작성자 노트와 자동 비교됩니다.
             </p>
           </div>
@@ -424,10 +424,10 @@ export default function TastingPage() {
       )}
 
       {/* 2-col grid */}
-      <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '1px', background: 'var(--bd)', marginBottom: '1px' }}>
+      <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '0.5rem', background: 'transparent', marginBottom: '0' }}>
         {/* Color card */}
         <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)' }}>
-          <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)' }}>
+          <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)' }}>
             <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Color</p>
           </div>
           <div style={{ padding: '1rem', display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -442,7 +442,7 @@ export default function TastingPage() {
             ))}
           </div>
           {currentLog.color && (
-            <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', padding: '0 1rem 0.75rem', letterSpacing: '0.06em' }}>
+            <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', padding: '0 1rem 1rem', letterSpacing: '0.06em' }}>
               {currentLog.color}
             </p>
           )}
@@ -450,12 +450,12 @@ export default function TastingPage() {
 
         {/* Score card — 100점 만점 */}
         <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)' }}>
-          <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)' }}>
+          <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)' }}>
             <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Score · / 100</p>
           </div>
           <div style={{ padding: '1rem', textAlign: 'center' }}>
             {/* 큰 숫자 — 직접 입력 가능 */}
-            <div style={{ display: 'inline-flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.3rem' }}>
+            <div style={{ display: 'inline-flex', alignItems: 'baseline', justifyContent: 'center', gap: '0.5rem' }}>
               <input
                 type="number" min={0} max={100} step={1}
                 value={toHundred(currentLog.score ?? 70)}
@@ -471,19 +471,19 @@ export default function TastingPage() {
                   width: '5.5rem', textAlign: 'center',
                   background: 'transparent', border: 'none', outline: 'none',
                   borderBottom: '2px dashed var(--bd2)',
-                  padding: '0 0 0.15rem',
+                  padding: '0 0 0',
                   fontFamily: 'inherit',
                   MozAppearance: 'textfield',
                 }}
               />
               <span className="display" style={{ fontSize: '1.2rem', color: 'var(--tx3)' }}>/ 100</span>
             </div>
-            <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginTop: '0.3rem', letterSpacing: '0.06em' }}>
+            <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginTop: '0', letterSpacing: '0.06em' }}>
               ✎ 숫자 클릭해서 직접 입력
             </p>
 
             {/* +/- 미세조정 + 별 프리셋 */}
-            <div style={{ margin: '0.75rem 0 0.5rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.4rem' }}>
+            <div style={{ margin: '1rem 0 0.5rem', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '0.5rem' }}>
               <button onClick={() => updateCurrentLog({ score: Math.max(0, toHundred(currentLog.score ?? 70) - 1) })}
                 className="mono"
                 style={{ background: 'var(--c3)', border: '1px solid var(--bd2)', color: 'var(--tx)', cursor: 'pointer', width: 28, height: 28, fontSize: '0.9rem' }}>−</button>
@@ -516,7 +516,7 @@ export default function TastingPage() {
 
       {/* Comments 3-step */}
       <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', borderTop: '2px solid var(--gold)', marginBottom: '1.5rem' }}>
-        <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+        <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Comments</p>
           <span className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)' }}>Step {step} / 3</span>
         </div>
@@ -533,7 +533,7 @@ export default function TastingPage() {
             onChange={(e) => { setComment(e.target.value); updateCurrentLog({ comment: e.target.value }) }}
             placeholder={summarizing ? '향·맛·여운 노트를 분석해 한줄평을 작성 중...' : '시음 느낌을 자유롭게 적거나, 아래 버튼으로 노트 기반 한줄평을 생성하세요'}
             style={{ lineHeight: 1.7 }} />
-          <div style={{ display: 'flex', gap: '0.5rem', marginTop: '0.75rem', flexWrap: 'wrap', alignItems: 'center' }}>
+          <div style={{ display: 'flex', gap: '0.5rem', marginTop: '1rem', flexWrap: 'wrap', alignItems: 'center' }}>
             <button className="btn-ghost" style={{ fontSize: '0.7rem' }}
               disabled={summarizing}
               onClick={() => handleSummarizeNotes(false)}>
@@ -552,22 +552,22 @@ export default function TastingPage() {
         {/* Step 2 */}
         {step >= 2 && (
           <div style={{ padding: '1rem', borderBottom: step > 2 ? '1px solid var(--bd)' : undefined, opacity: step >= 2 ? 1 : 0.4 }}>
-            <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '0.75rem' }}>
+            <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: '1rem' }}>
               Step 2 — 키워드 확인 (클릭으로 제외)
             </p>
-            <div className="m-grid-3-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1rem' }}>
+            <div className="m-grid-3-col" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '1.5rem' }}>
               {(['nose','palate','finish'] as const).map((field) => (
                 <div key={field}>
-                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', marginBottom: '0.4rem', textTransform: 'uppercase' }}>
+                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', marginBottom: '0.5rem', textTransform: 'uppercase' }}>
                     {field === 'nose' ? 'Nose 향' : field === 'palate' ? 'Palate 맛' : 'Finish 여운'}
                   </p>
-                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
                     {extractedKeys[field].map((k) => {
                       const e = findEmojiForLabel(k, field)
                       return (
                         <span key={k} className={`key-tag${excludedKeys.has(k) ? ' excluded' : ''}`}
                           onClick={() => toggleKey(k)}>
-                          {e && <span style={{ marginRight: 3 }}>{e}</span>}{k}
+                          {e && <span style={{ marginRight: 0 }}>{e}</span>}{k}
                         </span>
                       )
                     })}
@@ -575,7 +575,7 @@ export default function TastingPage() {
                 </div>
               ))}
             </div>
-            <div style={{ marginTop: '0.75rem' }}>
+            <div style={{ marginTop: '1rem' }}>
               <button className="btn-outline-gold" style={{ fontSize: '0.7rem' }}
                 disabled={genInsta} onClick={handleGenInsta}>
                 {genInsta ? <span className="spinner" /> : null}
@@ -612,7 +612,7 @@ export default function TastingPage() {
         {/* Update Banner */}
         {showBanner && (
           <div className="fade-up" style={{ padding: '1rem', borderTop: '1px solid var(--bd)', background: 'var(--c3)' }}>
-            <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', marginBottom: '0.75rem' }}>
+            <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', marginBottom: '1rem' }}>
               ✦ 노트 업데이트 옵션
             </p>
             <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
@@ -633,7 +633,7 @@ export default function TastingPage() {
 
       {/* 재구매 의사 — 한 병 다 마신 다음 다시 살까? */}
       <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginBottom: '1rem' }}>
-        <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)' }}>
+        <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)' }}>
           <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
             🍾 한 병 다 마셨을 때 — 다시 살까?
           </p>
@@ -650,7 +650,7 @@ export default function TastingPage() {
                 onClick={() => updateCurrentLog({ would_rebuy: active ? null : opt.v })}
                 style={{
                   flex: '1 1 130px',
-                  padding: '0.7rem 0.9rem',
+                  padding: '0.5rem 1rem',
                   cursor: 'pointer',
                   border: `1px solid ${active ? opt.border : 'var(--bd)'}`,
                   background: active ? opt.bg : 'var(--c3)',
@@ -658,7 +658,7 @@ export default function TastingPage() {
                   fontSize: '0.78rem',
                   letterSpacing: '0.04em',
                   fontWeight: active ? 600 : 400,
-                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
+                  display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                   transition: 'all 0.15s',
                 }}>
                 <span style={{ fontSize: '1rem' }}>{opt.emoji}</span>
@@ -668,7 +668,7 @@ export default function TastingPage() {
           })}
         </div>
         {currentLog.would_rebuy && (
-          <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx3)', padding: '0 1rem 0.75rem', letterSpacing: '0.04em' }}>
+          <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx3)', padding: '0 1rem 1rem', letterSpacing: '0.04em' }}>
             (선택 취소하려면 같은 버튼을 한 번 더 누르세요)
           </p>
         )}
@@ -698,14 +698,14 @@ export default function TastingPage() {
           </>
         }>
         {aiModal.loading ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1rem 0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '1rem 0' }}>
             <span className="spinner" />
             <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--gold)' }}>AI 생성 중...</span>
           </div>
         ) : (
           <textarea rows={6} value={aiModal.text}
             onChange={(e) => setAiModal((p) => ({ ...p, text: e.target.value }))}
-            style={{ border: '1px solid var(--bd)', padding: '0.75rem', lineHeight: 1.7, width: '100%' }} />
+            style={{ border: '1px solid var(--bd)', padding: '1rem', lineHeight: 1.7, width: '100%' }} />
         )}
       </Modal>
     </div>

@@ -131,39 +131,39 @@ export default function HomePage() {
         <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(139,92,246,0.07)', pointerEvents: 'none' }} />
         <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(139,92,246,0.04)', pointerEvents: 'none' }} />
 
-        <div className="hero-wrap" style={{ maxWidth: 1160, margin: '0 auto', padding: '4rem 1.5rem 3.5rem', position: 'relative', display: 'flex', alignItems: 'center', gap: '3rem' }}>
+        <div className="hero-wrap" style={{ maxWidth: 1160, margin: '0 auto', padding: '1.5rem 1.5rem 1.5rem', position: 'relative', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
             <p className="mono hero-eyebrow" style={{ fontSize: '0.6rem', color: 'rgba(139,92,246,0.6)', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               Private Whisky Archive · Est. 2024
             </p>
             <h1 className="display hero-h1" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: '#F2EDE7', letterSpacing: '0.06em', lineHeight: 0.95, marginBottom: '0.5rem' }}>OAK</h1>
             <h2 className="display hero-h2" style={{ fontSize: 'clamp(1rem, 2.5vw, 1.6rem)', color: 'var(--gold)', letterSpacing: '0.38em', textTransform: 'uppercase', marginBottom: '1.5rem' }}>The Record</h2>
-            <p className="hero-tagline" style={{ fontSize: '0.9rem', color: 'rgba(242,237,231,0.5)', lineHeight: 1.75, maxWidth: 420, marginBottom: '2rem' }}>
+            <p className="hero-tagline" style={{ fontSize: '0.9rem', color: 'rgba(242,237,231,0.5)', lineHeight: 1.75, maxWidth: 420, marginBottom: '1.5rem' }}>
               위스키 한 잔의 기억을 기록합니다.<br />
               테이스팅 노트, 스코어, 그리고 당신만의 아카이브.
             </p>
-            <div className="hero-cta" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
+            <div className="hero-cta" style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button onClick={goScan} className="mono"
-                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.8rem 1.6rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>
+                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '1rem 1.5rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>
                 ⬡ Scan Label
               </button>
               <button onClick={goManual} className="mono"
-                style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(242,237,231,0.8)', padding: '0.8rem 1.6rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                style={{ background: 'transparent', border: '1px solid rgba(255,255,255,0.2)', color: 'rgba(242,237,231,0.8)', padding: '1rem 1.5rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                 ✎ Manual Entry
               </button>
               <button onClick={goQuick} className="mono"
-                style={{ background: 'transparent', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '0.8rem 1.6rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
+                style={{ background: 'transparent', border: '1px solid var(--gold)', color: 'var(--gold)', padding: '1rem 1.5rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                 ✦ 빠른 노트
               </button>
             </div>
           </div>
 
           {totalCount > 0 && (
-            <div className="home-stats-panel" style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '1px', background: 'rgba(255,255,255,0.06)', minWidth: 180 }}>
+            <div className="home-stats-panel" style={{ flexShrink: 0, display: 'flex', flexDirection: 'column', gap: '0.5rem', background: 'transparent', minWidth: 180 }}>
               {[{ label: 'Bottles', value: totalCount }, { label: 'Avg Score', value: avgScore }, { label: 'Top Region', value: topRegion }].map(s => (
-                <div key={s.label} style={{ padding: '1rem 1.4rem', background: 'rgba(0,0,0,0.25)', textAlign: 'center' }}>
+                <div key={s.label} style={{ padding: '1rem 1.5rem', background: 'rgba(0,0,0,0.25)', textAlign: 'center' }}>
                   <p className="display" style={{ fontSize: '1.8rem', color: 'var(--gold)', lineHeight: 1 }}>{s.value}</p>
-                  <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(242,237,231,0.4)', letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '0.25rem' }}>{s.label}</p>
+                  <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(242,237,231,0.4)', letterSpacing: '0.12em', textTransform: 'uppercase', marginTop: '0' }}>{s.label}</p>
                 </div>
               ))}
             </div>
@@ -172,15 +172,15 @@ export default function HomePage() {
       </div>
 
       {/* ══ MAIN BODY ══ */}
-      <div style={{ maxWidth: 1160, margin: '0 auto', padding: '2.5rem 1.5rem', display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 280px', gap: '2.5rem' }} className="home-shell">
+      <div style={{ maxWidth: 1160, margin: '0 auto', padding: '1.5rem 1.5rem', display: 'grid', gridTemplateColumns: 'minmax(0,1fr) 280px', gap: '1.5rem' }} className="home-shell">
 
         {/* ── LEFT ── */}
         <div>
 
           {/* 0. 다가올 시음회 — 모바일에서 뉴스 위에 (데스크탑은 사이드바에) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.25rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.16), rgba(139,92,246,0.05))' }}>
-              <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
+            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.16), rgba(139,92,246,0.05))' }}>
+              <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -188,12 +188,12 @@ export default function HomePage() {
                   const d = Math.ceil((new Date(ev.event_date + 'T00:00:00').getTime() - Date.now()) / (1000*60*60*24))
                   return (
                     <button key={ev.id} onClick={() => openEvent(ev.id)}
-                      style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '0.75rem 1rem', textAlign: 'left', borderTop: '1px solid var(--bd)' }}>
+                      style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '1rem 1rem', textAlign: 'left', borderTop: '1px solid var(--bd)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                         <p style={{ fontSize: '0.85rem', color: 'var(--tx)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ev.title}</p>
                         <span className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', flexShrink: 0, fontWeight: 600 }}>{d > 0 ? `D-${d}` : 'TODAY'}</span>
                       </div>
-                      <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginTop: '0.2rem' }}>
+                      <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginTop: '0' }}>
                         {ev.featured_bottles.length}개 보틀 · 호스트 @{ev.host_nickname || '익명'}
                       </p>
                     </button>
@@ -204,20 +204,20 @@ export default function HomePage() {
           )}
 
           {/* 1. 위스키 뉴스 — 최상단 */}
-          <section className="news-section" style={{ marginBottom: '2.5rem' }}>
+          <section className="news-section" style={{ marginBottom: '1.5rem' }}>
             {/* 헤더 */}
-            <div className="news-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.85rem', paddingBottom: '0.6rem', borderBottom: '1px solid var(--bd)' }}>
+            <div className="news-header" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem', paddingBottom: '0.5rem', borderBottom: '1px solid var(--bd)' }}>
               <p className="mono news-title" style={{ fontSize: '0.6rem', color: 'var(--tx3)', letterSpacing: '0.18em', textTransform: 'uppercase' }}>
                 📰 Whisky News
               </p>
             </div>
 
             {/* 소스 탭 */}
-            <div className="news-tabs" style={{ display: 'flex', gap: '0', marginBottom: '1rem', borderBottom: '1px solid var(--bd)', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
+            <div className="news-tabs" style={{ display: 'flex', gap: '0.5rem', marginBottom: '1rem', borderBottom: '1px solid var(--bd)', overflowX: 'auto', WebkitOverflowScrolling: 'touch' }}>
               {NEWS_SOURCES.map(src => (
                 <button key={src} onClick={() => handleNewsTab(src)} className="mono news-tab"
                   style={{
-                    padding: '0.55rem 0.9rem', background: 'none', border: 'none', cursor: 'pointer',
+                    padding: '0.5rem 1rem', background: 'none', border: 'none', cursor: 'pointer',
                     fontSize: '0.62rem', letterSpacing: '0.06em', whiteSpace: 'nowrap',
                     color: newsTab === src ? 'var(--gold)' : 'var(--tx3)',
                     borderBottom: newsTab === src ? '2px solid var(--gold)' : '2px solid transparent',
@@ -225,7 +225,7 @@ export default function HomePage() {
                   }}>
                   {src}
                   {src !== 'All' && !newsLoading && (
-                    <span style={{ marginLeft: '0.3rem', opacity: 0.5 }}>
+                    <span style={{ marginLeft: '0', opacity: 0.5 }}>
                       ({news.filter(n => n.source === src).length})
                     </span>
                   )}
@@ -235,7 +235,7 @@ export default function HomePage() {
 
             {/* 로딩 */}
             {newsLoading && (
-              <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '1.25rem', background: 'var(--c2)', border: '1px solid var(--bd)' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '1.5rem', background: 'var(--c2)', border: '1px solid var(--bd)' }}>
                 <span className="spinner" style={{ width: 14, height: 14, borderWidth: 2 }} />
                 <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx3)' }}>최신 뉴스 불러오는 중...</p>
               </div>
@@ -243,7 +243,7 @@ export default function HomePage() {
 
             {/* 결과 없음 */}
             {!newsLoading && filteredNews.length === 0 && (
-              <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx3)', padding: '1.25rem 0' }}>
+              <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx3)', padding: '1.5rem 0' }}>
                 {news.length === 0 ? '뉴스를 불러올 수 없어요.' : '해당 소스의 뉴스가 없어요.'}
               </p>
             )}
@@ -251,12 +251,12 @@ export default function HomePage() {
             {/* 뉴스 목록 */}
             {!newsLoading && visibleNews.length > 0 && (
               <>
-                <div className="news-list" style={{ display: 'flex', flexDirection: 'column', gap: '1px', background: 'var(--bd)' }}>
+                <div className="news-list" style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', background: 'transparent' }}>
                   {visibleNews.map((item, i) => {
                     const bm = isBookmarked(item.link)
                     return (
                       <a key={i} href={item.link} target="_blank" rel="noopener noreferrer" className="news-item"
-                        style={{ display: 'flex', gap: '0.85rem', padding: '0.9rem 1rem', background: 'var(--c2)', textDecoration: 'none', transition: 'background 0.15s', alignItems: 'flex-start' }}
+                        style={{ display: 'flex', gap: '1.5rem', padding: '1rem 1rem', background: 'var(--c2)', textDecoration: 'none', transition: 'background 0.15s', alignItems: 'flex-start' }}
                         onMouseEnter={e => (e.currentTarget as HTMLAnchorElement).style.background = 'var(--c3)'}
                         onMouseLeave={e => (e.currentTarget as HTMLAnchorElement).style.background = 'var(--c2)'}>
                         {item.image ? (
@@ -266,9 +266,9 @@ export default function HomePage() {
                           <div className="news-thumb" style={{ width: 56, height: 56, background: 'var(--c3)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '1.2rem', border: '1px solid var(--bd)' }}>🥃</div>
                         )}
                         <div className="news-body" style={{ flex: 1, minWidth: 0 }}>
-                          <div className="news-meta" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0.25rem', flexWrap: 'wrap' }}>
+                          <div className="news-meta" style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '0', flexWrap: 'wrap' }}>
                             {newsTab === 'All' && (
-                              <span className="mono news-source" style={{ fontSize: '0.48rem', color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', border: '1px solid var(--bd2)', padding: '0.1rem 0.4rem', flexShrink: 0 }}>
+                              <span className="mono news-source" style={{ fontSize: '0.48rem', color: 'var(--gold)', letterSpacing: '0.06em', textTransform: 'uppercase', border: '1px solid var(--bd2)', padding: '0 0.5rem', flexShrink: 0 }}>
                                 {item.source}
                               </span>
                             )}
@@ -276,7 +276,7 @@ export default function HomePage() {
                               {item.pubDate ? new Date(item.pubDate).toLocaleDateString('ko-KR', { month: 'short', day: 'numeric' }) : ''}
                             </span>
                           </div>
-                          <p className="news-title-text" style={{ fontSize: '0.85rem', color: 'var(--tx)', lineHeight: 1.35, marginBottom: '0.25rem', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
+                          <p className="news-title-text" style={{ fontSize: '0.85rem', color: 'var(--tx)', lineHeight: 1.35, marginBottom: '0', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
                             {item.title}
                           </p>
                           {item.description && (
@@ -287,7 +287,7 @@ export default function HomePage() {
                         </div>
 
                         {/* 북마크 버튼 */}
-                        <div className="news-actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.4rem', flexShrink: 0 }}>
+                        <div className="news-actions" style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.5rem', flexShrink: 0 }}>
                           <button onClick={(e) => toggleBookmark(item, e)}
                             disabled={bookmarking === item.link}
                             title={bm ? '아카이브에서 제거' : '아카이브에 저장'}
@@ -296,8 +296,8 @@ export default function HomePage() {
                               background: bm ? 'var(--gp)' : 'transparent',
                               border: `1px solid ${bm ? 'var(--gold)' : 'var(--bd)'}`,
                               color: bm ? 'var(--gold)' : 'var(--tx3)',
-                              cursor: 'pointer', fontSize: '0.85rem', padding: '0.35rem 0.55rem',
-                              transition: 'all 0.15s', minWidth: 32, minHeight: 32,
+                              cursor: 'pointer', fontSize: '0.85rem', padding: '0 0.5rem',
+                              transition: 'all 0.15s', minWidth: 48, minHeight: 48,
                             }}>
                             {bookmarking === item.link ? '…' : (bm ? '★' : '☆')}
                           </button>
@@ -312,7 +312,7 @@ export default function HomePage() {
                 {hasMore && (
                   <button onClick={() => setNewsShowAll(true)} className="mono news-more"
                     style={{
-                      width: '100%', padding: '0.9rem', marginTop: '1px',
+                      width: '100%', padding: '1rem', marginTop: '0',
                       background: 'var(--c2)', border: 'none', borderTop: '1px solid var(--bd)',
                       color: 'var(--tx3)', fontSize: '0.68rem', letterSpacing: '0.1em',
                       cursor: 'pointer', transition: 'all 0.15s', textAlign: 'center',
@@ -325,7 +325,7 @@ export default function HomePage() {
                 {newsShowAll && filteredNews.length > NEWS_INIT && (
                   <button onClick={() => setNewsShowAll(false)} className="mono news-more"
                     style={{
-                      width: '100%', padding: '0.9rem', marginTop: '1px',
+                      width: '100%', padding: '1rem', marginTop: '0',
                       background: 'var(--c2)', border: 'none', borderTop: '1px solid var(--bd)',
                       color: 'var(--tx3)', fontSize: '0.68rem', letterSpacing: '0.1em',
                       cursor: 'pointer', transition: 'all 0.15s', textAlign: 'center',
@@ -342,11 +342,11 @@ export default function HomePage() {
           {/* 2. 입력 카드 */}
           <section>
             {collection.length === 0 && (
-              <p className="display" style={{ fontSize: '1.4rem', color: 'var(--tx2)', marginBottom: '1.25rem', lineHeight: 1.4 }}>
+              <p className="display" style={{ fontSize: '1.4rem', color: 'var(--tx2)', marginBottom: '1.5rem', lineHeight: 1.4 }}>
                 첫 번째 테이스팅 노트를 시작해보세요
               </p>
             )}
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '1px', background: 'var(--bd)' }} className="m-grid-collapse">
+            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(180px, 1fr))', gap: '0.5rem', background: 'transparent' }} className="m-grid-collapse">
               {[
                 { icon: '⬡', label: 'AI Scan', title: 'Scan Label', desc: 'Gemini AI로 라벨을 읽고 바틀 정보를 자동 입력', onClick: goScan },
                 { icon: '✎', label: 'Manual', title: 'Manual Entry', desc: '직접 입력 — 증류소, 캐스크, 도수까지 세밀하게', onClick: goManual },
@@ -354,7 +354,7 @@ export default function HomePage() {
               ].map(c => (
                 <Lift key={c.title} style={{ display: 'flex' }}>
                 <div onClick={c.onClick}
-                  style={{ background: 'var(--c2)', padding: '1.4rem', cursor: 'pointer', transition: 'background 0.15s', display: 'flex', flexDirection: 'column', gap: '0.5rem', minHeight: 120, flex: 1 }}
+                  style={{ background: 'var(--c2)', padding: '1.5rem', cursor: 'pointer', transition: 'background 0.15s', display: 'flex', flexDirection: 'column', gap: '0.5rem', minHeight: 120, flex: 1 }}
                   onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.background = 'var(--c3)'}
                   onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.background = 'var(--c2)'}>
                   <span className="display" style={{ fontSize: '1.4rem', color: 'var(--gold)' }}>{c.icon}</span>
@@ -375,7 +375,7 @@ export default function HomePage() {
           {/* 0. 다가올 시음회 — 가장 가까운 1~2개 (데스크탑 사이드바 전용) */}
           {upcomingEvents.length > 0 && (
             <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.12), rgba(139,92,246,0.04))' }}>
-              <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
+              <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
               <div style={{ display: 'flex', flexDirection: 'column' }}>
@@ -383,12 +383,12 @@ export default function HomePage() {
                   const d = Math.ceil((new Date(ev.event_date + 'T00:00:00').getTime() - Date.now()) / (1000*60*60*24))
                   return (
                     <button key={ev.id} onClick={() => openEvent(ev.id)}
-                      style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '0.7rem 1rem', textAlign: 'left', borderTop: '1px solid var(--bd)' }}>
+                      style={{ background: 'transparent', border: 'none', cursor: 'pointer', padding: '0.5rem 1rem', textAlign: 'left', borderTop: '1px solid var(--bd)' }}>
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '0.5rem' }}>
                         <p style={{ fontSize: '0.8rem', color: 'var(--tx)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{ev.title}</p>
                         <span className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', flexShrink: 0 }}>{d > 0 ? `D-${d}` : 'TODAY'}</span>
                       </div>
-                      <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginTop: '0.15rem' }}>
+                      <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', marginTop: '0' }}>
                         {ev.featured_bottles.length}개 보틀 · 호스트 @{ev.host_nickname || '익명'}
                       </p>
                     </button>
@@ -401,22 +401,21 @@ export default function HomePage() {
           {/* 1. Latest Rating — 3개 compact */}
           {recent.length > 0 && (
             <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)' }}>
-              <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+              <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                 <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>◈ Latest Rating</p>
                 <button onClick={() => setActiveTab('collection')} className="mono"
                   style={{ background: 'none', border: 'none', color: 'var(--tx3)', fontSize: '0.52rem', cursor: 'pointer', letterSpacing: '0.05em' }}>
                   All →
                 </button>
               </div>
-              <div style={{ display: 'flex', flexDirection: 'column' }}>
+              <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem', padding: '0.5rem' }}>
                 {recent.map((log: WhiskyLog, i) => (
                   <button key={log.id}
                     onClick={() => { loadLog({ ...log }); setActiveTab('share') }}
                     style={{
-                      display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.6rem 1rem',
+                      display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 1rem',
                       background: 'transparent', border: 'none', cursor: 'pointer', textAlign: 'left', width: '100%',
-                      borderBottom: i < recent.length - 1 ? '1px solid var(--bd)' : 'none',
-                      transition: 'background 0.15s',
+                                            transition: 'background 0.15s',
                     }}
                     onMouseEnter={e => (e.currentTarget as HTMLButtonElement).style.background = 'var(--gp)'}
                     onMouseLeave={e => (e.currentTarget as HTMLButtonElement).style.background = 'transparent'}>
@@ -426,7 +425,7 @@ export default function HomePage() {
                       <div style={{ width: 32, height: 32, background: 'var(--c3)', flexShrink: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '0.85rem', border: '1px solid var(--bd)' }}>🥃</div>
                     )}
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <p className="mono" style={{ fontSize: '0.5rem', color: 'var(--gold)', letterSpacing: '0.06em', marginBottom: '0.1rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <p className="mono" style={{ fontSize: '0.5rem', color: 'var(--gold)', letterSpacing: '0.06em', marginBottom: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {log.region || '—'}
                       </p>
                       <p style={{ fontSize: '0.75rem', color: 'var(--tx)', lineHeight: 1.2, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
@@ -445,22 +444,22 @@ export default function HomePage() {
 
           {/* 2. Distillery Search — 검색창만 */}
           <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)' }}>
-            <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
+            <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
               <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🏭 Distillery Search</p>
             </div>
-            <div style={{ padding: '0.85rem 1rem' }}>
+            <div style={{ padding: '1rem 1rem' }}>
               <form onSubmit={e => { e.preventDefault(); goSearch(homeSearchInput) }}
-                style={{ display: 'flex', border: '1px solid var(--bd2)' }}>
+                style={{ display: 'flex', gap: '0.5rem' }}>
                 <input
                   type="text"
                   value={homeSearchInput}
                   onChange={e => setHomeSearchInput(e.target.value)}
                   placeholder="증류소 검색..."
                   className="mono"
-                  style={{ flex: 1, padding: '0.55rem 0.75rem', background: 'var(--c3)', border: 'none', outline: 'none', color: 'var(--tx)', fontSize: '0.72rem' }}
+                  style={{ flex: 1, minWidth: 0, padding: '0.5rem 1rem', background: 'var(--c3)', border: '1px solid var(--bd2)', borderRadius: '0.7rem', outline: 'none', color: 'var(--tx)', fontSize: '0.72rem' }}
                 />
                 <button type="submit" className="mono"
-                  style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.55rem 0.8rem', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, flexShrink: 0 }}>
+                  style={{ background: 'var(--accent-solid)', border: 'none', borderRadius: '0.7rem', color: '#fff', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, flexShrink: 0 }}>
                   →
                 </button>
               </form>
@@ -469,7 +468,7 @@ export default function HomePage() {
 
           {/* 3. Exceptional */}
           <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)' }}>
-            <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
+            <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', background: 'var(--c3)' }}>
               <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🏆 Exceptional · 90+</p>
             </div>
             {exceptional.length === 0 ? (
@@ -482,7 +481,7 @@ export default function HomePage() {
                       onClick={() => { loadLog({ ...log }); setActiveTab('share') }}
                       className="mono"
                       style={{
-                        display: 'flex', alignItems: 'center', gap: '0.6rem', padding: '0.6rem 1rem',
+                        display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '0.5rem 1rem',
                         background: 'transparent', border: 'none', cursor: 'pointer',
                         borderBottom: i === exceptional.length - 1 ? 'none' : '1px solid var(--bd)',
                         textAlign: 'left', width: '100%', transition: 'background 0.15s',
@@ -492,12 +491,12 @@ export default function HomePage() {
                       <span className="display" style={{ fontSize: '1rem', color: 'var(--gold)', minWidth: '2rem' }}>{toHundred(log.score)}</span>
                       <div style={{ flex: 1, minWidth: 0 }}>
                         <p style={{ fontSize: '0.7rem', color: 'var(--tx)', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', lineHeight: 1.2 }}>{log.brand || '—'}</p>
-                        <p style={{ fontSize: '0.52rem', color: 'var(--tx3)', marginTop: '0.1rem', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.region || '—'}</p>
+                        <p style={{ fontSize: '0.52rem', color: 'var(--tx3)', marginTop: '0', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{log.region || '—'}</p>
                       </div>
                     </button>
                   ))}
                 </div>
-                <div style={{ padding: '0.45rem 1rem', borderTop: '1px solid var(--bd)' }}>
+                <div style={{ padding: '0.5rem 1rem', borderTop: '1px solid var(--bd)' }}>
                   <button onClick={() => setActiveTab('collection')} className="mono"
                     style={{ background: 'none', border: 'none', color: 'var(--tx3)', fontSize: '0.55rem', cursor: 'pointer' }}>
                     전체 Archive →
@@ -508,8 +507,8 @@ export default function HomePage() {
           </div>
 
           {/* 4. Follow */}
-          <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', padding: '0.85rem 1rem' }}>
-            <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--tx3)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '0.65rem' }}>Follow</p>
+          <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', padding: '1rem 1rem' }}>
+            <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--tx3)', letterSpacing: '0.14em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>Follow</p>
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <a href={`https://instagram.com/${INSTAGRAM_HANDLE}`} target="_blank" rel="noopener noreferrer"
                 title={`@${INSTAGRAM_HANDLE}`}
@@ -527,7 +526,7 @@ export default function HomePage() {
           </div>
 
           {/* 5. About */}
-          <div style={{ padding: '0.9rem 1rem', border: '1px solid var(--bd)', background: 'var(--c2)' }}>
+          <div style={{ padding: '1rem 1rem', border: '1px solid var(--bd)', background: 'var(--c2)' }}>
             <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--tx3)', letterSpacing: '0.12em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>About</p>
             <p style={{ fontSize: '0.72rem', color: 'var(--tx2)', lineHeight: 1.75 }}>
               위스키 테이스팅 노트를 기록하고 공유하는 개인 아카이브. AI 라벨 스캔부터 상세 노트까지.

@@ -276,12 +276,12 @@ export default function UserMenu() {
             borderRadius: '0.85rem',
             color: '#fff',
             padding: '0 1rem',
-            minHeight: 44,
+            minHeight: 48,
             width: '100%',
             cursor: 'pointer',
             fontSize: '0.85rem',
             fontWeight: 600,
-            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
+            display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
           }}>
           로그인
         </button>
@@ -318,7 +318,7 @@ export default function UserMenu() {
                 background: 'linear-gradient(160deg, #1d1540 0%, #15112a 55%, #0f0b1f 100%)',
                 border: '1px solid rgba(139,92,246,0.3)',
                 width: '100%', maxWidth: 420,
-                padding: '2.5rem',
+                padding: '1.5rem',
                 position: 'relative', overflow: 'hidden',
                 margin: 'auto',
               }}>
@@ -329,10 +329,10 @@ export default function UserMenu() {
               <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
 
                 {/* 브랜드 */}
-                <div style={{ textAlign: 'center', marginBottom: '1.75rem' }}>
+                <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
                   <p className="display" style={{ fontSize: '2rem', color: '#F2EDE7', letterSpacing: '0.12em', lineHeight: 1 }}>OAK</p>
-                  <p className="display" style={{ fontSize: '0.68rem', color: 'var(--gold)', letterSpacing: '0.35em', textTransform: 'uppercase', marginTop: '0.1rem' }}>The Record</p>
-                  <div style={{ width: 32, height: 1, background: 'rgba(139,92,246,0.3)', margin: '0.85rem auto 0' }} />
+                  <p className="display" style={{ fontSize: '0.68rem', color: 'var(--gold)', letterSpacing: '0.35em', textTransform: 'uppercase', marginTop: '0' }}>The Record</p>
+                  <div style={{ width: 32, height: 1, background: 'rgba(139,92,246,0.3)', margin: '1rem auto 0' }} />
                 </div>
 
                 {/* ── 게스트로 둘러보기 (가입 없이 즉시 시작) ── */}
@@ -344,7 +344,7 @@ export default function UserMenu() {
                       style={{
                         width: '100%', maxWidth: 360,
                         background: 'rgba(139,92,246,0.12)', border: '1px solid var(--gold)',
-                        color: 'var(--gold)', padding: '0.85rem', cursor: 'pointer',
+                        color: 'var(--gold)', padding: '1rem', cursor: 'pointer',
                         fontSize: '0.8rem', letterSpacing: '0.08em', fontWeight: 600,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                         marginBottom: '1rem',
@@ -352,14 +352,14 @@ export default function UserMenu() {
                       <span style={{ fontSize: '0.95rem' }}>🥃</span>
                       게스트로 둘러보기
                     </button>
-                    <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', textAlign: 'center', marginBottom: '1.25rem', lineHeight: 1.7, maxWidth: 360 }}>
+                    <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', textAlign: 'center', marginBottom: '1.5rem', lineHeight: 1.7, maxWidth: 360 }}>
                       가입 없이 바로 시작 — 닉네임만 정하면 됩니다<br />
                       나중에 이메일로 가입하면 데이터 연결을 도와드릴게요
                     </p>
                   </>
                 ) : (
-                  <div style={{ width: '100%', maxWidth: 360, marginBottom: '1.25rem', padding: '0.95rem', border: '1px solid var(--gold)', background: 'rgba(139,92,246,0.08)' }}>
-                    <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.55rem', textAlign: 'center' }}>
+                  <div style={{ width: '100%', maxWidth: 360, marginBottom: '1.5rem', padding: '1rem', border: '1px solid var(--gold)', background: 'rgba(139,92,246,0.08)' }}>
+                    <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem', textAlign: 'center' }}>
                       🥃 게스트 닉네임 입력
                     </p>
                     <input
@@ -371,11 +371,11 @@ export default function UserMenu() {
                       onKeyDown={e => { if (e.key === 'Enter') loginAsGuest() }}
                       placeholder="시음회에서 표시될 이름"
                       style={{
-                        width: '100%', padding: '0.7rem 0.9rem',
+                        width: '100%', padding: '0.5rem 1rem',
                         background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.18)',
                         color: '#F2EDE7', fontSize: '0.95rem', outline: 'none',
                         fontFamily: 'var(--mono)', letterSpacing: '0.02em',
-                        boxSizing: 'border-box', marginBottom: '0.7rem',
+                        boxSizing: 'border-box', marginBottom: '0.5rem',
                       }} />
                     <div style={{ display: 'flex', gap: '0.5rem' }}>
                       <button
@@ -384,7 +384,7 @@ export default function UserMenu() {
                         className="mono"
                         style={{
                           flex: '0 0 auto', background: 'transparent', border: '1px solid rgba(255,255,255,0.18)',
-                          color: 'rgba(255,255,255,0.55)', padding: '0.7rem 0.9rem', cursor: 'pointer',
+                          color: 'rgba(255,255,255,0.55)', padding: '0.5rem 1rem', cursor: 'pointer',
                           fontSize: '0.7rem', letterSpacing: '0.05em',
                         }}>
                         ← 뒤로
@@ -395,9 +395,9 @@ export default function UserMenu() {
                         className="mono"
                         style={{
                           flex: 1, background: 'var(--accent-solid)', border: 'none',
-                          color: '#fff', padding: '0.7rem 0.9rem', cursor: guestLoading ? 'wait' : 'pointer',
+                          color: '#fff', padding: '0.5rem 1rem', cursor: guestLoading ? 'wait' : 'pointer',
                           fontSize: '0.78rem', letterSpacing: '0.06em', fontWeight: 700,
-                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem',
+                          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                           opacity: (guestLoading || !guestNickname.trim()) ? 0.55 : 1,
                         }}>
                         {guestLoading
@@ -405,14 +405,14 @@ export default function UserMenu() {
                           : '입장하기 →'}
                       </button>
                     </div>
-                    <p className="mono" style={{ fontSize: '0.52rem', color: 'rgba(255,255,255,0.35)', textAlign: 'center', marginTop: '0.55rem', lineHeight: 1.6 }}>
+                    <p className="mono" style={{ fontSize: '0.52rem', color: 'rgba(255,255,255,0.35)', textAlign: 'center', marginTop: '0.5rem', lineHeight: 1.6 }}>
                       한국어·영문·이모지 가능 · 최대 20자
                     </p>
                   </div>
                 )}
 
                 {/* 또는 구분선 */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', maxWidth: 360, marginBottom: '1.25rem' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', width: '100%', maxWidth: 360, marginBottom: '1.5rem' }}>
                   <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.1)' }} />
                   <span className="mono" style={{ fontSize: '0.5rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.15em' }}>OR · ACCOUNT</span>
                   <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.1)' }} />
@@ -423,7 +423,7 @@ export default function UserMenu() {
                   {(['email', 'social'] as LoginTab[]).map(t => (
                     <button key={t} onClick={() => setLoginTab(t)} className="mono"
                       style={{
-                        flex: 1, padding: '0.55rem', border: 'none', cursor: 'pointer',
+                        flex: 1, padding: '0.5rem', border: 'none', cursor: 'pointer',
                         background: loginTab === t ? 'rgba(139,92,246,0.18)' : 'transparent',
                         color: loginTab === t ? 'var(--gold)' : 'rgba(255,255,255,0.35)',
                         fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase',
@@ -442,22 +442,22 @@ export default function UserMenu() {
                     {/* 회원가입 완료 메시지 */}
                     {signupDone ? (
                       <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
-                        <p style={{ fontSize: '2rem', marginBottom: '0.75rem' }}>📬</p>
-                        <p className="display" style={{ fontSize: '1.2rem', color: '#F2EDE7', marginBottom: '0.6rem' }}>확인 메일을 보냈어요</p>
+                        <p style={{ fontSize: '2rem', marginBottom: '1rem' }}>📬</p>
+                        <p className="display" style={{ fontSize: '1.2rem', color: '#F2EDE7', marginBottom: '0.5rem' }}>확인 메일을 보냈어요</p>
                         <p className="mono" style={{ fontSize: '0.65rem', color: 'rgba(255,255,255,0.45)', lineHeight: 1.8 }}>
                           {emailInput} 로 인증 링크를 발송했어요.<br />
                           메일함을 확인하고 링크를 클릭하면<br />
                           로그인이 완료돼요.
                         </p>
                         <button onClick={() => { setSignupDone(false); setEmailMode('signin') }} className="mono"
-                          style={{ marginTop: '1.25rem', background: 'none', border: '1px solid rgba(139,92,246,0.4)', color: 'var(--gold)', padding: '0.5rem 1.2rem', cursor: 'pointer', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
+                          style={{ marginTop: '1.5rem', background: 'none', border: '1px solid rgba(139,92,246,0.4)', color: 'var(--gold)', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
                           로그인으로 돌아가기
                         </button>
                       </div>
                     ) : (
                       <>
                         {/* 로그인 / 회원가입 서브 탭 */}
-                        <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.25rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '0.75rem' }}>
+                        <div style={{ display: 'flex', gap: '1.5rem', marginBottom: '1.5rem', borderBottom: '1px solid rgba(255,255,255,0.1)', paddingBottom: '1rem' }}>
                           {(['signin', 'signup'] as EmailMode[]).map(m => (
                             <button key={m} onClick={() => { setEmailMode(m); resetEmailForm() }} className="mono"
                               style={{
@@ -465,7 +465,7 @@ export default function UserMenu() {
                                 color: emailMode === m ? 'var(--gold)' : 'rgba(255,255,255,0.3)',
                                 fontSize: '0.72rem', letterSpacing: '0.08em',
                                 borderBottom: emailMode === m ? '1px solid var(--gold)' : '1px solid transparent',
-                                paddingBottom: '0.2rem', transition: 'all 0.15s',
+                                paddingBottom: '0', transition: 'all 0.15s',
                               }}>
                               {m === 'signin' ? '로그인' : '회원가입'}
                             </button>
@@ -473,17 +473,17 @@ export default function UserMenu() {
                         </div>
 
                         {/* 폼 */}
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.7rem' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
 
                           {/* 닉네임 (회원가입만) */}
                           {emailMode === 'signup' && (
                             <div>
-                              <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem' }}>닉네임 (선택)</p>
+                              <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0' }}>닉네임 (선택)</p>
                               <input type="text" value={nicknameInput} onChange={e => setNicknameInput(e.target.value)}
                                 placeholder="표시될 이름"
                                 maxLength={20}
                                 style={{
-                                  width: '100%', padding: '0.7rem 0.9rem',
+                                  width: '100%', padding: '0.5rem 1rem',
                                   background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)',
                                   color: '#F2EDE7', fontSize: '0.85rem', outline: 'none',
                                   fontFamily: 'var(--mono)', letterSpacing: '0.03em',
@@ -494,12 +494,12 @@ export default function UserMenu() {
 
                           {/* 이메일 */}
                           <div>
-                            <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem' }}>이메일</p>
+                            <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0' }}>이메일</p>
                             <input type="email" value={emailInput} onChange={e => setEmailInput(e.target.value)}
                               placeholder="your@email.com"
                               autoFocus
                               style={{
-                                width: '100%', padding: '0.7rem 0.9rem',
+                                width: '100%', padding: '0.5rem 1rem',
                                 background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)',
                                 color: '#F2EDE7', fontSize: '0.85rem', outline: 'none',
                                 fontFamily: 'var(--mono)', letterSpacing: '0.03em',
@@ -509,14 +509,14 @@ export default function UserMenu() {
 
                           {/* 비밀번호 */}
                           <div>
-                            <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.3rem' }}>
+                            <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(255,255,255,0.35)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0' }}>
                               비밀번호 {emailMode === 'signup' && <span style={{ color: 'rgba(255,255,255,0.2)' }}>(6자 이상)</span>}
                             </p>
                             <input type="password" value={passwordInput} onChange={e => setPasswordInput(e.target.value)}
                               placeholder="••••••••"
                               onKeyDown={e => { if (e.key === 'Enter') emailMode === 'signin' ? handleEmailSignIn() : handleEmailSignUp() }}
                               style={{
-                                width: '100%', padding: '0.7rem 0.9rem',
+                                width: '100%', padding: '0.5rem 1rem',
                                 background: 'rgba(255,255,255,0.06)', border: '1px solid rgba(255,255,255,0.14)',
                                 color: '#F2EDE7', fontSize: '0.85rem', outline: 'none',
                                 fontFamily: 'var(--mono)', letterSpacing: '0.1em',
@@ -530,9 +530,9 @@ export default function UserMenu() {
                             disabled={emailLoading}
                             style={{
                               width: '100%', background: 'var(--accent-solid)', border: 'none', color: '#fff',
-                              padding: '0.85rem', cursor: emailLoading ? 'wait' : 'pointer',
+                              padding: '1rem', cursor: emailLoading ? 'wait' : 'pointer',
                               fontSize: '0.8rem', fontFamily: 'var(--mono)', letterSpacing: '0.1em', fontWeight: 700,
-                              marginTop: '0.3rem', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
+                              marginTop: '0', display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                               opacity: emailLoading ? 0.7 : 1, transition: 'opacity 0.2s',
                             }}>
                             {emailLoading
@@ -541,7 +541,7 @@ export default function UserMenu() {
                           </button>
 
                           {/* 전환 링크 */}
-                          <p className="mono" style={{ fontSize: '0.6rem', color: 'rgba(255,255,255,0.3)', textAlign: 'center', marginTop: '0.25rem' }}>
+                          <p className="mono" style={{ fontSize: '0.6rem', color: 'rgba(255,255,255,0.3)', textAlign: 'center', marginTop: '0' }}>
                             {emailMode === 'signin' ? (
                               <>아직 계정이 없으신가요?{' '}
                                 <button onClick={() => { setEmailMode('signup'); resetEmailForm() }}
@@ -566,7 +566,7 @@ export default function UserMenu() {
 
                 {/* ── 소셜 탭 ── */}
                 {loginTab === 'social' && (
-                  <div style={{ width: '100%', maxWidth: 360, display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  <div style={{ width: '100%', maxWidth: 360, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     {/* 카카오 */}
                     <button
                       onClick={() => loginWith('kakao')}
@@ -575,7 +575,7 @@ export default function UserMenu() {
                         width: '100%', background: '#FEE500', border: 'none', color: '#3C1E1E',
                         padding: '1rem 1.5rem', cursor: loadingProvider ? 'wait' : 'pointer',
                         fontSize: '0.82rem', fontFamily: 'var(--mono)', letterSpacing: '0.06em', fontWeight: 700,
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                         opacity: loadingProvider && loadingProvider !== 'kakao' ? 0.35 : 1,
                         transition: 'opacity 0.2s',
                       }}>
@@ -585,7 +585,7 @@ export default function UserMenu() {
                       카카오톡으로 로그인
                     </button>
 
-                    <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
                       <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.1)' }} />
                       <span className="mono" style={{ fontSize: '0.58rem', color: 'rgba(255,255,255,0.3)', letterSpacing: '0.12em' }}>OR</span>
                       <div style={{ flex: 1, height: 1, background: 'rgba(255,255,255,0.1)' }} />
@@ -600,7 +600,7 @@ export default function UserMenu() {
                         border: '1px solid rgba(255,255,255,0.18)', color: '#F2EDE7',
                         padding: '1rem 1.5rem', cursor: loadingProvider ? 'wait' : 'pointer',
                         fontSize: '0.82rem', fontFamily: 'var(--mono)', letterSpacing: '0.06em',
-                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.6rem',
+                        display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
                         opacity: loadingProvider && loadingProvider !== 'google' ? 0.35 : 1,
                         transition: 'opacity 0.2s',
                       }}>
@@ -642,7 +642,7 @@ export default function UserMenu() {
         title="프로필"
         style={{
           background: 'var(--c3)', border: '1px solid var(--bd)', borderRadius: '0.85rem',
-          color: 'var(--tx)', padding: '0 0.85rem', minHeight: 44, width: '100%',
+          color: 'var(--tx)', padding: '0 1rem', minHeight: 48, width: '100%',
           cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500,
           display: 'flex', alignItems: 'center', gap: '0.5rem', maxWidth: 220,
         }}>
@@ -657,30 +657,30 @@ export default function UserMenu() {
           style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.82)', zIndex: 9500, display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '1rem' }}>
           <div onClick={(e) => e.stopPropagation()}
             style={{ background: 'var(--c2)', border: '1px solid var(--gold)', maxWidth: 400, width: '100%' }}>
-            <div style={{ padding: '0.85rem 1.25rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+            <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
               <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>
                 👤 프로필
               </p>
               <button onClick={() => setProfileOpen(false)} style={{ background: 'none', border: 'none', color: 'var(--tx3)', cursor: 'pointer', fontSize: '1rem' }}>✕</button>
             </div>
-            <div style={{ padding: '1.25rem' }}>
+            <div style={{ padding: '1.5rem' }}>
               {nickEditing ? (
                 <div>
-                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginBottom: '0.4rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>닉네임</p>
+                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginBottom: '0.5rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>닉네임</p>
                   <input type="text" value={nickInput} onChange={(e) => setNickInput(e.target.value)}
                     placeholder="닉네임을 입력하세요"
                     maxLength={30}
                     onKeyDown={(e) => { if (e.key === 'Enter') saveNickname() }}
-                    style={{ border: '1px solid var(--bd2)', padding: '0.5rem 0.7rem', background: 'var(--c3)', color: 'var(--tx)', fontSize: '0.85rem', width: '100%', boxSizing: 'border-box' }}
+                    style={{ border: '1px solid var(--bd2)', padding: '0.5rem 0.5rem', background: 'var(--c3)', color: 'var(--tx)', fontSize: '0.85rem', width: '100%', boxSizing: 'border-box' }}
                     autoFocus />
-                  <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--tx3)', marginTop: '0.4rem' }}>
+                  <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--tx3)', marginTop: '0.5rem' }}>
                     {nickInput.length} / 30
                   </p>
                 </div>
               ) : (
                 <div>
-                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginBottom: '0.3rem', letterSpacing: '0.08em', textTransform: 'uppercase' }}>닉네임</p>
-                  <p className="display" style={{ fontSize: '1.5rem', color: 'var(--tx)', marginBottom: '0.75rem' }}>
+                  <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--tx3)', marginBottom: '0', letterSpacing: '0.08em', textTransform: 'uppercase' }}>닉네임</p>
+                  <p className="display" style={{ fontSize: '1.5rem', color: 'var(--tx)', marginBottom: '1rem' }}>
                     {currentProfile?.nickname || '미설정'}
                   </p>
                   <button className="btn-outline-gold" style={{ fontSize: '0.7rem' }} onClick={startEditNickname}>
@@ -690,16 +690,16 @@ export default function UserMenu() {
               )}
             </div>
             {currentUserId && isAdmin && (
-              <div style={{ padding: '0 1.25rem 1.1rem' }}>
+              <div style={{ padding: '0 1.5rem 1rem' }}>
                 <a href="/dashboard"
-                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', minHeight: 44, borderRadius: '0.8rem', border: '1px solid var(--bd2)', background: 'var(--gp)', color: 'var(--gold-bright)', textDecoration: 'none', fontSize: '0.8rem', fontFamily: 'var(--mono)', letterSpacing: '0.06em' }}>
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem', minHeight: 48, borderRadius: '0.8rem', border: '1px solid var(--bd2)', background: 'var(--gp)', color: 'var(--gold-bright)', textDecoration: 'none', fontSize: '0.8rem', fontFamily: 'var(--mono)', letterSpacing: '0.06em' }}>
                   📊 관리자 대시보드 열기
                 </a>
               </div>
             )}
-            <div style={{ padding: '0.85rem 1.25rem', borderTop: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
+            <div style={{ padding: '1rem 1.5rem', borderTop: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button onClick={logout} disabled={saving}
-                style={{ background: 'transparent', border: '1px solid rgba(251,113,133,0.55)', borderRadius: '0.75rem', minHeight: 40, color: '#fda4af', padding: '0.4rem 0.95rem', cursor: 'pointer', fontSize: '0.78rem', fontFamily: 'var(--mono)' }}>
+                style={{ background: 'transparent', border: '1px solid rgba(251,113,133,0.55)', borderRadius: '0.75rem', minHeight: 40, color: '#fda4af', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.78rem', fontFamily: 'var(--mono)' }}>
                 🚪 로그아웃
               </button>
               <div style={{ display: 'flex', gap: '0.5rem' }}>

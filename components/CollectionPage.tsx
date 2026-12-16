@@ -120,7 +120,7 @@ function EditModal({ log, onClose }: EditModalProps) {
     border: '1px solid var(--bd)',
     background: 'var(--c3)',
     color: 'var(--tx)',
-    padding: '0.45rem 0.65rem',
+    padding: '0.5rem 0.5rem',
     fontSize: '0.82rem',
     width: '100%',
     fontFamily: 'inherit',
@@ -130,12 +130,12 @@ function EditModal({ log, onClose }: EditModalProps) {
     color: 'var(--tx3)',
     letterSpacing: '0.08em',
     textTransform: 'uppercase' as const,
-    marginBottom: '0.3rem',
+    marginBottom: '0',
     display: 'block',
     fontFamily: 'var(--mono)',
   }
   const section = (title: string) => (
-    <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase', margin: '1.5rem 0 0.6rem', borderTop: '1px solid var(--bd)', paddingTop: '1rem' }}>
+    <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase', margin: '1.5rem 0 0.5rem', borderTop: '1px solid var(--bd)', paddingTop: '1rem' }}>
       ── {title}
     </p>
   )
@@ -143,16 +143,16 @@ function EditModal({ log, onClose }: EditModalProps) {
   return (
     <div
       className="m-modal-overlay"
-      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', overflowY: 'auto', padding: '2rem 1rem' }}
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.8)', zIndex: 1000, display: 'flex', alignItems: 'flex-start', justifyContent: 'center', overflowY: 'auto', padding: '1.5rem 1rem' }}
       onClick={(e) => { if (e.target === e.currentTarget) onClose() }}
     >
       <div className="m-modal-panel" style={{ background: 'var(--c2)', border: '1px solid var(--bd)', width: '100%', maxWidth: 720, position: 'relative' }}>
 
         {/* Header */}
-        <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, background: 'var(--c2)', zIndex: 1 }}>
+        <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', position: 'sticky', top: 0, background: 'var(--c2)', zIndex: 1 }}>
           <div>
             <p className="display" style={{ fontSize: '1.3rem', color: 'var(--tx)' }}>{form.brand || '—'}</p>
-            <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx2)', marginTop: '0.2rem' }}>수정 모드 · Manual + Notes</p>
+            <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx2)', marginTop: '0' }}>수정 모드 · Manual + Notes</p>
           </div>
           <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center' }}>
             <button className="btn-ghost" style={{ fontSize: '0.7rem' }} onClick={goShare}>공유 카드 →</button>
@@ -160,19 +160,19 @@ function EditModal({ log, onClose }: EditModalProps) {
           </div>
         </div>
 
-        <div className="m-modal-body" style={{ padding: '0 1.25rem 1.5rem' }}>
+        <div className="m-modal-body" style={{ padding: '0 1.5rem 1.5rem' }}>
 
           {/* 사진 */}
           {section('라벨 사진')}
           <input ref={photoRef} type="file" accept="image/*" style={{ display: 'none' }}
             onChange={(e) => { const f = e.target.files?.[0]; if (f) handlePhotoChange(f) }} />
-          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1rem' }}>
+          <div style={{ display: 'flex', alignItems: 'flex-start', gap: '1.5rem' }}>
             {form.image_url ? (
               <img src={form.image_url} alt="label" style={{ width: 140, height: 140, objectFit: 'cover', border: '1px solid var(--bd)' }} />
             ) : (
               <div style={{ width: 140, height: 140, background: 'var(--c3)', border: '1px dashed var(--bd)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--tx3)', fontSize: '2rem' }}>📷</div>
             )}
-            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
               <button className="btn-outline-gold" style={{ fontSize: '0.7rem' }} onClick={() => photoRef.current?.click()}>
                 {form.image_url ? '사진 변경' : '사진 추가'}
               </button>
@@ -184,7 +184,7 @@ function EditModal({ log, onClose }: EditModalProps) {
 
           {/* 증류소 & 기본 정보 */}
           {section('증류소 & 기본 정보')}
-          <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
             <div>
               <span style={label}>증류소 (Brand)</span>
               <input style={inp} value={form.brand} onChange={(e) => upd({ brand: e.target.value })} />
@@ -213,7 +213,7 @@ function EditModal({ log, onClose }: EditModalProps) {
 
           {/* 숙성 & 빈티지 */}
           {section('숙성 & 빈티지 & 도수')}
-          <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.75rem' }}>
+          <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '0.5rem' }}>
             <div>
               <span style={label}>숙성 (Age)</span>
               <input style={inp} placeholder="e.g. 12yr" value={form.age || ''} onChange={(e) => upd({ age: e.target.value })} />
@@ -250,11 +250,11 @@ function EditModal({ log, onClose }: EditModalProps) {
 
           {/* 캐스크 */}
           {section('캐스크 타입')}
-          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.4rem' }}>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem' }}>
             {CASK_OPTIONS.map((c) => (
               <button key={c} onClick={() => toggleCask(c)}
                 style={{
-                  fontSize: '0.68rem', padding: '0.25rem 0.65rem',
+                  fontSize: '0.68rem', padding: '0 0.5rem',
                   border: '1px solid var(--bd)', cursor: 'pointer',
                   background: form.casks.includes(c) ? 'var(--gold)' : 'transparent',
                   color: form.casks.includes(c) ? '#000' : 'var(--tx2)',
@@ -267,10 +267,10 @@ function EditModal({ log, onClose }: EditModalProps) {
 
           {/* 색상 & 점수 */}
           {section('색상 & 점수')}
-          <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.25rem' }}>
+          <div className="m-grid-collapse" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem' }}>
             <div>
               <span style={label}>색상</span>
-              <div style={{ display: 'flex', gap: '0.4rem', flexWrap: 'wrap' }}>
+              <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
                 {COLORS.map((c) => (
                   <div key={c.name} onClick={() => upd({ color: c.name })} title={c.name}
                     style={{
@@ -279,12 +279,12 @@ function EditModal({ log, onClose }: EditModalProps) {
                     }} />
                 ))}
               </div>
-              <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', marginTop: '0.35rem' }}>{form.color}</p>
+              <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', marginTop: '0' }}>{form.color}</p>
             </div>
             <div>
               <span style={label}>점수 (/ 100)</span>
               {/* 큰 숫자 — 직접 입력 */}
-              <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.3rem', margin: '0.3rem 0' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'baseline', gap: '0.5rem', margin: '0 0' }}>
                 <input
                   type="number" min={0} max={100} step={1}
                   value={toHundred(form.score ?? 70)}
@@ -300,14 +300,14 @@ function EditModal({ log, onClose }: EditModalProps) {
                     width: '4rem', textAlign: 'center',
                     background: 'transparent', border: 'none', outline: 'none',
                     borderBottom: '2px dashed var(--bd2)',
-                    padding: '0 0 0.1rem',
+                    padding: '0 0 0',
                     fontFamily: 'inherit',
                     MozAppearance: 'textfield',
                   }}
                 />
                 <span className="display" style={{ fontSize: '0.85rem', color: 'var(--tx3)' }}>/ 100</span>
               </div>
-              <div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '0.4rem', marginBottom: '0.5rem' }}>
+              <div style={{ display: 'flex', justifyContent: 'flex-start', alignItems: 'center', gap: '0.5rem', marginBottom: '0.5rem' }}>
                 <button onClick={() => upd({ score: Math.max(0, toHundred(form.score ?? 70) - 1) })}
                   className="mono"
                   style={{ background: 'var(--c3)', border: '1px solid var(--bd2)', color: 'var(--tx)', cursor: 'pointer', width: 26, height: 26, fontSize: '0.85rem' }}>−</button>
@@ -323,14 +323,14 @@ function EditModal({ log, onClose }: EditModalProps) {
               <input type="range" min={0} max={100} step={1}
                 value={toHundred(form.score ?? 70)}
                 onChange={(e) => upd({ score: parseInt(e.target.value) })}
-                style={{ width: '100%', accentColor: 'var(--gold)', marginBottom: '0.4rem' }} />
+                style={{ width: '100%', accentColor: 'var(--gold)', marginBottom: '0.5rem' }} />
             </div>
           </div>
 
           {/* 테이스팅 노트 */}
           {section('테이스팅 노트')}
           {(['nose', 'palate', 'finish'] as const).map((field) => (
-            <div key={field} style={{ marginBottom: '0.75rem' }}>
+            <div key={field} style={{ marginBottom: '1rem' }}>
               <span style={label}>{field === 'nose' ? '향 (Nose)' : field === 'palate' ? '맛 (Palate)' : '여운 (Finish)'}</span>
               <textarea rows={3} style={{ ...inp, lineHeight: 1.6, resize: 'vertical' }}
                 value={form[field] || ''}
@@ -345,7 +345,7 @@ function EditModal({ log, onClose }: EditModalProps) {
           </div>
 
           {/* Actions */}
-          <div style={{ marginTop: '1.5rem', borderTop: '1px solid var(--bd)', paddingTop: '1.25rem', display: 'flex', gap: '0.75rem', justifyContent: 'space-between', alignItems: 'center' }}>
+          <div style={{ marginTop: '1.5rem', borderTop: '1px solid var(--bd)', paddingTop: '1.5rem', display: 'flex', gap: '0.5rem', justifyContent: 'space-between', alignItems: 'center' }}>
             <button
               onClick={handleDelete} disabled={deleting}
               style={{
@@ -453,9 +453,9 @@ export default function CollectionPage() {
   }
 
   return (
-    <div className="m-page" style={{ maxWidth: 1100, margin: '0 auto', padding: '2rem 1.5rem' }}>
+    <div className="m-page" style={{ maxWidth: 1100, margin: '0 auto', padding: '1.5rem 1.5rem' }}>
       {/* Header */}
-      <div style={{ display: 'flex', alignItems: 'baseline', gap: '1rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
+      <div style={{ display: 'flex', alignItems: 'baseline', gap: '1.5rem', marginBottom: '0.5rem', flexWrap: 'wrap' }}>
         <h1 className="display" style={{ fontSize: '2rem', color: 'var(--tx)' }}>Archive</h1>
         <button onClick={() => setActiveTab('events')} className="mono"
           style={{ background: 'transparent', border: 'none', color: 'var(--gold)', cursor: 'pointer', fontSize: '0.7rem', letterSpacing: '0.06em', padding: 0 }}>
@@ -470,7 +470,7 @@ export default function CollectionPage() {
       <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginBottom: '1rem', flexWrap: 'wrap' }}>
         <button onClick={() => setArchiveView('all')} className="mono"
           style={{
-            padding: '0.4rem 0.75rem', cursor: 'pointer', fontSize: '0.65rem',
+            padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem',
             background: archiveView === 'all' ? 'var(--gold)' : 'var(--c2)',
             color: archiveView === 'all' ? '#000' : 'var(--tx2)',
             border: `1px solid ${archiveView === 'all' ? 'var(--gold)' : 'var(--bd)'}`,
@@ -481,7 +481,7 @@ export default function CollectionPage() {
         <button onClick={() => setArchiveView('mine')} className="mono"
           disabled={!currentUserId}
           style={{
-            padding: '0.4rem 0.75rem', cursor: currentUserId ? 'pointer' : 'not-allowed',
+            padding: '0.5rem 1rem', cursor: currentUserId ? 'pointer' : 'not-allowed',
             fontSize: '0.65rem',
             background: archiveView === 'mine' ? 'var(--gold)' : 'var(--c2)',
             color: archiveView === 'mine' ? '#000' : currentUserId ? 'var(--tx2)' : 'var(--tx3)',
@@ -495,7 +495,7 @@ export default function CollectionPage() {
             value={archiveView !== 'all' && archiveView !== 'mine' ? archiveView : ''}
             onChange={(e) => { if (e.target.value) setArchiveView(e.target.value) }}
             style={{
-              padding: '0.4rem 0.6rem', background: 'var(--c2)', color: 'var(--tx2)',
+              padding: '0.5rem 0.5rem', background: 'var(--c2)', color: 'var(--tx2)',
               border: '1px solid var(--bd)', fontSize: '0.65rem', fontFamily: 'var(--mono)', cursor: 'pointer',
             }}>
             <option value="">👥 다른 사용자 선택...</option>
@@ -512,7 +512,7 @@ export default function CollectionPage() {
       </div>
 
       {/* Sub-tabs */}
-      <div style={{ display: 'flex', gap: '1px', background: 'var(--bd)', marginBottom: '1.5rem' }}>
+      <div style={{ display: 'flex', gap: '0.5rem', background: 'transparent', marginBottom: '1.5rem' }}>
         {([
           { id: 'whisky',  label: `🥃 Whisky`,  count: filteredLogs('whisky').length },
           { id: 'bourbon', label: `🌽 Bourbon`,  count: filteredLogs('bourbon').length },
@@ -520,7 +520,7 @@ export default function CollectionPage() {
           { id: 'cocktail',label: '🍸 Cocktail', count: 0 },
         ] as { id: SubTab; label: string; count: number }[]).map((t) => (
           <button key={t.id} onClick={() => handleSubTab(t.id)} className="mono" style={{
-            flex: 1, padding: '0.55rem 0.25rem', border: 'none', cursor: 'pointer',
+            flex: 1, padding: '0.5rem 0', border: 'none', cursor: 'pointer',
             background: subTab === t.id ? 'var(--gp)' : 'var(--c2)',
             color: subTab === t.id ? 'var(--gold)' : 'var(--tx2)',
             fontSize: '0.62rem', letterSpacing: '0.05em',
@@ -533,8 +533,8 @@ export default function CollectionPage() {
 
       {/* 빈 상태 */}
       {visibleLogs.length === 0 && (
-        <div style={{ textAlign: 'center', padding: '3.5rem 0' }}>
-          <p style={{ fontSize: '2.5rem', marginBottom: '0.75rem' }}>
+        <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
+          <p style={{ fontSize: '2.5rem', marginBottom: '1rem' }}>
             {subTab === 'cocktail' ? '🍸' : subTab === 'bourbon' ? '🌽' : subTab === 'cognac' ? '🍇' : '🥃'}
           </p>
           <p style={{ color: 'var(--tx2)', fontStyle: 'italic', fontSize: '0.88rem' }}>
@@ -543,7 +543,7 @@ export default function CollectionPage() {
           <p className="mono" style={{ fontSize: '0.7rem', color: 'var(--tx3)', marginTop: '0.5rem' }}>
             Input → Manual Input → {subTab === 'cocktail' ? '🍸 Cocktail' : subTab === 'bourbon' ? '🌽 Bourbon' : subTab === 'cognac' ? '🍇 Cognac' : '🥃 Whisky'} 에서 추가하세요
           </p>
-          <button className="btn-outline-gold" style={{ marginTop: '1.25rem', justifyContent: 'center' }}
+          <button className="btn-outline-gold" style={{ marginTop: '1.5rem', justifyContent: 'center' }}
             onClick={() => setActiveTab('scan')}>
             + 새 기록 추가 →
           </button>
@@ -552,12 +552,12 @@ export default function CollectionPage() {
 
       {/* 카드 그리드 — 공통 (Whisky / Bourbon / Cognac / Cocktail) */}
       {visibleLogs.length > 0 && (
-        <div className="m-card-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '1px', background: 'var(--bd)' }}>
+        <div className="m-card-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '0.5rem', background: 'transparent' }}>
           {visibleLogs.map((log) => (
             <Lift key={log.id} style={{ height: '100%' }}>
             <div
               onClick={() => openShare(log)}
-              style={{ background: 'var(--c2)', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', paddingBottom: '0.75rem', overflow: 'hidden', height: '100%' }}
+              style={{ background: 'var(--c2)', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', paddingBottom: '1rem', overflow: 'hidden', height: '100%' }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = 'var(--c3)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = 'var(--c2)' }}
             >
@@ -570,14 +570,14 @@ export default function CollectionPage() {
                 <div style={{ height: 3, background: COLOR_HEX[log.color] || 'var(--gold)' }} />
               )}
 
-              <div style={{ padding: '0.75rem 0.9rem' }}>
-                <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.08em', marginBottom: '0.3rem', display:'flex', justifyContent:'space-between' }}>
+              <div style={{ padding: '1rem 1rem' }}>
+                <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.08em', marginBottom: '0', display:'flex', justifyContent:'space-between' }}>
                   <span>{log.region?.toLowerCase()}</span>
                   {log.spirit_type && log.spirit_type !== 'whisky' && (
                     <span style={{ color:'var(--tx3)', textTransform:'uppercase', letterSpacing:'0.06em' }}>{log.spirit_type === 'bourbon' ? '🌽' : '🍇'} {log.spirit_type}</span>
                   )}
                 </p>
-                <p className="display" style={{ fontSize: '1.2rem', lineHeight: 1.2, marginBottom: '0.25rem', color: 'var(--tx)' }}>
+                <p className="display" style={{ fontSize: '1.2rem', lineHeight: 1.2, marginBottom: '0', color: 'var(--tx)' }}>
                   {log.brand || '—'}
                 </p>
                 {log.spirit_type === 'cocktail' ? (
@@ -594,28 +594,28 @@ export default function CollectionPage() {
                   <p style={{
                     fontSize: '0.75rem', color: 'var(--tx2)', lineHeight: 1.5,
                     overflow: 'hidden', display: '-webkit-box',
-                    WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', marginBottom: '0.4rem',
+                    WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', marginBottom: '0.5rem',
                   }}>
                     {log.nose || log.comment}
                   </p>
                 )}
                 {log.comment && (
-                  <p className="mono" style={{ fontSize: '0.5rem', color: 'var(--gold)', letterSpacing: '0.06em', marginBottom: '0.6rem', opacity: 0.7 }}>
+                  <p className="mono" style={{ fontSize: '0.5rem', color: 'var(--gold)', letterSpacing: '0.06em', marginBottom: '0.5rem', opacity: 0.7 }}>
                     💬 코멘트
                   </p>
                 )}
               </div>
 
-              <div style={{ padding: '0 0.9rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-                <span className="display" style={{ fontSize: '1.25rem', color: 'var(--gold)', display:'flex', alignItems:'baseline', gap:'0.25rem' }}>
+              <div style={{ padding: '0 1rem', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                <span className="display" style={{ fontSize: '1.25rem', color: 'var(--gold)', display:'flex', alignItems:'baseline', gap:'0.5rem' }}>
                   {toHundred(log.score)}
                   <span style={{ fontSize: '0.6rem', color: 'var(--tx3)' }}>/100</span>
-                  {log.would_rebuy === 'yes' && <span title="다시 살 의향" style={{ fontSize: '0.85rem', marginLeft: '0.3rem' }}>🍾</span>}
-                  {log.would_rebuy === 'no' && <span title="재구매 안함" style={{ fontSize: '0.7rem', color: '#cf7e7e', marginLeft: '0.3rem' }}>✕</span>}
+                  {log.would_rebuy === 'yes' && <span title="다시 살 의향" style={{ fontSize: '0.85rem', marginLeft: '0' }}>🍾</span>}
+                  {log.would_rebuy === 'no' && <span title="재구매 안함" style={{ fontSize: '0.7rem', color: '#cf7e7e', marginLeft: '0' }}>✕</span>}
                 </span>
-                <div style={{ display: 'flex', gap: '0.3rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap', justifyContent: 'flex-end' }}>
                   {(log.casks || []).slice(0, 2).map((c) => (
-                    <span key={c} className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', border: '1px solid var(--bd)', padding: '0.1rem 0.35rem' }}>
+                    <span key={c} className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', border: '1px solid var(--bd)', padding: '0 0' }}>
                       {c}
                     </span>
                   ))}
@@ -625,7 +625,7 @@ export default function CollectionPage() {
               {/* 액션 버튼 — ✎ 보틀 정보 수정 · 📝 개인 노트 */}
               <div style={{
                 position: 'absolute', top: '0.5rem', right: '0.5rem',
-                display: 'flex', gap: '0.3rem',
+                display: 'flex', gap: '0.5rem',
               }}>
                 {canEdit(log) && (
                   <button

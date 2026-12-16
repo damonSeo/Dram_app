@@ -245,14 +245,14 @@ export default function SharePage() {
   const logForAI = { ...currentLog }
 
   return (
-    <div className="m-page" style={{ maxWidth: 1000, margin: '0 auto', padding: '2rem 1.5rem' }}>
-      <div className="m-share-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '2rem', alignItems: 'start' }}>
+    <div className="m-page" style={{ maxWidth: 1000, margin: '0 auto', padding: '1.5rem 1.5rem' }}>
+      <div className="m-share-grid" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1.5rem', alignItems: 'start' }}>
 
         {/* LEFT — Share Card */}
         <div>
           <div id="shareCard" style={{
             background: '#141414', border: '1px solid rgba(167,139,250,0.35)',
-            padding: '2rem', minHeight: 400,
+            padding: '1.5rem', minHeight: 400,
           }}>
             <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.15em', marginBottom: '1.5rem' }}>
               Tasting Note · OAK THE RECORD
@@ -261,7 +261,7 @@ export default function SharePage() {
             {/* 업로드한 라벨 사진 */}
             {currentLog.image_url && (
               <div style={{
-                marginBottom: '1.25rem',
+                marginBottom: '1.5rem',
                 width: '100%',
                 aspectRatio: '4 / 3',
                 background: '#0c0c0c',
@@ -283,46 +283,46 @@ export default function SharePage() {
               </div>
             )}
 
-            <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.12em', marginBottom: '0.35rem', textTransform: 'lowercase' }}>
+            <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.12em', marginBottom: '0', textTransform: 'lowercase' }}>
               {currentLog.region || ''}
             </p>
-            <p className="display" style={{ fontSize: '1.8rem', color: 'var(--tx)', lineHeight: 1.2, marginBottom: '0.35rem' }}>
+            <p className="display" style={{ fontSize: '1.8rem', color: 'var(--tx)', lineHeight: 1.2, marginBottom: '0' }}>
               {currentLog.brand || '—'} {currentLog.age || ''}
             </p>
             <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', marginBottom: '1.5rem' }}>
               {[(currentLog.casks || []).join(' · '), currentLog.abv].filter(Boolean).join(' / ')}
             </p>
 
-            <div style={{ height: 1, background: 'rgba(167,139,250,0.3)', marginBottom: '1.25rem' }} />
+            <div style={{ height: 1, background: 'rgba(167,139,250,0.3)', marginBottom: '1.5rem' }} />
 
             {currentLog.nose && (
-              <div style={{ marginBottom: '0.75rem' }}>
-                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>향</p>
+              <div style={{ marginBottom: '1rem' }}>
+                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0' }}>향</p>
                 <p style={{ fontSize: '0.8rem', color: 'var(--tx2)', fontStyle: 'italic', lineHeight: 1.6 }}>{currentLog.nose}</p>
               </div>
             )}
             {currentLog.palate && (
-              <div style={{ marginBottom: '0.75rem' }}>
-                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>맛</p>
+              <div style={{ marginBottom: '1rem' }}>
+                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0' }}>맛</p>
                 <p style={{ fontSize: '0.8rem', color: 'var(--tx2)', fontStyle: 'italic', lineHeight: 1.6 }}>{currentLog.palate}</p>
               </div>
             )}
             {currentLog.finish && (
-              <div style={{ marginBottom: '1.25rem' }}>
-                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0.2rem' }}>여운</p>
+              <div style={{ marginBottom: '1.5rem' }}>
+                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0' }}>여운</p>
                 <p style={{ fontSize: '0.8rem', color: 'var(--tx2)', fontStyle: 'italic', lineHeight: 1.6 }}>{currentLog.finish}</p>
               </div>
             )}
 
             {/* 자유 코멘트 */}
             {currentLog.comment && (
-              <div style={{ marginBottom: '1.25rem', padding: '0.75rem 0.9rem', background: 'rgba(167,139,250,0.05)', borderLeft: '2px solid var(--gold)' }}>
-                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0.3rem', textTransform: 'uppercase' }}>한 줄 코멘트</p>
+              <div style={{ marginBottom: '1.5rem', padding: '1rem 1rem', background: 'rgba(167,139,250,0.05)', borderLeft: '2px solid var(--gold)' }}>
+                <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0', textTransform: 'uppercase' }}>한 줄 코멘트</p>
                 <p style={{ fontSize: '0.82rem', color: 'var(--tx)', lineHeight: 1.75, whiteSpace: 'pre-wrap' }}>{currentLog.comment}</p>
               </div>
             )}
 
-            <div style={{ height: 1, background: 'rgba(167,139,250,0.3)', marginBottom: '1.25rem' }} />
+            <div style={{ height: 1, background: 'rgba(167,139,250,0.3)', marginBottom: '1.5rem' }} />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <div>
@@ -331,7 +331,7 @@ export default function SharePage() {
                   <span style={{ fontSize: '0.9rem', color: 'var(--tx3)' }}> / 100</span>
                 </p>
                 {currentLog.would_rebuy === 'yes' && (
-                  <p className="mono" style={{ fontSize: '0.7rem', color: 'var(--gd)', marginTop: '0.3rem', letterSpacing: '0.06em' }}>
+                  <p className="mono" style={{ fontSize: '0.7rem', color: 'var(--gd)', marginTop: '0', letterSpacing: '0.06em' }}>
                     🍾 다시 사고 싶은 한 병
                   </p>
                 )}
@@ -342,12 +342,12 @@ export default function SharePage() {
         </div>
 
         {/* RIGHT — Controls */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '1px' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
 
           {/* Manage — 수정 / 삭제 */}
           {currentLog.id && canEdit && (
-            <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginBottom: '1px' }}>
-              <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)' }}>
+            <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginBottom: '0' }}>
+              <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)' }}>
                 <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Manage
                 </p>
@@ -365,7 +365,7 @@ export default function SharePage() {
                     background: confirmDelete ? '#cf7e7e' : 'transparent',
                     border: `1px solid ${confirmDelete ? '#cf7e7e' : '#cf7e7e'}`,
                     color: confirmDelete ? '#fff' : '#cf7e7e',
-                    padding: '0.5rem 0.85rem',
+                    padding: '0.5rem 1rem',
                     cursor: deleting ? 'wait' : 'pointer',
                     fontSize: '0.72rem',
                     fontFamily: 'var(--mono)',
@@ -380,7 +380,7 @@ export default function SharePage() {
 
           {/* Export */}
           <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)' }}>
-            <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)' }}>
+            <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)' }}>
               <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>Export &amp; Post</p>
             </div>
             <div style={{ padding: '1rem', display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
@@ -399,12 +399,12 @@ export default function SharePage() {
           </div>
 
           {/* 참고용 오피셜 바틀 노트 */}
-          <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginTop: '1px' }}>
-            <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
+          <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginTop: '0' }}>
+            <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
               <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>🏛 Official Notes · 참고용</p>
               {(official || officialTried) && !officialLoading && (
                 <button onClick={loadOfficialNotes} className="mono"
-                  style={{ background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)', padding: '0.25rem 0.55rem', cursor: 'pointer', fontSize: '0.55rem', letterSpacing: '0.04em' }}>
+                  style={{ background: 'transparent', border: '1px solid var(--bd2)', color: 'var(--gold)', padding: '0 0.5rem', cursor: 'pointer', fontSize: '0.55rem', letterSpacing: '0.04em' }}>
                   ↻ 다시
                 </button>
               )}
@@ -412,7 +412,7 @@ export default function SharePage() {
             <div style={{ padding: '1rem' }}>
               {!officialTried && !officialLoading && (
                 <>
-                  <p style={{ fontSize: '0.75rem', color: 'var(--tx3)', lineHeight: 1.6, marginBottom: '0.75rem' }}>
+                  <p style={{ fontSize: '0.75rem', color: 'var(--tx3)', lineHeight: 1.6, marginBottom: '1rem' }}>
                     이 보틀의 오피셜·전문가 테이스팅 노트가 있는지 Whiskybase·Distiller·WhiskyFun 등에서 찾아 참고용으로 보여드려요.
                   </p>
                   <button className="btn-outline-gold" style={{ width: '100%', justifyContent: 'center' }} onClick={loadOfficialNotes}>
@@ -422,9 +422,9 @@ export default function SharePage() {
               )}
 
               {officialLoading && (
-                <div style={{ textAlign: 'center', padding: '1.25rem 0' }}>
+                <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
                   <span className="spinner" style={{ width: 18, height: 18, borderWidth: 2 }} />
-                  <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx3)', marginTop: '0.7rem' }}>오피셜·전문가 노트 검색 중...</p>
+                  <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--tx3)', marginTop: '0.5rem' }}>오피셜·전문가 노트 검색 중...</p>
                 </div>
               )}
 
@@ -437,7 +437,7 @@ export default function SharePage() {
                   return <p style={{ fontSize: '0.75rem', color: 'var(--tx3)', lineHeight: 1.6 }}>이 보틀의 오피셜/전문가 노트를 찾지 못했어요.</p>
                 }
                 return (
-                  <div style={{ display: 'flex', flexDirection: 'column', gap: '0.85rem' }}>
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
                     {official.identified_name && (
                       <p className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)', lineHeight: 1.5 }}>
                         {official.identified_name}
@@ -447,13 +447,13 @@ export default function SharePage() {
                     {/* 종합(오피셜/AI) 노트 */}
                     {fp && (
                       <div>
-                        <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>참고 노트</p>
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.4rem' }}>
+                        <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>참고 노트</p>
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                           {([['🌸 향', fp.nose], ['🥃 맛', fp.palate], ['✨ 여운', fp.finish]] as [string, string][])
                             .filter(([, v]) => v && v.trim())
                             .map(([lbl, v]) => (
-                              <div key={lbl} style={{ padding: '0.5rem 0.7rem', background: 'var(--c3)', borderLeft: '2px solid var(--gold)' }}>
-                                <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', marginBottom: '0.15rem' }}>{lbl}</p>
+                              <div key={lbl} style={{ padding: '0.5rem 0.5rem', background: 'var(--c3)', borderLeft: '2px solid var(--gold)' }}>
+                                <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', marginBottom: '0' }}>{lbl}</p>
                                 <p style={{ fontSize: '0.74rem', color: 'var(--tx2)', lineHeight: 1.6 }}>{v}</p>
                               </div>
                             ))}
@@ -464,20 +464,20 @@ export default function SharePage() {
                     {/* 출처별 전문가 노트 */}
                     {ext.length > 0 && (
                       <div>
-                        <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.4rem' }}>출처별 노트 ({ext.length})</p>
+                        <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--tx3)', letterSpacing: '0.08em', textTransform: 'uppercase', marginBottom: '0.5rem' }}>출처별 노트 ({ext.length})</p>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.5rem' }}>
                           {ext.map((n, i) => (
-                            <div key={i} style={{ padding: '0.55rem 0.7rem', background: 'var(--c3)', border: '1px solid var(--bd)' }}>
-                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.4rem', marginBottom: '0.3rem', flexWrap: 'wrap' }}>
+                            <div key={i} style={{ padding: '0.5rem 0.5rem', background: 'var(--c3)', border: '1px solid var(--bd)' }}>
+                              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0', flexWrap: 'wrap' }}>
                                 <span className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)' }}>
                                   {n.link ? <a href={n.link} target="_blank" rel="noopener noreferrer" style={{ color: 'var(--gold)', textDecoration: 'none' }}>{n.source} ↗</a> : n.source}
                                 </span>
-                                {n.rating && <span className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', border: '1px solid var(--gold)', padding: '0.05rem 0.35rem' }}>★ {n.rating}</span>}
+                                {n.rating && <span className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', border: '1px solid var(--gold)', padding: '0 0' }}>★ {n.rating}</span>}
                               </div>
                               {n.nose && <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.55 }}><b style={{ color: 'var(--gold)', fontWeight: 400 }}>향</b> {n.nose}</p>}
                               {n.palate && <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.55 }}><b style={{ color: 'var(--gold)', fontWeight: 400 }}>맛</b> {n.palate}</p>}
                               {n.finish && <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.55 }}><b style={{ color: 'var(--gold)', fontWeight: 400 }}>여운</b> {n.finish}</p>}
-                              {n.overall && <p style={{ fontSize: '0.68rem', color: 'var(--tx3)', lineHeight: 1.55, marginTop: '0.2rem', fontStyle: 'italic' }}>"{n.overall}"</p>}
+                              {n.overall && <p style={{ fontSize: '0.68rem', color: 'var(--tx3)', lineHeight: 1.55, marginTop: '0', fontStyle: 'italic' }}>"{n.overall}"</p>}
                             </div>
                           ))}
                         </div>
@@ -486,8 +486,8 @@ export default function SharePage() {
 
                     {/* Whiskybase 매칭 */}
                     {wb && wb.status !== 'none' && (
-                      <div style={{ padding: '0.5rem 0.7rem', background: wb.status === 'exact' ? 'var(--gp)' : 'var(--c3)', border: `1px solid ${wb.status === 'exact' ? 'var(--gold)' : 'var(--bd2)'}` }}>
-                        <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', marginBottom: '0.2rem' }}>
+                      <div style={{ padding: '0.5rem 0.5rem', background: wb.status === 'exact' ? 'var(--gp)' : 'var(--c3)', border: `1px solid ${wb.status === 'exact' ? 'var(--gold)' : 'var(--bd2)'}` }}>
+                        <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', marginBottom: '0' }}>
                           🗄 Whiskybase · {wb.status === 'exact' ? '정확히 일치' : '유사 항목'}
                         </p>
                         {wb.note && <p style={{ fontSize: '0.68rem', color: 'var(--tx2)', lineHeight: 1.55 }}>{wb.note}</p>}
@@ -506,8 +506,8 @@ export default function SharePage() {
 
           {/* Collection quick select */}
           {collection.length > 0 && (
-            <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginTop: '1px' }}>
-              <div style={{ padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)' }}>
+            <div style={{ border: '1px solid var(--bd)', background: 'var(--c2)', marginTop: '0' }}>
+              <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd)' }}>
                 <p className="mono" style={{ fontSize: '0.65rem', color: 'var(--tx2)', letterSpacing: '0.1em', textTransform: 'uppercase' }}>
                   Recent Drams
                 </p>
@@ -517,7 +517,7 @@ export default function SharePage() {
                   <button key={log.id} onClick={() => updateCurrentLog({ ...log })}
                     style={{
                       width: '100%', background: 'transparent', border: 'none', cursor: 'pointer',
-                      padding: '0.5rem 0.75rem', textAlign: 'left', display: 'flex',
+                      padding: '0.5rem 1rem', textAlign: 'left', display: 'flex',
                       justifyContent: 'space-between', alignItems: 'center', transition: 'background 0.15s',
                     }}
                     onMouseEnter={(e) => { (e.currentTarget as HTMLButtonElement).style.background = 'var(--c3)' }}
@@ -553,14 +553,14 @@ export default function SharePage() {
           </>
         }>
         {modal.loading ? (
-          <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', padding: '1rem 0' }}>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', padding: '1rem 0' }}>
             <span className="spinner" />
             <span className="mono" style={{ fontSize: '0.72rem', color: 'var(--gold)' }}>AI 생성 중...</span>
           </div>
         ) : (
           <textarea rows={10} value={modal.text}
             onChange={(e) => setModal((p) => ({ ...p, text: e.target.value }))}
-            style={{ border: '1px solid var(--bd)', padding: '0.75rem', lineHeight: 1.7, width: '100%' }} />
+            style={{ border: '1px solid var(--bd)', padding: '1rem', lineHeight: 1.7, width: '100%' }} />
         )}
       </Modal>
     </div>

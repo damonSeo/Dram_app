@@ -39,23 +39,23 @@ export default function Modal({ open, onClose, title, subtitle, children, action
         }}
       >
         {(title || subtitle) && (
-          <div style={{ padding: '1rem 1.25rem', borderBottom: '1px solid var(--bd)', flexShrink: 0 }}>
+          <div style={{ padding: '1rem 1.5rem', borderBottom: '1px solid var(--bd)', flexShrink: 0 }}>
             {title && (
               <p className="mono" style={{ fontSize: '0.75rem', color: 'var(--gold)', letterSpacing: '0.08em' }}>
                 {title}
               </p>
             )}
             {subtitle && (
-              <p style={{ fontSize: '0.8rem', color: 'var(--tx2)', marginTop: '0.25rem' }}>
+              <p style={{ fontSize: '0.8rem', color: 'var(--tx2)', marginTop: '0' }}>
                 {subtitle}
               </p>
             )}
           </div>
         )}
-        <div style={{ padding: '1.25rem', overflowY: 'auto', flex: 1 }}>{children}</div>
+        <div style={{ padding: '1.5rem', overflowY: 'auto', flex: 1 }}>{children}</div>
         {actions && (
           <div style={{
-            padding: '0.75rem 1.25rem', borderTop: '1px solid var(--bd)',
+            padding: '1rem 1.5rem', borderTop: '1px solid var(--bd)',
             display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexShrink: 0,
           }}>
             {actions}
