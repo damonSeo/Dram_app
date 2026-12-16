@@ -113,7 +113,10 @@ export default function PersonalNotePanel({ log, onClose, onEdit, onDelete }: Pr
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: myNote.id }),
       })
-      if (!res.ok) throw new Error('삭제 실패')
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({})) as { error?: string }
+        throw new Error(j.error || '삭제 실패')
+      }
       setNotes((prev) => prev.filter((n) => n.id !== myNote.id))
       setContent(''); setKeys([])
       showToast('삭제됨', 'ok')

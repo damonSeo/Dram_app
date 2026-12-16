@@ -95,7 +95,10 @@ function EditModal({ log, onClose }: EditModalProps) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: form.id }),
       })
-      if (!res.ok) throw new Error('삭제 실패')
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({})) as { error?: string }
+        throw new Error(j.error || '삭제 실패')
+      }
       removeFromCollection(form.id)
       showToast('삭제됨', 'ok')
       onClose()
@@ -434,7 +437,10 @@ export default function CollectionPage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id }),
       })
-      if (!res.ok) throw new Error('삭제 실패')
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({})) as { error?: string }
+        throw new Error(j.error || '삭제 실패')
+      }
       removeFromCollection(id)
       showToast('삭제됨', 'ok')
     } catch (e: unknown) {
@@ -672,7 +678,10 @@ export default function CollectionPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ id: log.id }),
               })
-              if (!res.ok) throw new Error('삭제 실패')
+              if (!res.ok) {
+        const j = await res.json().catch(() => ({})) as { error?: string }
+        throw new Error(j.error || '삭제 실패')
+      }
               removeFromCollection(log.id)
               showToast('삭제됨', 'ok')
             } catch (e: unknown) {

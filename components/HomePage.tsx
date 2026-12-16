@@ -46,7 +46,10 @@ export default function HomePage() {
     try {
       if (isBookmarked(item.link)) {
         const res = await fetch(`/api/news-bookmarks?link=${encodeURIComponent(item.link)}`, { method: 'DELETE' })
-        if (!res.ok) throw new Error('삭제 실패')
+        if (!res.ok) {
+          const j = await res.json().catch(() => ({})) as { error?: string }
+          throw new Error(j.error || '삭제 실패')
+        }
         removeBookmark(item.link)
         showToast('북마크 해제됨', 'ok')
       } else {

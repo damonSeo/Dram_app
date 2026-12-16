@@ -91,7 +91,10 @@ export default function SharePage() {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ id: currentLog.id }),
       })
-      if (!res.ok) throw new Error('삭제 실패')
+      if (!res.ok) {
+        const j = await res.json().catch(() => ({})) as { error?: string }
+        throw new Error(j.error || '삭제 실패')
+      }
       removeFromCollection(currentLog.id as string)
       showToast('삭제됨', 'ok')
       setActiveTab('collection')
