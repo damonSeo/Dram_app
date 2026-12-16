@@ -37,11 +37,11 @@ const COMMON_GARNISH  = ['Lemon twist','Orange twist','Cherry','Olive','Mint','D
 const S = {
   wrapper: { maxWidth: 760, margin: '0 auto', padding: '2rem 1.5rem' } as React.CSSProperties,
   section: { border: '1px solid var(--bd)', background: 'var(--c2)', marginBottom: '1px' } as React.CSSProperties,
-  hdr: { padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)', fontFamily: 'DM Mono, monospace', fontSize: '0.65rem', letterSpacing: '0.1em', color: 'var(--tx2)', textTransform: 'uppercase' as const },
+  hdr: { padding: '0.6rem 1rem', borderBottom: '1px solid var(--bd)', fontFamily: 'var(--mono)', fontSize: '0.65rem', letterSpacing: '0.1em', color: 'var(--tx2)', textTransform: 'uppercase' as const },
   body: { padding: '1rem' } as React.CSSProperties,
   row2: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: 'var(--bd)', marginBottom: '1px' } as React.CSSProperties,
   cell: { background: 'var(--c2)', padding: '0.75rem' } as React.CSSProperties,
-  label: { fontFamily: 'DM Mono, monospace', fontSize: '0.6rem', color: 'var(--tx3)', letterSpacing: '0.08em', marginBottom: '0.35rem', textTransform: 'uppercase' as const },
+  label: { fontFamily: 'var(--mono)', fontSize: '0.6rem', color: 'var(--tx3)', letterSpacing: '0.08em', marginBottom: '0.35rem', textTransform: 'uppercase' as const },
   chips: { display: 'flex', flexWrap: 'wrap' as const, gap: '0.3rem', marginTop: '0.45rem' },
 }
 
@@ -255,7 +255,7 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
       </div>
 
       {/* 필드 도움말 */}
-      <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.6, marginBottom: '1rem', padding: '0.5rem 0.7rem', background: 'rgba(198,107,61,0.06)', borderLeft: '2px solid var(--gold)' }}>
+      <p style={{ fontSize: '0.7rem', color: 'var(--tx2)', lineHeight: 1.6, marginBottom: '1rem', padding: '0.5rem 0.7rem', background: 'rgba(139,92,246,0.06)', borderLeft: '2px solid var(--gold)' }}>
         💡 {fieldHelp}
       </p>
 
@@ -272,7 +272,7 @@ function QuickNotePicker({ onApply, currentBottleHint }: {
             <button key={t.key} onClick={() => setTab(t.key)} className="mono quick-cat-tab"
               style={{
                 flex: '1 1 0', minWidth: 0, padding: '0.55rem 0.25rem', border: 'none', cursor: 'pointer',
-                background: sel ? 'rgba(198,107,61,0.18)' : 'var(--c3)',
+                background: sel ? 'rgba(139,92,246,0.18)' : 'var(--c3)',
                 color: sel ? 'var(--gold)' : 'var(--tx2)',
                 fontSize: '0.62rem', letterSpacing: '0.02em',
                 borderBottom: sel ? '2px solid var(--gold)' : '2px solid transparent',
@@ -1160,7 +1160,7 @@ export default function ScanPage() {
   const spiritBtn = (s: SpiritType, emoji: string, label: string) => (
     <button onClick={() => setSpiritType(s)} className="mono" style={{
       flex:1, padding:'0.5rem', border:'none', cursor:'pointer',
-      background: spiritType===s ? 'rgba(201,168,76,0.12)' : 'var(--c3)',
+      background: spiritType===s ? 'rgba(167,139,250,0.12)' : 'var(--c3)',
       color: spiritType===s ? 'var(--gold)' : 'var(--tx2)',
       fontSize:'0.68rem', letterSpacing:'0.06em',
       borderBottom: spiritType===s ? '1px solid var(--gold)' : '1px solid transparent',
@@ -1726,7 +1726,7 @@ export default function ScanPage() {
 
                 {/* AI 노트 */}
                 {bottleProfile.ai_note && (
-                  <div style={{padding:'0.65rem 0.9rem', background:'rgba(198,107,61,0.08)', border:'1px dashed var(--bd2)', borderRadius:0}}>
+                  <div style={{padding:'0.65rem 0.9rem', background:'rgba(139,92,246,0.08)', border:'1px dashed var(--bd2)', borderRadius:0}}>
                     <p className="mono" style={{fontSize:'0.52rem', color:'var(--gold)', letterSpacing:'0.1em', textTransform:'uppercase', marginBottom:'0.25rem'}}>💡 AI Note</p>
                     <p style={{fontSize:'0.72rem', color:'var(--tx2)', lineHeight:1.65}}>{bottleProfile.ai_note}</p>
                   </div>

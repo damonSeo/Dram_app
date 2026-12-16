@@ -1,5 +1,6 @@
 'use client'
 import { useEffect, useRef, useState } from 'react'
+import Lift from '@/components/ui/Lift'
 import { useStore } from '@/lib/store'
 import { useToast } from '@/components/Toast'
 import { compressImageToDataUrl } from '@/lib/imageUtils'
@@ -358,7 +359,7 @@ function EditModal({ log, onClose }: EditModalProps) {
             <div style={{ display: 'flex', gap: '0.5rem' }}>
               <button className="btn-ghost" style={{ fontSize: '0.75rem' }} onClick={onClose}>취소</button>
               <button className="btn-gold" style={{ fontSize: '0.75rem' }} onClick={handleSave} disabled={saving}>
-                {saving ? <span className="spinner" style={{ borderTopColor: '#000' }} /> : null}
+                {saving ? <span className="spinner" style={{ borderTopColor: '#fff' }} /> : null}
                 저장
               </button>
             </div>
@@ -553,10 +554,10 @@ export default function CollectionPage() {
       {visibleLogs.length > 0 && (
         <div className="m-card-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))', gap: '1px', background: 'var(--bd)' }}>
           {visibleLogs.map((log) => (
+            <Lift key={log.id} style={{ height: '100%' }}>
             <div
-              key={log.id}
               onClick={() => openShare(log)}
-              style={{ background: 'var(--c2)', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', paddingBottom: '0.75rem' }}
+              style={{ background: 'var(--c2)', cursor: 'pointer', position: 'relative', transition: 'background 0.2s', paddingBottom: '0.75rem', overflow: 'hidden', height: '100%' }}
               onMouseEnter={(e) => { (e.currentTarget as HTMLDivElement).style.background = 'var(--c3)' }}
               onMouseLeave={(e) => { (e.currentTarget as HTMLDivElement).style.background = 'var(--c2)' }}
             >
@@ -660,6 +661,7 @@ export default function CollectionPage() {
                 </button>
               </div>
             </div>
+            </Lift>
           ))}
         </div>
       )}

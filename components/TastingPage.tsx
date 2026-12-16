@@ -352,7 +352,7 @@ export default function TastingPage() {
                 보틀 정보 수정
               </p>
               <button onClick={() => setEditMeta(false)} className="mono"
-                style={{ background: 'var(--gold)', border: 'none', color: '#000', padding: '0.35rem 0.8rem',
+                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.35rem 0.8rem',
                   cursor: 'pointer', fontSize: '0.62rem', fontWeight: 600, letterSpacing: '0.05em' }}>
                 완료
               </button>
@@ -403,7 +403,7 @@ export default function TastingPage() {
               🔍 Bottle Research 참고 · {referenceNotes.source}
             </p>
             <button onClick={appendReferenceNotes} className="mono"
-              style={{ background: 'var(--gold)', border: 'none', color: '#000', padding: '0.35rem 0.7rem', cursor: 'pointer', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em' }}>
+              style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.35rem 0.7rem', cursor: 'pointer', fontSize: '0.58rem', fontWeight: 600, letterSpacing: '0.04em' }}>
               ▼ 내 노트 뒤에 추가
             </button>
           </div>
@@ -677,7 +677,7 @@ export default function TastingPage() {
       {/* Archive button */}
       <button className="btn-gold" style={{ width: '100%', justifyContent: 'center', fontSize: '0.8rem' }}
         onClick={archiveDram} disabled={saving}>
-        {saving ? <span className="spinner" style={{ borderTopColor: '#000' }} /> : null}
+        {saving ? <span className="spinner" style={{ borderTopColor: '#fff' }} /> : null}
         컬렉션에 저장 →
       </button>
 

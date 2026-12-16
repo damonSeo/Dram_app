@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
+import Lift from '@/components/ui/Lift'
 import { getPublicLogs } from '@/lib/publicLogs'
 import { formatRating, hasRating } from '@/lib/rating'
 
@@ -41,6 +42,7 @@ export default async function ArchivePage() {
       <ul className="pub-grid">
         {logs.map(l => (
           <li key={l.id}>
+            <Lift style={{ height: '100%' }}>
             <Link href={`/note/${l.id}`} className="pub-card">
               <div className="pub-thumb">
                 {l.image_url
@@ -56,6 +58,7 @@ export default async function ArchivePage() {
                 {hasRating(l.score) && <p className="pub-rating mono">{formatRating(l.score)}</p>}
               </div>
             </Link>
+            </Lift>
           </li>
         ))}
       </ul>

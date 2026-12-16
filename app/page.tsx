@@ -1,7 +1,7 @@
 'use client'
-import { useEffect, useRef } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useStore } from '@/lib/store'
-import TopBar from '@/components/TopBar'
+import AppShell from '@/components/shell/AppShell'
 import HomePage from '@/components/HomePage'
 import ScanPage from '@/components/ScanPage'
 import TastingPage from '@/components/TastingPage'
@@ -17,6 +17,8 @@ export default function Home() {
   const { activeTab, setCollection, loadBookmarks, currentUserId } = useStore()
   // popstate(뒤로가기)로 인한 탭 변경 시 history push를 건너뛰기 위한 플래그
   const skipPushRef = useRef(false)
+  // 상단바 검색을 이미 검색 탭에 있을 때도 다시 실행시키기 위한 키
+  const [searchNonce, setSearchNonce] = useState(0)
 
   useEffect(() => {
     fetch('/api/whisky-logs')
@@ -77,17 +79,18 @@ export default function Home() {
 
   return (
     <ToastProvider>
-      <TopBar />
-      <main style={{ paddingTop: '56px', minHeight: '100vh', position: 'relative', zIndex: 1 }}>
-        {activeTab === 'home' && <HomePage />}
-        {activeTab === 'scan' && <ScanPage />}
-        {activeTab === 'tasting' && <TastingPage />}
-        {activeTab === 'collection' && <CollectionPage />}
-        {activeTab === 'search' && <SearchPage />}
-        {activeTab === 'share' && <SharePage />}
-        {activeTab === 'posts' && <MyPostsPage />}
-        {(activeTab === 'event' || activeTab === 'events') && <EventPage />}
-      </main>
+      <AppShell onSearch={() => setSearchNonce(n => n + 1)}>
+        <main style={{ minHeight: 'calc(100dvh - 64px)', position: 'relative', zIndex: 1 }}>
+          {activeTab === 'home' && <HomePage />}
+          {activeTab === 'scan' && <ScanPage />}
+          {activeTab === 'tasting' && <TastingPage />}
+          {activeTab === 'collection' && <CollectionPage />}
+          {activeTab === 'search' && <SearchPage key={searchNonce} />}
+          {activeTab === 'share' && <SharePage />}
+          {activeTab === 'posts' && <MyPostsPage />}
+          {(activeTab === 'event' || activeTab === 'events') && <EventPage />}
+        </main>
+      </AppShell>
     </ToastProvider>
   )
 }

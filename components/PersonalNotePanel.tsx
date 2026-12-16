@@ -279,7 +279,7 @@ export default function PersonalNotePanel({ log, onClose, onEdit, onDelete }: Pr
                 <div style={{ display: 'flex', gap: '0.5rem' }}>
                   <button className="btn-ghost" onClick={onClose} disabled={saving} style={{ fontSize: '0.72rem' }}>취소</button>
                   <button className="btn-gold" onClick={save} disabled={saving} style={{ fontSize: '0.72rem' }}>
-                    {saving ? <span className="spinner" style={{ borderTopColor: '#000' }} /> : null}
+                    {saving ? <span className="spinner" style={{ borderTopColor: '#fff' }} /> : null}
                     {myNote ? '수정 저장' : '노트 저장'}
                   </button>
                 </div>

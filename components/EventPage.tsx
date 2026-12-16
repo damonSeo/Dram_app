@@ -226,7 +226,7 @@ function CreateEventModal({ onClose, onCreated, editEvent }: { onClose: () => vo
         <div style={{ padding: '0.85rem 1.1rem', borderTop: '1px solid var(--bd)', display: 'flex', gap: '0.5rem', justifyContent: 'flex-end', flexWrap: 'wrap', background: 'var(--c2)' }} className="m-confirm-actions">
           <button className="btn-ghost" onClick={onClose} disabled={saving} style={{ fontSize: '0.72rem' }}>취소</button>
           <button className="btn-gold" onClick={submit} disabled={saving} style={{ fontSize: '0.72rem' }}>
-            {saving ? <span className="spinner" style={{ borderTopColor: '#000' }} /> : null}
+            {saving ? <span className="spinner" style={{ borderTopColor: '#fff' }} /> : null}
             {isEdit ? '수정 저장' : '시음회 등록'}
           </button>
         </div>
@@ -543,7 +543,7 @@ export default function EventPage() {
 
           {/* 우승 보틀 */}
           {winner && winner.n > 0 && (
-            <div style={{ padding: '0.85rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(198,107,61,0.06)' }}>
+            <div style={{ padding: '0.85rem 1rem', borderBottom: '1px solid var(--bd)', display: 'flex', alignItems: 'center', gap: '0.75rem', background: 'rgba(139,92,246,0.06)' }}>
               <span style={{ fontSize: '1.6rem' }}>🥇</span>
               <div style={{ flex: 1, minWidth: 0 }}>
                 <p className="mono" style={{ fontSize: '0.52rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.15rem' }}>오늘의 우승 보틀</p>
@@ -570,7 +570,7 @@ export default function EventPage() {
                     </span>
                   </div>
                   <div style={{ height: 8, background: 'var(--c3)', borderRadius: 4, overflow: 'hidden' }}>
-                    <div style={{ height: '100%', width: `${(s.avg / maxAvg) * 100}%`, background: idx === 0 ? 'var(--gold)' : 'rgba(198,107,61,0.5)', borderRadius: 4, transition: 'width 0.4s' }} />
+                    <div style={{ height: '100%', width: `${(s.avg / maxAvg) * 100}%`, background: idx === 0 ? 'var(--gold)' : 'rgba(139,92,246,0.5)', borderRadius: 4, transition: 'width 0.4s' }} />
                   </div>
                 </div>
               )
@@ -636,7 +636,7 @@ export default function EventPage() {
                     const isConfirming = confirmDeleteId === l.id
                     const isDeleting = deletingLogId === l.id
                     return (
-                    <div key={l.id} style={{ background: isMine ? 'rgba(198,107,61,0.05)' : 'var(--c2)', padding: '0.75rem 1rem', borderLeft: isMine ? '2px solid var(--gold)' : '2px solid transparent' }}>
+                    <div key={l.id} style={{ background: isMine ? 'rgba(139,92,246,0.05)' : 'var(--c2)', padding: '0.75rem 1rem', borderLeft: isMine ? '2px solid var(--gold)' : '2px solid transparent' }}>
                       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '0.5rem', marginBottom: '0.35rem', flexWrap: 'wrap' }}>
                         <span className="mono" style={{ fontSize: '0.62rem', color: 'var(--gold)' }}>
                           @{l.author_nickname}{isMine && <span style={{ marginLeft: '0.3rem', fontSize: '0.55rem', color: 'var(--tx3)' }}>(나)</span>}

@@ -251,7 +251,7 @@ export default function SharePage() {
         {/* LEFT — Share Card */}
         <div>
           <div id="shareCard" style={{
-            background: '#141414', border: '1px solid rgba(201,168,76,0.35)',
+            background: '#141414', border: '1px solid rgba(167,139,250,0.35)',
             padding: '2rem', minHeight: 400,
           }}>
             <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.15em', marginBottom: '1.5rem' }}>
@@ -265,7 +265,7 @@ export default function SharePage() {
                 width: '100%',
                 aspectRatio: '4 / 3',
                 background: '#0c0c0c',
-                border: '1px solid rgba(201,168,76,0.25)',
+                border: '1px solid rgba(167,139,250,0.25)',
                 position: 'relative',
                 overflow: 'hidden',
               }}>
@@ -293,7 +293,7 @@ export default function SharePage() {
               {[(currentLog.casks || []).join(' · '), currentLog.abv].filter(Boolean).join(' / ')}
             </p>
 
-            <div style={{ height: 1, background: 'rgba(201,168,76,0.3)', marginBottom: '1.25rem' }} />
+            <div style={{ height: 1, background: 'rgba(167,139,250,0.3)', marginBottom: '1.25rem' }} />
 
             {currentLog.nose && (
               <div style={{ marginBottom: '0.75rem' }}>
@@ -316,13 +316,13 @@ export default function SharePage() {
 
             {/* 자유 코멘트 */}
             {currentLog.comment && (
-              <div style={{ marginBottom: '1.25rem', padding: '0.75rem 0.9rem', background: 'rgba(201,168,76,0.05)', borderLeft: '2px solid var(--gold)' }}>
+              <div style={{ marginBottom: '1.25rem', padding: '0.75rem 0.9rem', background: 'rgba(167,139,250,0.05)', borderLeft: '2px solid var(--gold)' }}>
                 <p className="mono" style={{ fontSize: '0.55rem', color: 'var(--gold)', letterSpacing: '0.1em', marginBottom: '0.3rem', textTransform: 'uppercase' }}>한 줄 코멘트</p>
                 <p style={{ fontSize: '0.82rem', color: 'var(--tx)', lineHeight: 1.75, whiteSpace: 'pre-wrap' }}>{currentLog.comment}</p>
               </div>
             )}
 
-            <div style={{ height: 1, background: 'rgba(201,168,76,0.3)', marginBottom: '1.25rem' }} />
+            <div style={{ height: 1, background: 'rgba(167,139,250,0.3)', marginBottom: '1.25rem' }} />
 
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline' }}>
               <div>

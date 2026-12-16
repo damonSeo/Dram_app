@@ -104,7 +104,7 @@ export default function SearchPage() {
 
       {/* 검색창 */}
       <form onSubmit={handleSubmit} style={{ marginBottom: '2rem' }}>
-        <div style={{ display: 'flex', gap: '0', border: '1px solid var(--bd2)', background: 'var(--c2)' }}>
+        <div style={{ display: 'flex', gap: '0', border: '1px solid var(--bd2)', background: 'var(--c2)', overflow: 'hidden' }}>
           <input
             ref={inputRef}
             type="text"
@@ -114,12 +114,12 @@ export default function SearchPage() {
             style={{
               flex: 1, padding: '0.85rem 1rem',
               background: 'transparent', border: 'none', outline: 'none',
-              color: 'var(--tx)', fontSize: '0.9rem', fontFamily: 'Tenor Sans, sans-serif',
+              color: 'var(--tx)', fontSize: '0.9rem', fontFamily: 'var(--sans)',
             }}
             autoFocus
           />
           <button type="submit" className="btn-gold" style={{ borderRadius: 0, fontSize: '0.72rem', padding: '0.85rem 1.4rem' }}>
-            {loading ? <span className="spinner" style={{ borderTopColor: '#000' }} /> : '검색'}
+            {loading ? <span className="spinner" style={{ borderTopColor: '#fff' }} /> : '검색'}
           </button>
         </div>
       </form>
@@ -139,8 +139,8 @@ export default function SearchPage() {
           {!loading && distilleryInfo && (
             <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', marginBottom: '1.5rem' }}>
               {/* 헤더 */}
-              <div style={{ padding: '1.25rem 1.5rem', background: 'linear-gradient(135deg, #1A1614, #2C1E17)', borderBottom: '1px solid var(--bd)' }}>
-                <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(198,107,61,0.7)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
+              <div style={{ padding: '1.25rem 1.5rem', background: 'linear-gradient(135deg, rgba(124,58,237,0.2), rgba(21,17,42,0.6))', borderBottom: '1px solid var(--bd)' }}>
+                <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(139,92,246,0.7)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0.35rem' }}>
                   {distilleryInfo.country} · {distilleryInfo.region}
                 </p>
                 <h2 className="display" style={{ fontSize: '1.8rem', color: '#F2EDE7', lineHeight: 1.1, marginBottom: '0.2rem' }}>

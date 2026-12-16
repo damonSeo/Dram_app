@@ -1,5 +1,6 @@
 'use client'
 import { useState, useEffect } from 'react'
+import Lift from '@/components/ui/Lift'
 import { useStore } from '@/lib/store'
 import { useToast } from '@/components/Toast'
 import type { WhiskyLog, TastingEvent } from '@/types'
@@ -124,15 +125,15 @@ export default function HomePage() {
       {/* ══ HERO ══ */}
       <div style={{
         position: 'relative', overflow: 'hidden',
-        background: 'linear-gradient(175deg, #1A1614 0%, #2C1E17 55%, #302C2C 100%)',
+        background: 'linear-gradient(175deg, rgba(124,58,237,0.18) 0%, rgba(21,17,42,0.55) 55%, rgba(10,8,19,0) 100%)',
         borderBottom: '1px solid var(--bd)',
       }}>
-        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(198,107,61,0.07)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(198,107,61,0.04)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(139,92,246,0.07)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(139,92,246,0.04)', pointerEvents: 'none' }} />
 
         <div className="hero-wrap" style={{ maxWidth: 1160, margin: '0 auto', padding: '4rem 1.5rem 3.5rem', position: 'relative', display: 'flex', alignItems: 'center', gap: '3rem' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p className="mono hero-eyebrow" style={{ fontSize: '0.6rem', color: 'rgba(198,107,61,0.6)', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '1rem' }}>
+            <p className="mono hero-eyebrow" style={{ fontSize: '0.6rem', color: 'rgba(139,92,246,0.6)', letterSpacing: '0.35em', textTransform: 'uppercase', marginBottom: '1rem' }}>
               Private Whisky Archive · Est. 2024
             </p>
             <h1 className="display hero-h1" style={{ fontSize: 'clamp(2.8rem, 6vw, 5rem)', color: '#F2EDE7', letterSpacing: '0.06em', lineHeight: 0.95, marginBottom: '0.5rem' }}>OAK</h1>
@@ -143,7 +144,7 @@ export default function HomePage() {
             </p>
             <div className="hero-cta" style={{ display: 'flex', gap: '0.75rem', flexWrap: 'wrap' }}>
               <button onClick={goScan} className="mono"
-                style={{ background: 'var(--gold)', border: 'none', color: '#fff', padding: '0.8rem 1.6rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>
+                style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.8rem 1.6rem', cursor: 'pointer', fontSize: '0.72rem', letterSpacing: '0.1em', textTransform: 'uppercase', fontWeight: 600 }}>
                 ⬡ Scan Label
               </button>
               <button onClick={goManual} className="mono"
@@ -178,7 +179,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 모바일에서 뉴스 위에 (데스크탑은 사이드바에) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.25rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(198,107,61,0.16), rgba(198,107,61,0.05))' }}>
+            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.25rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.16), rgba(139,92,246,0.05))' }}>
               <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
@@ -351,8 +352,9 @@ export default function HomePage() {
                 { icon: '✎', label: 'Manual', title: 'Manual Entry', desc: '직접 입력 — 증류소, 캐스크, 도수까지 세밀하게', onClick: goManual },
                 { icon: '✦', label: 'Quick', title: '빠른 노트', desc: '향·맛·여운 칩만 골라 1분 안에 시음 노트 완성', onClick: goQuick },
               ].map(c => (
-                <div key={c.title} onClick={c.onClick}
-                  style={{ background: 'var(--c2)', padding: '1.4rem', cursor: 'pointer', transition: 'background 0.15s', display: 'flex', flexDirection: 'column', gap: '0.5rem', minHeight: 120 }}
+                <Lift key={c.title} style={{ display: 'flex' }}>
+                <div onClick={c.onClick}
+                  style={{ background: 'var(--c2)', padding: '1.4rem', cursor: 'pointer', transition: 'background 0.15s', display: 'flex', flexDirection: 'column', gap: '0.5rem', minHeight: 120, flex: 1 }}
                   onMouseEnter={e => (e.currentTarget as HTMLDivElement).style.background = 'var(--c3)'}
                   onMouseLeave={e => (e.currentTarget as HTMLDivElement).style.background = 'var(--c2)'}>
                   <span className="display" style={{ fontSize: '1.4rem', color: 'var(--gold)' }}>{c.icon}</span>
@@ -361,17 +363,18 @@ export default function HomePage() {
                   <p style={{ fontSize: '0.7rem', color: 'var(--tx3)', lineHeight: 1.5 }}>{c.desc}</p>
                   <span className="mono" style={{ marginTop: 'auto', color: 'var(--gold)', fontSize: '0.65rem' }}>→</span>
                 </div>
+                </Lift>
               ))}
             </div>
           </section>
         </div>
 
         {/* ── RIGHT RAIL ── */}
-        <aside className="home-rail" style={{ alignSelf: 'start', position: 'sticky', top: 76, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
+        <aside className="home-rail" style={{ alignSelf: 'start', position: 'sticky', top: 84, display: 'flex', flexDirection: 'column', gap: '1.5rem' }}>
 
           {/* 0. 다가올 시음회 — 가장 가까운 1~2개 (데스크탑 사이드바 전용) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(198,107,61,0.12), rgba(198,107,61,0.04))' }}>
+            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(139,92,246,0.12), rgba(139,92,246,0.04))' }}>
               <div style={{ padding: '0.65rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
@@ -457,7 +460,7 @@ export default function HomePage() {
                   style={{ flex: 1, padding: '0.55rem 0.75rem', background: 'var(--c3)', border: 'none', outline: 'none', color: 'var(--tx)', fontSize: '0.72rem' }}
                 />
                 <button type="submit" className="mono"
-                  style={{ background: 'var(--gold)', border: 'none', color: '#000', padding: '0.55rem 0.8rem', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, flexShrink: 0 }}>
+                  style={{ background: 'var(--accent-solid)', border: 'none', color: '#fff', padding: '0.55rem 0.8rem', cursor: 'pointer', fontSize: '0.65rem', fontWeight: 600, flexShrink: 0 }}>
                   →
                 </button>
               </form>
