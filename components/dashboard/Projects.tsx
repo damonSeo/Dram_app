@@ -45,13 +45,13 @@ export function Projects({ projects, total, today, filtered, onReset }: Props) {
                 onClick={() => setView(id)}
                 className={clsx(
                   'relative flex h-11 min-w-[5.5rem] items-center justify-center gap-2 rounded-xl px-3 text-sm transition-colors sm:min-w-28',
-                  on ? 'text-white' : 'text-dsh-mute hover:text-dsh-ink',
+                  on ? 'text-[#17181b]' : 'text-dsh-mute hover:text-dsh-ink',
                 )}
               >
                 {on && (
                   <motion.span
                     layoutId="view-pill"
-                    className="absolute inset-0 bg-dsh-accent shadow-[0_6px_20px_-6px_rgba(124,58,237,0.8)]"
+                    className="absolute inset-0 bg-dsh-accent shadow-[0_6px_20px_-6px_rgba(255,176,0,0.8)]"
                     style={{ borderRadius: 12 }}
                     transition={{ type: 'spring', stiffness: 420, damping: 32 }}
                   />

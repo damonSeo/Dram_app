@@ -84,7 +84,7 @@ function Panel({ section, onSelect, storage, unread, onClose, mobile }: Omit<Pro
               <Icon size={18} aria-hidden className={clsx('relative', active && 'text-dsh-soft')} />
               <span className="relative flex-1">{label}</span>
               {id === 'chat' && unread > 0 && (
-                <span className="relative grid h-5 min-w-5 place-items-center rounded-full bg-dsh-accent px-1.5 text-[11px] font-semibold text-white">
+                <span className="relative grid h-5 min-w-5 place-items-center rounded-full bg-dsh-accent px-1.5 text-[11px] font-semibold text-[#17181b]">
                   {unread}
                 </span>
               )}

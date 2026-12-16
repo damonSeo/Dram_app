@@ -62,7 +62,7 @@ function Gauge({ goal }: { goal: DashboardData['goal'] }) {
             cy="70"
             r={R}
             fill="none"
-            stroke="#b9a4ff"
+            stroke="#ffc94d"
             strokeWidth="12"
             strokeLinecap="round"
             strokeDasharray={C}
@@ -135,8 +135,8 @@ function RevenueChart({ data }: { data: DashboardData['revenue'] }) {
         <svg viewBox={`0 0 ${W} ${H}`} className="block h-auto w-full touch-pan-y" role="img" aria-label="월별 매출 추이 그래프">
           <defs>
             <linearGradient id="rev-fill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#8b5cf6" stopOpacity="0.38" />
-              <stop offset="100%" stopColor="#8b5cf6" stopOpacity="0" />
+              <stop offset="0%" stopColor="#ffb000" stopOpacity="0.38" />
+              <stop offset="100%" stopColor="#ffb000" stopOpacity="0" />
             </linearGradient>
           </defs>
           {[0.25, 0.5, 0.75, 1].map(t => (
@@ -146,7 +146,7 @@ function RevenueChart({ data }: { data: DashboardData['revenue'] }) {
           <motion.path
             d={line}
             fill="none"
-            stroke="#b9a4ff"
+            stroke="#ffc94d"
             strokeWidth="2.5"
             strokeLinecap="round"
             initial={{ pathLength: 0 }}
@@ -154,7 +154,7 @@ function RevenueChart({ data }: { data: DashboardData['revenue'] }) {
             transition={{ duration: 1.2, ease: 'easeInOut' }}
           />
           <line x1={x(active)} x2={x(active)} y1={PAD.t} y2={H - PAD.b} stroke="rgba(185,164,255,0.45)" strokeDasharray="4 4" />
-          <circle cx={x(active)} cy={y(data[active].value)} r="6" fill="#0a0813" stroke="#b9a4ff" strokeWidth="3" />
+          <circle cx={x(active)} cy={y(data[active].value)} r="6" fill="#1b1c20" stroke="#ffc94d" strokeWidth="3" />
         </svg>
 
         <div

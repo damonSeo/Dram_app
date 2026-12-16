@@ -315,16 +315,16 @@ export default function UserMenu() {
             <div
               onClick={e => e.stopPropagation()}
               style={{
-                background: 'var(--solid-panel)',
-                border: '1px solid rgba(255,90,26,0.3)',
+                background: 'linear-gradient(160deg, #2a2b30 0%, #232428 55%, #1b1c20 100%)',
+                border: '1px solid rgba(255,176,0,0.3)',
                 width: '100%', maxWidth: 420,
                 padding: '1.5rem',
                 position: 'relative', overflow: 'hidden',
                 margin: 'auto',
               }}>
               {/* 배경 장식 */}
-              <div style={{ position: 'absolute', top: -80, right: -80, width: 280, height: 280, borderRadius: '50%', background: 'rgba(255,90,26,0.08)', pointerEvents: 'none' }} />
-              <div style={{ position: 'absolute', bottom: -60, left: -60, width: 200, height: 200, borderRadius: '50%', background: 'rgba(255,90,26,0.05)', pointerEvents: 'none' }} />
+              <div style={{ position: 'absolute', top: -80, right: -80, width: 280, height: 280, borderRadius: '50%', background: 'rgba(255,176,0,0.08)', pointerEvents: 'none' }} />
+              <div style={{ position: 'absolute', bottom: -60, left: -60, width: 200, height: 200, borderRadius: '50%', background: 'rgba(255,176,0,0.05)', pointerEvents: 'none' }} />
 
               <div style={{ position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
 
@@ -332,7 +332,7 @@ export default function UserMenu() {
                 <div style={{ textAlign: 'center', marginBottom: '1.5rem' }}>
                   <p className="display" style={{ fontSize: '2rem', color: 'var(--tx)', letterSpacing: '0.12em', lineHeight: 1 }}>OAK</p>
                   <p className="display" style={{ fontSize: '0.68rem', color: 'var(--gold)', letterSpacing: '0.35em', textTransform: 'uppercase', marginTop: '0' }}>The Record</p>
-                  <div style={{ width: 32, height: 1, background: 'rgba(255,90,26,0.3)', margin: '1rem auto 0' }} />
+                  <div style={{ width: 32, height: 1, background: 'rgba(255,176,0,0.3)', margin: '1rem auto 0' }} />
                 </div>
 
                 {/* ── 게스트로 둘러보기 (가입 없이 즉시 시작) ── */}
@@ -343,7 +343,7 @@ export default function UserMenu() {
                       className="mono"
                       style={{
                         width: '100%', maxWidth: 360,
-                        background: 'rgba(255,90,26,0.12)', border: '1px solid var(--gold)',
+                        background: 'rgba(255,176,0,0.12)', border: '1px solid var(--gold)',
                         color: 'var(--gold)', padding: '1rem', cursor: 'pointer',
                         fontSize: '0.8rem', letterSpacing: '0.08em', fontWeight: 600,
                         display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.5rem',
@@ -358,7 +358,7 @@ export default function UserMenu() {
                     </p>
                   </>
                 ) : (
-                  <div style={{ width: '100%', maxWidth: 360, marginBottom: '1.5rem', padding: '1rem', border: '1px solid var(--gold)', background: 'rgba(255,90,26,0.08)' }}>
+                  <div style={{ width: '100%', maxWidth: 360, marginBottom: '1.5rem', padding: '1rem', border: '1px solid var(--gold)', background: 'rgba(255,176,0,0.08)' }}>
                     <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.1em', textTransform: 'uppercase', marginBottom: '0.5rem', textAlign: 'center' }}>
                       🥃 게스트 닉네임 입력
                     </p>
@@ -424,7 +424,7 @@ export default function UserMenu() {
                     <button key={t} onClick={() => setLoginTab(t)} className="mono"
                       style={{
                         flex: 1, padding: '0.5rem', border: 'none', cursor: 'pointer',
-                        background: loginTab === t ? 'rgba(255,90,26,0.18)' : 'transparent',
+                        background: loginTab === t ? 'rgba(255,176,0,0.18)' : 'transparent',
                         color: loginTab === t ? 'var(--gold)' : 'rgba(255,255,255,0.35)',
                         fontSize: '0.62rem', letterSpacing: '0.1em', textTransform: 'uppercase',
                         transition: 'all 0.2s',
@@ -450,7 +450,7 @@ export default function UserMenu() {
                           로그인이 완료돼요.
                         </p>
                         <button onClick={() => { setSignupDone(false); setEmailMode('signin') }} className="mono"
-                          style={{ marginTop: '1.5rem', background: 'none', border: '1px solid rgba(255,90,26,0.4)', color: 'var(--gold)', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
+                          style={{ marginTop: '1.5rem', background: 'none', border: '1px solid rgba(255,176,0,0.4)', color: 'var(--gold)', padding: '0.5rem 1rem', cursor: 'pointer', fontSize: '0.65rem', letterSpacing: '0.08em' }}>
                           로그인으로 돌아가기
                         </button>
                       </div>
@@ -646,7 +646,7 @@ export default function UserMenu() {
           cursor: 'pointer', fontSize: '0.85rem', fontWeight: 500,
           display: 'flex', alignItems: 'center', gap: '0.5rem', maxWidth: 220,
         }}>
-        <span aria-hidden style={{ width: 26, height: 26, borderRadius: '50%', background: 'var(--accent-solid)', display: 'grid', placeItems: 'center', fontSize: '0.8rem', flex: 'none' }}>👤</span>
+        <span aria-hidden style={{ width: 26, height: 26, borderRadius: '50%', background: 'linear-gradient(145deg,#ffc233,#d98e00)', display: 'grid', placeItems: 'center', fontSize: '0.8rem', flex: 'none' }}>👤</span>
         <span style={{ overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
           {currentProfile?.nickname || '닉네임 설정'}
         </span>

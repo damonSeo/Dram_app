@@ -6,7 +6,7 @@
   position: relative;
   z-index: 10;
   min-height: 100dvh;
-  background-color: #0a0813;
+  background-color: #1b1c20;
   background-image:
     radial-gradient(60rem 38rem at 12% -8%, rgba(124, 58, 237, 0.22), transparent 62%),
     radial-gradient(48rem 34rem at 96% 8%, rgba(91, 70, 196, 0.16), transparent 60%),
@@ -16,7 +16,7 @@
 }
 
 .dsh :focus-visible {
-  outline: 2px solid #b9a4ff;
+  outline: 2px solid #ffc94d;
   outline-offset: 2px;
 }
 
