@@ -18,6 +18,18 @@ export default function UserMenu() {
   const [nickInput, setNickInput] = useState('')
   const [saving, setSaving] = useState(false)
   const [loadingProvider, setLoadingProvider] = useState<'kakao' | 'google' | null>(null)
+  const [isAdmin, setIsAdmin] = useState(false)
+
+  // 관리자면 프로필 창에 대시보드 링크를 보여준다 (판단은 서버, 로그인 상태가 바뀔 때마다 다시 확인)
+  useEffect(() => {
+    if (!currentUserId) return
+    let alive = true
+    fetch('/api/admin-check', { cache: 'no-store' })
+      .then(r => r.json() as Promise<{ isAdmin?: boolean }>)
+      .then(j => { if (alive) setIsAdmin(Boolean(j.isAdmin)) })
+      .catch(() => { if (alive) setIsAdmin(false) })
+    return () => { alive = false }
+  }, [currentUserId])
 
   // 이메일 로그인 관련 상태
   const [loginTab, setLoginTab] = useState<LoginTab>('email')
@@ -675,6 +687,14 @@ export default function UserMenu() {
                 </div>
               )}
             </div>
+            {currentUserId && isAdmin && (
+              <div style={{ padding: '0 1.25rem 1.1rem' }}>
+                <a href="/dashboard"
+                  style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', minHeight: 44, border: '1px solid var(--gold)', color: 'var(--gold)', textDecoration: 'none', fontSize: '0.8rem', fontFamily: 'var(--mono)', letterSpacing: '0.06em' }}>
+                  📊 관리자 대시보드 열기
+                </a>
+              </div>
+            )}
             <div style={{ padding: '0.85rem 1.25rem', borderTop: '1px solid var(--bd)', display: 'flex', justifyContent: 'space-between', gap: '0.5rem', flexWrap: 'wrap' }}>
               <button onClick={logout} disabled={saving}
                 style={{ background: 'transparent', border: '1px solid #cf7e7e', color: '#cf7e7e', padding: '0.4rem 0.85rem', cursor: 'pointer', fontSize: '0.7rem', fontFamily: 'var(--mono)' }}>
