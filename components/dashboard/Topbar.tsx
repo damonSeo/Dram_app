@@ -70,7 +70,7 @@ function FilterMenu({
         <SlidersHorizontal size={16} aria-hidden />
         Filter
         {count > 0 && (
-          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-dsh-accent px-1.5 text-[11px] font-semibold text-[#0e1a16]">
+          <span className="grid h-5 min-w-5 place-items-center rounded-full bg-dsh-accent px-1.5 text-[11px] font-semibold text-[#0b1026]">
             {count}
           </span>
         )}

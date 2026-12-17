@@ -3,19 +3,19 @@
 @import "tailwindcss";
 
 :root {
-  /* ─── Oak The Record · Peat / Bone / Sea-glass ───
+  /* ─── Oak The Record · Peat / Bone / Cobalt ───
      변수 이름(--gold 등)은 기존 코드와의 호환을 위해 유지하고 값만 바꿨다. */
   --peat: #14110e;      /* 60% 바탕 */
   --bone: #e8e1d2;          /* 30% 글자와 면의 색조 */
-  --seaglass: #7fc8b2;         /* 10% 포인트 */
+  --cobalt: #7b93ff;         /* 10% 포인트 */
 
-  --gold: #7fc8b2;          /* 포인트: 시글라스 (아일라 바다색) */
-  --gold-bright: #a9ddcc;   /* 강조 텍스트 */
-  --gd: #a9ddcc;
-  --gp: rgba(127,200,178,0.14);
-  --accent-solid: #7fc8b2;  /* 채워진 버튼 배경 */
-  --accent-solid-hover: #97d6c3;
-  --on-accent: #0e1a16;     /* 앰버 위의 글자 (대비 약 10:1) */
+  --gold: #7b93ff;          /* 포인트: 코발트 블루 */
+  --gold-bright: #aebdff;   /* 강조 텍스트 */
+  --gd: #aebdff;
+  --gp: rgba(123,147,255,0.14);
+  --accent-solid: #7b93ff;  /* 채워진 버튼 배경 */
+  --accent-solid-hover: #93a8ff;
+  --on-accent: #0b1026;     /* 앰버 위의 글자 (대비 약 10:1) */
 
   /* Backgrounds — 샌드 색조 글래스 */
   --ch: #14110e;                      /* 페이지 배경 */
@@ -31,11 +31,11 @@
 
   /* Borders */
   --bd: rgba(240,230,212,0.12);
-  --bd2: rgba(127,200,178,0.40);
+  --bd2: rgba(123,147,255,0.40);
 
   /* Icon button */
   --icon-bg: rgba(240,230,212,0.08);
-  --icon-bg-hover: #7fc8b2;
+  --icon-bg-hover: #7b93ff;
 
   --mono: 'IBM Plex Sans KR', 'Noto Sans KR', 'Noto Sans CJK KR', system-ui, sans-serif;
   --sans: 'IBM Plex Sans KR', 'Pretendard Variable', Pretendard, 'Apple SD Gothic Neo', 'Noto Sans KR', system-ui, sans-serif;
@@ -49,10 +49,10 @@
   --color-dsh-bg: #14110e;
   --color-dsh-ink: #f0e8d8;
   --color-dsh-mute: #a69c8e;
-  --color-dsh-accent: #7fc8b2;
-  --color-dsh-soft: #a9ddcc;
+  --color-dsh-accent: #7b93ff;
+  --color-dsh-soft: #aebdff;
   --color-dsh-rose: #fb7185;
-  --color-dsh-amber: #fbbf24;
+  --color-dsh-lilac: #c4a7ff;
   --color-dsh-mint: #6ee7b7;
   --color-dsh-sky: #7dd3fc;
   --font-dsh-ui: 'Pretendard Variable', Pretendard, system-ui, -apple-system, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
@@ -69,9 +69,9 @@ html { background: var(--ch); }
 body {
   background-color: var(--ch);
   background-image:
-    radial-gradient(60rem 38rem at 12% -8%, rgba(127,200,178,0.10), transparent 62%),
+    radial-gradient(60rem 38rem at 12% -8%, rgba(123,147,255,0.10), transparent 62%),
     radial-gradient(48rem 34rem at 96% 8%, rgba(240,230,212,0.05), transparent 60%),
-    radial-gradient(42rem 30rem at 50% 108%, rgba(127,200,178,0.06), transparent 60%);
+    radial-gradient(42rem 30rem at 50% 108%, rgba(123,147,255,0.06), transparent 60%);
   background-attachment: fixed;
   color: var(--tx);
   font-family: var(--sans);
@@ -126,7 +126,7 @@ body::before { content: none; }
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  box-shadow: 0 6px 20px rgba(127,200,178,0.28);
+  box-shadow: 0 6px 20px rgba(123,147,255,0.28);
 }
 .btn-gold:hover { background: var(--accent-solid-hover); }
 .btn-gold:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
@@ -280,7 +280,7 @@ select option { background: var(--solid-panel); color: var(--tx); }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--bd2); border-radius: 3px; }
 ::-webkit-scrollbar-thumb:hover { background: var(--gold); }
-::selection { background: rgba(127,200,178,0.5); color: #0e1a16; }
+::selection { background: rgba(123,147,255,0.5); color: #0b1026; }
 
 /* Subtle drop-shadow on white panels for paper-like depth */
 .paper {
@@ -520,8 +520,8 @@ body { overflow-x: hidden; }
 .shell-brand:hover { background: var(--c3); }
 .shell-mark {
   width: 38px; height: 38px; border-radius: 0.8rem; display: grid; place-items: center; flex: none;
-  background: linear-gradient(145deg, #97d6c3, #4f9d88); color: var(--on-accent);
-  box-shadow: 0 8px 22px rgba(127,200,178,0.35);
+  background: linear-gradient(145deg, #93a8ff, #4a5fd6); color: var(--on-accent);
+  box-shadow: 0 8px 22px rgba(123,147,255,0.35);
   font-family: var(--serif); font-weight: 600; font-size: 1.1rem;
 }
 .shell-brand-name { font-family: var(--serif); font-size: 1.05rem; font-weight: 600; letter-spacing: 0; white-space: nowrap; line-height: 1.1; }
@@ -538,9 +538,9 @@ body { overflow-x: hidden; }
 .shell-link[aria-current="page"] { color: var(--gold-bright); }
 .shell-link .shell-pill {
   position: absolute; inset: 0; border-radius: 0.8rem; z-index: -1;
-  background: linear-gradient(135deg, rgba(127,200,178,0.38), rgba(127,200,178,0.16));
-  border: 1px solid rgba(127,200,178,0.5);
-  box-shadow: 0 8px 22px rgba(127,200,178,0.16);
+  background: linear-gradient(135deg, rgba(123,147,255,0.38), rgba(123,147,255,0.16));
+  border: 1px solid rgba(123,147,255,0.5);
+  box-shadow: 0 8px 22px rgba(123,147,255,0.16);
 }
 .shell-dot { margin-left: auto; width: 7px; height: 7px; border-radius: 50%; background: #fb7185; }
 
@@ -551,7 +551,7 @@ body { overflow-x: hidden; }
 .shell-meter-row { display: flex; justify-content: space-between; align-items: baseline; font-size: 0.78rem; color: var(--tx2); }
 .shell-meter-row b { color: var(--tx); font-weight: 600; font-variant-numeric: tabular-nums; }
 .shell-meter-track { height: 6px; border-radius: 99px; background: rgba(255,255,255,0.08); margin: 0.5rem 0 0.5rem; overflow: hidden; }
-.shell-meter-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #4f9d88, #a9ddcc); }
+.shell-meter-fill { height: 100%; border-radius: 99px; background: linear-gradient(90deg, #4a5fd6, #aebdff); }
 .shell-meter-note { font-size: 0.7rem; color: var(--tx3); }
 
 .shell-body { margin-left: 248px; min-width: 0; }
@@ -580,7 +580,7 @@ body { overflow-x: hidden; }
   display: inline-flex; align-items: center; gap: 0.5rem; flex: none;
   height: 48px; padding: 0 16px; border: 0; border-radius: 0.85rem; cursor: pointer;
   background: var(--accent-solid); color: var(--on-accent); font: inherit; font-size: 0.85rem; font-weight: 700;
-  box-shadow: 0 8px 22px rgba(127,200,178,0.28); transition: background 0.2s;
+  box-shadow: 0 8px 22px rgba(123,147,255,0.28); transition: background 0.2s;
 }
 .shell-newnote:hover { background: var(--accent-solid-hover); }
 .shell-top-user { flex: none; display: none; }
@@ -615,7 +615,7 @@ body { overflow-x: hidden; }
   .bottom-nav button[aria-current="page"] { color: var(--gold-bright); }
   .bottom-nav .bn-pill {
     position: absolute; top: 6px; width: 46px; height: 28px; border-radius: 99px; z-index: -1;
-    background: rgba(127,200,178,0.30);
+    background: rgba(123,147,255,0.30);
   }
 }
 @media (max-width: 480px) {

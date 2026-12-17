@@ -59,7 +59,7 @@ export function AvatarStack({ team, max = 3 }: { team: Member[]; max?: number })
 
 const PRIORITY: Record<Priority, { label: string; cls: string }> = {
   high: { label: 'High', cls: 'border-dsh-rose/35 bg-dsh-rose/15 text-dsh-rose' },
-  medium: { label: 'Medium', cls: 'border-dsh-amber/35 bg-dsh-amber/15 text-dsh-amber' },
+  medium: { label: 'Medium', cls: 'border-dsh-lilac/35 bg-dsh-lilac/15 text-dsh-lilac' },
   low: { label: 'Low', cls: 'border-dsh-mint/35 bg-dsh-mint/15 text-dsh-mint' },
 }
 
@@ -75,7 +75,7 @@ export function PriorityBadge({ priority }: { priority: Priority }) {
 export const STATUS_META: Record<Status, { label: string; dot: string; bar: string }> = {
   todo: { label: 'To do', dot: 'bg-dsh-mute', bar: 'bg-dsh-mute/70' },
   in_progress: { label: 'In progress', dot: 'bg-dsh-soft', bar: 'bg-dsh-accent' },
-  in_review: { label: 'In review', dot: 'bg-dsh-amber', bar: 'bg-dsh-amber/80' },
+  in_review: { label: 'In review', dot: 'bg-dsh-lilac', bar: 'bg-dsh-lilac/80' },
   done: { label: 'Done', dot: 'bg-dsh-mint', bar: 'bg-dsh-mint/80' },
 }
 

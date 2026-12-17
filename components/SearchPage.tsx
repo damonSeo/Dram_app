@@ -139,8 +139,8 @@ export default function SearchPage() {
           {!loading && distilleryInfo && (
             <div style={{ border: '1px solid var(--bd2)', background: 'var(--c2)', marginBottom: '1.5rem' }}>
               {/* 헤더 */}
-              <div style={{ padding: '1.5rem 1.5rem', background: 'linear-gradient(135deg, rgba(127,200,178,0.16), rgba(240,230,212,0.04))', borderBottom: '1px solid var(--bd)' }}>
-                <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(127,200,178,0.7)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0' }}>
+              <div style={{ padding: '1.5rem 1.5rem', background: 'linear-gradient(135deg, rgba(123,147,255,0.16), rgba(240,230,212,0.04))', borderBottom: '1px solid var(--bd)' }}>
+                <p className="mono" style={{ fontSize: '0.55rem', color: 'rgba(123,147,255,0.7)', letterSpacing: '0.2em', textTransform: 'uppercase', marginBottom: '0' }}>
                   {distilleryInfo.country} · {distilleryInfo.region}
                 </p>
                 <h2 className="display" style={{ fontSize: '1.8rem', color: 'var(--tx)', lineHeight: 1.1, marginBottom: '0' }}>

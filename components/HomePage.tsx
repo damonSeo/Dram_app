@@ -125,11 +125,11 @@ export default function HomePage() {
       {/* ══ HERO ══ */}
       <div style={{
         position: 'relative', overflow: 'hidden',
-        background: 'linear-gradient(175deg, rgba(127,200,178,0.14) 0%, rgba(39,33,27,0.55) 55%, rgba(20,17,14,0) 100%)',
+        background: 'linear-gradient(175deg, rgba(123,147,255,0.14) 0%, rgba(39,33,27,0.55) 55%, rgba(20,17,14,0) 100%)',
         borderBottom: '1px solid var(--bd)',
       }}>
-        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(127,200,178,0.07)', pointerEvents: 'none' }} />
-        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(127,200,178,0.04)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', top: -100, right: -80, width: 480, height: 480, borderRadius: '50%', background: 'rgba(123,147,255,0.07)', pointerEvents: 'none' }} />
+        <div style={{ position: 'absolute', bottom: -60, left: '30%', width: 260, height: 260, borderRadius: '50%', background: 'rgba(123,147,255,0.04)', pointerEvents: 'none' }} />
 
         <div className="hero-wrap" style={{ maxWidth: 1160, margin: '0 auto', padding: '1.5rem 1.5rem 1.5rem', position: 'relative', display: 'flex', alignItems: 'center', gap: '1.5rem' }}>
           <div style={{ flex: 1, minWidth: 0 }}>
@@ -176,7 +176,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 모바일에서 뉴스 위에 (데스크탑은 사이드바에) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(127,200,178,0.16), rgba(127,200,178,0.05))' }}>
+            <div className="events-banner-mobile" style={{ display: 'none', marginBottom: '1.5rem', border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(123,147,255,0.16), rgba(123,147,255,0.05))' }}>
               <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.6rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
@@ -371,7 +371,7 @@ export default function HomePage() {
 
           {/* 0. 다가올 시음회 — 가장 가까운 1~2개 (데스크탑 사이드바 전용) */}
           {upcomingEvents.length > 0 && (
-            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(127,200,178,0.12), rgba(127,200,178,0.04))' }}>
+            <div className="events-banner-rail" style={{ border: '1px solid var(--gold)', background: 'linear-gradient(135deg, rgba(123,147,255,0.12), rgba(123,147,255,0.04))' }}>
               <div style={{ padding: '0.5rem 1rem', borderBottom: '1px solid var(--bd2)' }}>
                 <p className="mono" style={{ fontSize: '0.58rem', color: 'var(--gold)', letterSpacing: '0.12em', textTransform: 'uppercase' }}>🍶 다가올 시음회</p>
               </div>
